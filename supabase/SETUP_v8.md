@@ -134,3 +134,6 @@ select count(*) total, count(*) filter (where exists (select 1 from sightings s 
 select props->>'src' src, count(distinct user_id) users from analytics.events where name = 'app_open' and props->>'src' <> '' group by 1 order by 2 desc;
 select name, count(*) from analytics.events where name in ('share','share_bonus','quiz_answer','invite_open','referral_claim','photo_report') group by 1;
 ```
+
+## v12: уведомления на немецком и итальянском
+SQL Editor → `supabase/supabase_v12_lang.sql` → Run. Без него приложение на DE/IT работает, но push приходят по-английски.

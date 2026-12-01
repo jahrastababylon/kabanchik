@@ -28,10 +28,18 @@ export const TEXT = {
     en: n => n > 1
       ? { title: `🤝 ${n} people confirmed your sightings`, body: `+${n * 5} XP is waiting for you.` }
       : { title: '🤝 Someone confirmed your sighting', body: '+5 XP is waiting for you.' },
+    de: n => n > 1
+      ? { title: `🤝 ${n} Personen haben deine Sichtungen bestätigt`, body: `+${n * 5} XP warten schon auf dich.` }
+      : { title: '🤝 Jemand hat deine Sichtung bestätigt', body: '+5 XP warten schon auf dich.' },
+    it: n => n > 1
+      ? { title: `🤝 ${n} persone hanno confermato i tuoi avvistamenti`, body: `+${n * 5} XP ti aspettano.` }
+      : { title: '🤝 Qualcuno ha confermato il tuo avvistamento', body: '+5 XP ti aspettano.' },
   },
   streak: {
     pl: n => ({ title: `🔥 Seria: ${n} ${pl3(n, 'dzień', 'dni', 'dni')} z rzędu`, body: 'Nie przerywaj jej — wystarczy jedna obserwacja dzisiaj.' }),
     en: n => ({ title: `🔥 ${n}-day streak`, body: 'Keep it going — one sighting today is enough.' }),
+    de: n => ({ title: `🔥 ${n} Tage in Folge`, body: 'Bleib dran — heute genügt ein Blick in die App.' }),
+    it: n => ({ title: `🔥 ${n} giorni di fila`, body: 'Non fermarti — oggi basta aprire l’app.' }),
   },
   inactive: {
     pl: n => n > 0
@@ -40,14 +48,24 @@ export const TEXT = {
     en: n => n > 0
       ? { title: `🦊 ${n} new ${n === 1 ? 'sighting' : 'sightings'} near you`, body: 'See who showed up this week.' }
       : { title: '🐾 Wildlife is waiting', body: 'Go for a walk and mark your first encounter this week.' },
+    de: n => n > 0
+      ? { title: `🦊 ${n} ${n === 1 ? 'neue Sichtung' : 'neue Sichtungen'} in deiner Nähe`, body: 'Schau, wer diese Woche aufgetaucht ist.' }
+      : { title: '🐾 Wilde Tiere warten', body: 'Mach einen Spaziergang und trag diese Woche deine erste Begegnung ein.' },
+    it: n => n > 0
+      ? { title: `🦊 ${n} ${n === 1 ? 'nuovo avvistamento' : 'nuovi avvistamenti'} vicino a te`, body: 'Guarda chi si è fatto vedere questa settimana.' }
+      : { title: '🐾 Gli animali selvatici ti aspettano', body: 'Fai una passeggiata e segna il tuo primo incontro della settimana.' },
   },
   test: {
     pl: () => ({ title: '🦊 Powiadomienia Tropami działają', body: 'To próbne powiadomienie. Do zobaczenia na szlaku!' }),
     en: () => ({ title: '🦊 Tropami notifications work', body: 'This is a test notification. See you on the trail!' }),
+    de: () => ({ title: '🦊 Tropami-Benachrichtigungen funktionieren', body: 'Das ist eine Testbenachrichtigung. Bis bald auf der Spur!' }),
+    it: () => ({ title: '🦊 Le notifiche di Tropami funzionano', body: 'Questa è una notifica di prova. Ci vediamo sulle tracce!' }),
   },
   weekly: {
     pl: () => ({ title: '🏁 Nowe wyzwania tygodnia', body: 'Trzy zadania i odznaka Zadaniowiec — sprawdź, co na Ciebie czeka.' }),
     en: () => ({ title: '🏁 New weekly quests', body: 'Three quests and the Taskmaster badge — see what is waiting for you.' }),
+    de: () => ({ title: '🏁 Neue Wochenaufgaben', body: 'Drei Aufgaben und das Abzeichen „Aufgabenprofi“ — schau, was auf dich wartet.' }),
+    it: () => ({ title: '🏁 Nuove sfide della settimana', body: 'Tre sfide e il distintivo Stacanovista — guarda cosa ti aspetta.' }),
   },
 };
 export function message(kind, lang, n){

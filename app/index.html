@@ -557,7 +557,7 @@ const CONFIG = {
   // W aplikacji z App Store przycisk jest zawsze ukryty (zasady Apple), w APK i w przeglądarce działa.
   SUPPORT_URL: '',
 };
-const APP_VERSION = '1.7.0';
+const APP_VERSION = '1.8.0';
 let DEMO = !CONFIG.SUPABASE_ANON_KEY || CONFIG.SUPABASE_ANON_KEY.startsWith('__');
 
 /* =====================================================================
@@ -567,14 +567,17 @@ const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } },
 };
+const LANGS = ['pl', 'en', 'de', 'it'];
 function detectLang(){
   const saved = LS.get('dk_lang', 'auto');
-  if(saved === 'pl' || saved === 'en') return saved;
+  if(LANGS.includes(saved)) return saved;
   const list = navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];
-  return list.some(l => /^pl\b/i.test(l)) ? 'pl' : 'en';
+  for(const l of list){ const c = String(l).slice(0, 2).toLowerCase(); if(LANGS.includes(c)) return c; }
+  return 'en';
 }
 let LANG = detectLang();
-const EMERG = { pl:'numer alarmowy (112 w Europie, 911 w USA i Kanadzie)', en:'the emergency number (112 in Europe, 911 in the US and Canada)' };
+const EMERG = { pl:'numer alarmowy (112 w Europie, 911 w USA i Kanadzie)', en:'the emergency number (112 in Europe, 911 in the US and Canada)',
+  de:'den Notruf (112 in Europa, 911 in den USA und Kanada)', it:'il numero di emergenza (112 in Europa, 911 negli USA e in Canada)' };
 const STR = {
   pl: {
     search:'Miasto lub adres', me_aria:'Twój poziom i odznaki', locate_aria:'Pokaż moją lokalizację', close:'Zamknij',
@@ -794,7 +797,7 @@ Object.assign(STR.en, {
 });
 /* v11: nagrody, ślady, zagadki, zaproszenia, udostępnianie, zgłaszanie zdjęć */
 Object.assign(STR.pl, {
-  ev_q:'Co widziałeś?', ev_seen:'Zwierzę', ev_traces:'Ślady', ev_traces_p:'Tropy, ryjowisko, nora, gniazdo — też się liczą i pomagają znaleźć miejsca, gdzie zwierzęta żyją.',
+  ev_q:'Zwierzę czy ślady?', ev_seen:'Zwierzę', ev_traces:'Ślady', ev_traces_p:'Tropy, ryjowisko, nora, gniazdo — też się liczą i pomagają znaleźć miejsca, gdzie zwierzęta żyją.',
   tr_label:'Jakie ślady?', traces_of:'Ślady',
   safe_t:'Bezpieczeństwo przede wszystkim', safe_p:'Nie podchodź i nie rób zdjęć z bliska. Zgłoszenie bez zdjęcia jest warte tyle samo (+{xp} XP). Możesz zgłosić je później — do 7 dni wstecz.',
   photo_not_needed:'niepotrzebne', x_safe:'Bez podchodzenia',
@@ -814,11 +817,11 @@ Object.assign(STR.pl, {
   share_note:'Za udostępnienie: +5 XP raz dziennie.', share_pick:'Wybierz {net} z listy aplikacji',
   share_ig_desk:'Instagram nie pozwala publikować z komputera — zapisaliśmy obrazek. Wyślij go na telefon i dodaj w Instagramie.',
   share_tags:'#Tropami #DzikieWMieście', sh_sighting:'Spotkanie w mieście: {x} 🐾 Dodaj swoje obserwacje na mapie Tropami (+10 XP na start):',
-  support_t:'Wesprzyj Tropami', support_p:'Robimy mapę po godzinach. Kawa pomaga utrzymać serwery i dodawać nowe funkcje.', support_btn:'Postaw kawę',
+  support_thanks:'Dziękujemy za kawę! ☕ Dzięki Tobie mapa rośnie.', support_t:'Wesprzyj Tropami', support_p:'Robimy mapę po godzinach. Kawa pomaga utrzymać serwery i dodawać nowe funkcje.', support_btn:'Postaw kawę',
   b_rare_none:'', groups_h:'Grupy zwierząt',
 });
 Object.assign(STR.en, {
-  ev_q:'What did you see?', ev_seen:'Animal', ev_traces:'Traces', ev_traces_p:'Tracks, rooting, a burrow, a nest — they count too and help find the places where animals live.',
+  ev_q:'Animal or traces?', ev_seen:'Animal', ev_traces:'Traces', ev_traces_p:'Tracks, rooting, a burrow, a nest — they count too and help find the places where animals live.',
   tr_label:'What traces?', traces_of:'Traces',
   safe_t:'Safety first', safe_p:'Do not approach and do not take close-up photos. A report without a photo is worth just as much (+{xp} XP). You can report it later — up to 7 days back.',
   photo_not_needed:'not needed', x_safe:'Kept your distance',
@@ -838,14 +841,873 @@ Object.assign(STR.en, {
   share_note:'Sharing earns +5 XP once a day.', share_pick:'Choose {net} from the app list',
   share_ig_desk:'Instagram does not allow posting from a computer — we saved the image. Send it to your phone and add it in Instagram.',
   share_tags:'#Tropami #UrbanWildlife', sh_sighting:'City wildlife encounter: {x} 🐾 Add yours to the Tropami map (+10 XP to start):',
-  support_t:'Support Tropami', support_p:'We build the map after hours. A coffee helps keep the servers running and add new features.', support_btn:'Buy a coffee',
+  support_thanks:'Thank you for the coffee! ☕ You help the map grow.', support_t:'Support Tropami', support_p:'We build the map after hours. A coffee helps keep the servers running and add new features.', support_btn:'Buy a coffee',
   b_rare_none:'', groups_h:'Animal groups',
 });
-const t = k => STR[LANG][k] ?? STR.pl[k] ?? k;
+STR.de = {
+ "search": "Stadt oder Adresse suchen",
+ "me_aria": "Dein Level und deine Abzeichen",
+ "locate_aria": "Meinen Standort zeigen",
+ "close": "Schließen",
+ "mode_pins": "Sichtungen",
+ "mode_heat": "Hotspots",
+ "tab_map": "Karte",
+ "tab_quests": "Aufgaben",
+ "tab_report": "Melden",
+ "tab_atlas": "Atlas",
+ "tab_rank": "Rangliste",
+ "add_hint": "<b>Setze die Nadel</b> dorthin, wo du das Tier gesehen hast. Verschiebe die Karte oder tippe darauf.",
+ "cancel": "Abbrechen",
+ "here": "Hier",
+ "form_title": "Was hast du gesehen?",
+ "atlas_title": "Dein Atlas",
+ "t_1": "24 Stunden",
+ "t_7": "Woche",
+ "t_30": "Monat",
+ "t_all": "Gesamte Zeit",
+ "period": "Zeitraum",
+ "all": "Alle",
+ "note_zoom_city": "Zoome in deine Stadt",
+ "note_empty": "Hier hat noch niemand etwas gemeldet. Sei die oder der Erste!",
+ "note_heat_empty": "Für die Heatmap gibt es hier noch keine Daten",
+ "streak_title": "Tagesserie",
+ "your_sighting": "Das ist deine Sichtung",
+ "confirmed": "Bestätigt",
+ "confirm_btn": "Ich habe es auch gesehen",
+ "loading_photo": "Foto wird geladen…",
+ "photo_na": "Foto nicht verfügbar",
+ "photo_err": "Das Foto konnte nicht geladen werden",
+ "photo_of": "Foto",
+ "behavior": "Verhalten",
+ "reported_by": "Gemeldet von",
+ "you": "Du",
+ "anon": "Anonym",
+ "confirmations": "Bestätigungen",
+ "unknown": "Unbekannt",
+ "saving": "Wird gespeichert…",
+ "confirm_fail": "Bestätigung fehlgeschlagen",
+ "sightings": "Sichtungen",
+ "last": "Zuletzt",
+ "report_here": "Hier eine Sichtung melden",
+ "f_species": "Art",
+ "f_when": "Wann",
+ "f_behavior": "Verhalten",
+ "optional": "(optional)",
+ "f_note": "Notiz",
+ "f_note_ph": "z. B. drei Frischlinge am Weg",
+ "f_photo": "Foto",
+ "add_photo": "Foto hinzufügen",
+ "change_photo": "Foto ändern",
+ "compressing": "Wird komprimiert…",
+ "f_reward": "Belohnung",
+ "submit": "Sichtung melden",
+ "x_sighting": "Sichtung",
+ "x_photo": "Foto",
+ "photo_read_err": "Das Foto konnte nicht gelesen werden. Versuche eine JPG- oder PNG-Datei.",
+ "e_species": "Wähle eine Art",
+ "e_when": "Gib Datum und Uhrzeit ein",
+ "e_future": "Das Datum darf nicht in der Zukunft liegen",
+ "e_old": "Du kannst nur Sichtungen der letzten 7 Tage melden",
+ "save_fail": "Speichern fehlgeschlagen",
+ "no_space": "Zu wenig Speicher im Browser — ohne Foto gespeichert",
+ "r_saved": "Sichtung gespeichert",
+ "r_thanks": "Danke für die Bestätigung",
+ "r_confirm": "Sichtung bestätigt",
+ "r_total": "insgesamt",
+ "r_quest": "Aufgabe",
+ "r_done": "erledigt",
+ "r_new_level": "Neues Level",
+ "r_to": "bis",
+ "r_max": "Höchstes Level",
+ "r_badge": "Neues Abzeichen",
+ "r_badges": "Neue Abzeichen",
+ "next": "Weiter",
+ "q_today_done": "Heute erledigt — komm morgen wieder.",
+ "q_keep": "Öffne die App heute, damit deine Serie bleibt.",
+ "q_start": "Komm täglich zurück — jeder Tag bringt +3 XP.",
+ "q_in_row": "in Folge",
+ "q_weekly": "Wochenaufgaben",
+ "q_new_in": "Neue Aufgaben: noch",
+ "q_all3": "Schaffe alle drei für das Abzeichen „Aufgabenprofi“.",
+ "days": [
+  "Mo",
+  "Di",
+  "Mi",
+  "Do",
+  "Fr",
+  "Sa",
+  "So"
+ ],
+ "your_level": "Dein Level",
+ "species_h": "Arten",
+ "badges_h": "Abzeichen",
+ "points_h": "So sammelst du Punkte",
+ "p_each": "Jede Sichtung",
+ "p_photo": "Sichtung mit Foto",
+ "p_give": "Du bestätigst eine fremde Sichtung",
+ "p_get": "Jemand bestätigt deine",
+ "p_day": "Jeder Tag mit der App",
+ "checkin_toast": "+3 XP für heute · Serie {n}",
+ "src_label": "Quelle",
+ "src_link": "Originalbeobachtung ansehen",
+ "src_note": "Eine echte Beobachtung aus offenen Daten (iNaturalist über GBIF). Wir zeigen sie, damit du siehst, wer in der Nähe lebt — sie zählt nicht für die Rangliste.",
+ "settings_h": "Einstellungen",
+ "lang_l": "Sprache",
+ "lang_auto": "Automatisch",
+ "map_style_l": "Kartenstil",
+ "needs_key": "braucht einen CARTO-Schlüssel",
+ "style_note": "Der Stil wird in diesem Browser gespeichert. Wähle den, der dir am besten gefällt.",
+ "near": "In der Nähe",
+ "world": "Welt",
+ "week": "Woche",
+ "all_time": "Gesamt",
+ "rank_loading": "Rangliste wird geladen…",
+ "near_note": "„In der Nähe“ wird von der Kartenmitte aus gemessen.",
+ "demo_rank": "Demomodus: Die anderen Spielerinnen und Spieler sind Beispieldaten.",
+ "not_in_rank": "Du bist noch nicht in dieser Rangliste. Melde eine Sichtung in dieser Gegend.",
+ "rank_empty": "Hier hat in diesem Zeitraum noch niemand Punkte gesammelt. Du kannst die oder der Erste sein.",
+ "rank_fail": "Die Rangliste konnte nicht geladen werden",
+ "playing_as": "Du spielst als",
+ "change": "Ändern",
+ "save": "Speichern",
+ "nick_ph": "Spitzname, 2–24 Zeichen",
+ "nick_l": "Spitzname",
+ "nick_short": "Der Spitzname muss mindestens 2 Zeichen haben",
+ "nick_saved": "Spitzname gespeichert",
+ "nick_fail": "Der Spitzname wurde nicht gespeichert",
+ "no_results": "Nichts gefunden",
+ "search_down": "Die Suche antwortet nicht. Versuche es gleich noch einmal.",
+ "geo_none": "Dieser Browser gibt keinen Standort weiter",
+ "geo_https": "Der Standort funktioniert nur über https:// oder localhost. Suche stattdessen nach deiner Stadt.",
+ "geo_denied": "Kein Zugriff auf deinen Standort. Erlaube ihn in den Browsereinstellungen oder suche nach deiner Stadt.",
+ "tiles_fail": "Die Grundkarte konnte nicht geladen werden. Prüfe deine Verbindung oder wähle im Atlas einen anderen Stil.",
+ "style_fail": "Dieser Kartenstil wurde nicht geladen, wir wechseln zurück zu OpenStreetMap.",
+ "lib_fail": "Die Kartenbibliothek konnte nicht geladen werden. Prüfe deine Internetverbindung und lade die Seite neu.",
+ "demo_notice": "Demomodus: Beispielsichtungen erscheinen rund um den Ort, den du ansiehst. Nur in diesem Browser gespeichert.",
+ "db_fallback": "Die Datenbank antwortet nicht oder die Migration supabase_v4.sql fehlt. Vorerst läuft der Demomodus — nur in diesem Browser gespeichert.",
+ "start_fail": "Die App konnte nicht gestartet werden",
+ "onb1_e": "",
+ "onb1_t": "Wir teilen unsere Städte mit wilden Tieren",
+ "onb1_p": "Wildschweine, Füchse, Igel und Hasen nutzen dieselben Parks und Straßen wie wir — in jeder Stadt. Markiere, wo du sie siehst, und gemeinsam kartieren wir die wilden Korridore.",
+ "onb2_e": "Melden in 20 Sekunden",
+ "onb2_t": "Ein Tier gesehen? Setz eine Nadel",
+ "onb2_p": "Tippe auf die Karte, wo das Tier war, oder nutze den orangefarbenen Knopf. Wähle die Art — ein Säugetier oder einen Vogel. Ein Foto ist willkommen.",
+ "onb3_e": "Das Spurensucher-Spiel",
+ "onb3_t": "Sammle XP und Abzeichen — auch an Tagen ohne Tiere",
+ "onb3_p": "XP gibt es für Sichtungen und Spuren, das tägliche Öffnen der App, das Tagesquiz und eingeladene Freunde. Jedes Level schaltet etwas frei: eine Spurensucher-Karte, eine goldene Nadel, ein Zertifikat mit deinem Namen und einen Platz im Bericht für die Stadt.",
+ "onb4_e": "Letzter Schritt",
+ "onb4_t": "Wie sollen wir dich nennen?",
+ "onb4_p": "Wir haben einen Spitznamen für dich ausgesucht — behalte ihn oder gib deinen eigenen ein. Du kannst ihn jederzeit im Profil ändern. Danach fragen wir nach deinem Standort, um die Karte um dich herum zu zeigen.",
+ "onb_nick_ph": "z. B. Fuchsspur",
+ "consent": "Ich bin einverstanden, dass Ort und Zeit meiner Meldungen gespeichert, unter meinem Spitznamen auf der Karte veröffentlicht und als anonymisierte Daten an Städte und Forschende weitergegeben werden (DSGVO). Du kannst die Einwilligung mit einer Nachricht an die Projektverwaltung widerrufen.",
+ "privacy_link": "Datenschutzerklärung",
+ "emergency": "Im Notfall rufe",
+ "back": "Zurück",
+ "onb_go": "Karte um mich herum zeigen",
+ "step": "Schritt",
+ "f_taxon_bird": "Welcher Vogel?",
+ "f_taxon_other": "Welches Tier?",
+ "f_taxon_ph_bird": "z. B. Elster, Specht, Reiher",
+ "f_taxon_ph_other": "z. B. Igel, Eichhörnchen, Marder",
+ "e_taxon_bird": "Schreib, welchen Vogel du gesehen hast",
+ "e_taxon_other": "Schreib, welches Tier du gesehen hast",
+ "report_tap": "Hier melden",
+ "popular": "Oft gesehen",
+ "pick_from_list": "Wähle die Art aus den Vorschlägen — so bleiben die Daten genau",
+ "no_match": "Nichts gefunden. Versuche einen anderen oder den lateinischen Namen.",
+ "species_db_off": "Die Artendatenbank antwortet nicht — gib den Namen selbst ein.",
+ "searching": "Suche…",
+ "did_you_know": "Wusstest du schon…",
+ "more_wiki": "Mehr auf Wikipedia",
+ "photo_by": "Foto",
+ "recognized": "Ausgewählt",
+ "obs_world": "Beob. weltweit",
+ "obs_near": "Beob. in der Nähe",
+ "edu_src": "Daten: iNaturalist, Wikipedia",
+ "fact_look": "So erkennst du es",
+ "fact_where": "Wo es lebt",
+ "fact_food": "Was es frisst",
+ "fact_life": "Wie es lebt",
+ "birds_h": "Vögel",
+ "birds_none": "Melde einen Vogel, dann erscheint er hier. 5 Arten = Abzeichen „Vogelkundler“.",
+ "perks_h": "Was dir XP bringen",
+ "perk_now": "deins",
+ "card_btn": "Spurensucher-Karte herunterladen",
+ "cert_btn": "Zertifikat herunterladen",
+ "share_fail": "Das Bild konnte nicht erstellt werden",
+ "unlocks": "Schaltet frei",
+ "next_unlock": "Nächste Belohnung",
+ "ago_now": "gerade eben",
+ "ago_min": "Min. her",
+ "ago_h": "Std. her",
+ "ago_y": "gestern",
+ "ago_d": "Tage her",
+ "profile_title": "Profil & Konto",
+ "profile_btn": "Profil & Konto",
+ "avatar_change": "Profilfoto ändern",
+ "avatar_remove": "Foto entfernen",
+ "avatar_saved": "Foto gespeichert",
+ "avatar_fail": "Das Foto konnte nicht gespeichert werden",
+ "phone_l": "Telefon",
+ "phone_hint": "Nur um dich wegen Preisen zu kontaktieren. Wir zeigen sie niemandem.",
+ "phone_bad": "Prüfe die Telefonnummer",
+ "marketing_l": "Ihr dürft mich wegen Preisen und Aktionen kontaktieren",
+ "profile_saved": "Profil gespeichert",
+ "profile_fail": "Das Profil konnte nicht gespeichert werden",
+ "acct_h": "Konto",
+ "acct_anon_t": "Dein Fortschritt liegt nur auf diesem Gerät",
+ "acct_anon_p": "Füge deine E-Mail hinzu, damit du nie XP, Abzeichen oder Sichtungen verlierst und dich einfach auf einem anderen Handy anmeldest. Kein Passwort: Wir schicken dir einen Code.",
+ "login_t": "Anmelden",
+ "login_p": "Gib die E-Mail deines Kontos ein. Der Fortschritt von diesem Gerät wird deinem Konto hinzugefügt.",
+ "email_l": "E-Mail",
+ "email_ph": "du@email.de",
+ "send_code": "Code senden",
+ "code_l": "Code aus der E-Mail",
+ "verify": "Bestätigen",
+ "code_sent": "Wir haben einen Code an {email} geschickt. Schau auch im Spam-Ordner nach.",
+ "resend": "Erneut senden",
+ "change_email": "Andere Adresse",
+ "have_account": "Ich habe schon ein Konto — anmelden",
+ "create_instead": "Noch kein Konto — meine E-Mail hinzufügen",
+ "email_bad": "Gib eine gültige E-Mail-Adresse ein",
+ "email_exists": "Dieses Konto gibt es schon. Melde dich an — der Fortschritt von diesem Gerät wird hinzugefügt.",
+ "no_account": "Mit dieser Adresse gibt es kein Konto. Füge deine E-Mail stattdessen diesem Gerät hinzu.",
+ "code_bad": "Der Code ist falsch oder abgelaufen",
+ "mail_off": "Die Anmeldung per E-Mail funktioniert noch nicht — wir richten den E-Mail-Versand ein. Bitte versuche es später.",
+ "rate_limit": "Zu viele Versuche. Warte eine Minute und versuche es erneut.",
+ "acct_err": "Etwas ist schiefgelaufen",
+ "acct_ok_p": "Dein Fortschritt ist sicher. Auf einem anderen Gerät meldest du dich mit dieser Adresse an.",
+ "account_created": "Konto bereit — dein Fortschritt ist sicher",
+ "logged_in": "Angemeldet",
+ "logged_in_merged": "Angemeldet. Sichtungen von diesem Gerät hinzugefügt: {n}",
+ "sign_out": "Abmelden",
+ "sign_out_q": "Auf diesem Gerät beginnst du von vorn. Dein Konto und dein Fortschritt bleiben auf dem Server.",
+ "sign_out_yes": "Ja, abmelden",
+ "signed_out": "Abgemeldet",
+ "delete_acct": "Konto und Daten löschen",
+ "delete_q": "Dein Spitzname, Foto, Telefon, deine Bestätigungen und Statistiken werden gelöscht. Sichtungen bleiben ohne deinen Namen auf der Karte. Das lässt sich nicht rückgängig machen.",
+ "delete_yes": "Ja, alles löschen",
+ "deleted": "Konto und Daten gelöscht",
+ "demo_acct": "Im Demomodus funktionieren Konten nicht.",
+ "save_progress": "Fortschritt sichern",
+ "save_progress_p": "Füge deine E-Mail hinzu, damit du XP und Abzeichen beim Handywechsel behältst.",
+ "onb_login": "Schon ein Konto? Anmelden",
+ "onb_need_consent": "Setze zuerst das Häkchen bei der Einwilligung",
+ "acct_opt_t": "Fortschritt sichern (optional)",
+ "acct_opt_p": "Melde dich an, damit du XP und Abzeichen beim Handywechsel behältst. Alles funktioniert auch ohne Anmeldung — dein Fortschritt liegt auf diesem Gerät.",
+ "login_soon": "Alles funktioniert ohne Anmeldung — dein Fortschritt ist auf diesem Gerät gespeichert. Die Anmeldung mit Google und Apple kommt bald.",
+ "cont_google": "Weiter mit Google",
+ "cont_apple": "Weiter mit Apple",
+ "cont_email": "Weiter mit E-Mail",
+ "signed_via": "Angemeldet mit {p}",
+ "oauth_fail": "Anmeldung fehlgeschlagen",
+ "nick_random": "Anderen Spitznamen wählen",
+ "nick_auto": "Wir haben einen Spitznamen für dich gewählt: {n}. Du kannst ihn im Profil ändern.",
+ "notif_h": "Benachrichtigungen",
+ "notif_l": "Erinnerungen",
+ "notif_p": "Tagesserie, Bestätigungen deiner Sichtungen, neue Tiere in der Nähe. Höchstens einmal am Tag, 10–20 Uhr.",
+ "notif_on": "Benachrichtigungen an",
+ "notif_off": "Benachrichtigungen aus",
+ "notif_blocked": "Benachrichtigungen sind in den Browser- oder Handyeinstellungen blockiert. Gib sie dort frei und komm zurück.",
+ "notif_unsupported": "Dieser Browser unterstützt keine Benachrichtigungen.",
+ "notif_ios": "Auf dem iPhone funktionieren Benachrichtigungen, wenn Tropami auf dem Home-Bildschirm ist: Safari → Teilen → „Zum Home-Bildschirm“, dann über das Symbol öffnen.",
+ "notif_app_old": "Diese App-Version unterstützt noch keine Benachrichtigungen. Lade die neue Version von der Tropami-Website herunter.",
+ "notif_fail": "Benachrichtigungen konnten nicht eingeschaltet werden",
+ "n_streak": "Tagesserie",
+ "n_confirm": "Bestätigungen",
+ "n_nearby": "Neu in der Nähe",
+ "n_weekly": "Neue Aufgaben",
+ "push_ask_t": "Möchtest du Erinnerungen von Tropami?",
+ "push_ask_p": "Wir sagen dir Bescheid, wenn jemand deine Sichtung bestätigt oder deine Serie bald endet. Höchstens einmal am Tag.",
+ "push_yes": "Ja, erinnere mich",
+ "push_no": "Jetzt nicht",
+ "push_card": "Serien-Erinnerungen einschalten",
+ "ok": "OK",
+ "privacy_h": "Datenschutz",
+ "stats_l": "Nutzungsstatistik",
+ "stats_p": "Sie hilft uns zu sehen, was in der App funktioniert. Wir verkaufen keine Daten.",
+ "ev_q": "Tier oder Spuren?",
+ "ev_seen": "Tier",
+ "ev_traces": "Spuren",
+ "ev_traces_p": "Fährten, aufgewühlter Boden, ein Bau, ein Nest — sie zählen auch und helfen, die Orte zu finden, an denen Tiere leben.",
+ "tr_label": "Welche Spuren?",
+ "traces_of": "Spuren",
+ "safe_t": "Sicherheit zuerst",
+ "safe_p": "Geh nicht näher heran und mach keine Nahaufnahmen. Eine Meldung ohne Foto ist genauso viel wert (+{xp} XP). Du kannst sie auch später melden — bis zu 7 Tage rückwirkend.",
+ "photo_not_needed": "nicht nötig",
+ "x_safe": "Abstand gehalten",
+ "x_traces": "Spuren",
+ "p_safe": "Wildschwein oder Wolf ohne Foto (Abstand halten!)",
+ "p_traces": "Tierspuren (Fährten, Bau, aufgewühlter Boden)",
+ "p_streak7": "Alle 7 Tage deiner Serie",
+ "p_quiz": "Tagesquiz (richtige Antwort / Versuch)",
+ "p_share": "Teilen (einmal am Tag)",
+ "p_invite": "Eine eingeladene Person meldet ihre erste Sichtung",
+ "p_welcome": "Start mit einer Einladung",
+ "quiz_h": "Tagesquiz",
+ "quiz_ok": "Richtig!",
+ "quiz_bad": "Fast!",
+ "quiz_done": "Neue Frage morgen",
+ "quiz_xp": "+{xp} XP",
+ "inv_h": "Freunde einladen",
+ "inv_p": "+{xp} XP für jede Person, die über deinen Link kommt und ihre erste Sichtung meldet. Sie bekommt +10 XP zum Start.",
+ "inv_btn": "Einladung senden",
+ "inv_stat": "Eingeladen: {n} · mit Sichtung: {ok}",
+ "inv_text": "Ich kartiere wilde Tiere in der Stadt mit Tropami. Mach mit — du bekommst +10 XP zum Start:",
+ "inv_copied": "Link kopiert",
+ "ref_welcome": "Willkommen! Du bist über eine Einladung gekommen — +10 XP zum Start",
+ "share_btn": "Zeig es her",
+ "share_btn_xp": "Zeig es her · +5 XP",
+ "share_done": "+5 XP fürs Teilen",
+ "share_story_cta": "Wilde Tiere in der Stadt gesehen?",
+ "share_story_cta2": "Trag sie auf der Karte ein",
+ "share_seen_by": "entdeckt von",
+ "share_code": "Code",
+ "share_save": "Bild speichern",
+ "share_copy": "Link kopieren",
+ "share_hold": "Halte das Bild gedrückt, um es zu speichern oder zu senden.",
+ "report_photo": "Foto melden",
+ "report_q": "Was stimmt mit dem Foto nicht?",
+ "rp_not_animal": "Darauf ist kein Tier",
+ "rp_person": "Eine Person oder ein Kennzeichen ist zu sehen",
+ "rp_bad": "Unangemessener Inhalt",
+ "rp_thanks": "Danke — wir prüfen dieses Foto",
+ "photo_pending": "Dein Foto wartet auf Prüfung — andere sehen es nach der Freigabe.",
+ "streak7_toast": "Eine ganze Woche in Folge! +15 XP",
+ "share_prep": "Bild wird vorbereitet…",
+ "share_h": "Teilen",
+ "share_more": "Mehr",
+ "share_save_s": "Speichern",
+ "share_copy_s": "Link",
+ "share_saved": "Bild gespeichert",
+ "share_note": "Teilen bringt einmal am Tag +5 XP.",
+ "share_pick": "Wähle {net} aus der App-Liste",
+ "share_ig_desk": "Instagram erlaubt kein Posten vom Computer — wir haben das Bild gespeichert. Schick es an dein Handy und füge es in Instagram hinzu.",
+ "share_tags": "#Tropami #WildtiereInDerStadt",
+ "sh_sighting": "Wildtier-Begegnung in der Stadt: {x} 🐾 Trag deine auf der Tropami-Karte ein (+10 XP zum Start):",
+ "support_thanks": "Danke für den Kaffee! ☕ Mit dir wächst die Karte.",
+ "support_t": "Tropami unterstützen",
+ "support_p": "Wir bauen die Karte nach Feierabend. Ein Kaffee hilft, die Server zu bezahlen und neue Funktionen zu bauen.",
+ "support_btn": "Kaffee spendieren",
+ "groups_h": "Tiergruppen"
+};
+STR.it = {
+ "search": "Cerca una città o un indirizzo",
+ "me_aria": "Il tuo livello e i tuoi distintivi",
+ "locate_aria": "Mostra la mia posizione",
+ "close": "Chiudi",
+ "mode_pins": "Avvistamenti",
+ "mode_heat": "Punti caldi",
+ "tab_map": "Mappa",
+ "tab_quests": "Sfide",
+ "tab_report": "Segnala",
+ "tab_atlas": "Atlante",
+ "tab_rank": "Classifica",
+ "add_hint": "<b>Posiziona il segnaposto</b> dove hai visto l’animale. Trascina la mappa o toccala.",
+ "cancel": "Annulla",
+ "here": "Qui",
+ "form_title": "Che cosa hai visto?",
+ "atlas_title": "Il tuo atlante",
+ "t_1": "24 ore",
+ "t_7": "Settimana",
+ "t_30": "Mese",
+ "t_all": "Sempre",
+ "period": "Periodo",
+ "all": "Tutti",
+ "note_zoom_city": "Avvicinati alla tua città",
+ "note_empty": "Qui nessuno ha ancora segnalato nulla. Sii il primo!",
+ "note_heat_empty": "Qui non ci sono ancora dati per la mappa di calore",
+ "streak_title": "Serie di giorni",
+ "your_sighting": "Questo è il tuo avvistamento",
+ "confirmed": "Confermato",
+ "confirm_btn": "L’ho visto anch’io",
+ "loading_photo": "Caricamento foto…",
+ "photo_na": "Foto non disponibile",
+ "photo_err": "Impossibile caricare la foto",
+ "photo_of": "Foto",
+ "behavior": "Comportamento",
+ "reported_by": "Segnalato da",
+ "you": "Tu",
+ "anon": "Esploratore anonimo",
+ "confirmations": "Conferme",
+ "unknown": "Sconosciuto",
+ "saving": "Salvataggio…",
+ "confirm_fail": "Impossibile confermare",
+ "sightings": "Avvistamenti",
+ "last": "Ultimo",
+ "report_here": "Segnala un avvistamento qui",
+ "f_species": "Specie",
+ "f_when": "Quando",
+ "f_behavior": "Comportamento",
+ "optional": "(facoltativo)",
+ "f_note": "Nota",
+ "f_note_ph": "es. tre cinghialetti sul sentiero",
+ "f_photo": "Foto",
+ "add_photo": "Aggiungi foto",
+ "change_photo": "Cambia foto",
+ "compressing": "Compressione…",
+ "f_reward": "Ricompensa",
+ "submit": "Segnala avvistamento",
+ "x_sighting": "Avvistamento",
+ "x_photo": "Foto",
+ "photo_read_err": "Impossibile leggere la foto. Prova con un file JPG o PNG.",
+ "e_species": "Scegli una specie",
+ "e_when": "Inserisci data e ora",
+ "e_future": "La data non può essere nel futuro",
+ "e_old": "Puoi segnalare solo avvistamenti degli ultimi 7 giorni",
+ "save_fail": "Impossibile salvare",
+ "no_space": "Spazio insufficiente nel browser — salvato senza foto",
+ "r_saved": "Avvistamento salvato",
+ "r_thanks": "Grazie per la conferma",
+ "r_confirm": "Avvistamento confermato",
+ "r_total": "in totale",
+ "r_quest": "Sfida",
+ "r_done": "completata",
+ "r_new_level": "Nuovo livello",
+ "r_to": "a",
+ "r_max": "Livello massimo",
+ "r_badge": "Nuovo distintivo",
+ "r_badges": "Nuovi distintivi",
+ "next": "Continua",
+ "q_today_done": "Oggi è fatta — torna domani.",
+ "q_keep": "Apri l’app oggi per mantenere la serie.",
+ "q_start": "Torna ogni giorno — ogni giorno vale +3 XP.",
+ "q_in_row": "di fila",
+ "q_weekly": "Sfide della settimana",
+ "q_new_in": "nuove tra",
+ "q_all3": "Completale tutte e tre per il distintivo Stacanovista.",
+ "days": [
+  "Lu",
+  "Ma",
+  "Me",
+  "Gi",
+  "Ve",
+  "Sa",
+  "Do"
+ ],
+ "your_level": "Il tuo livello",
+ "species_h": "Specie",
+ "badges_h": "Distintivi",
+ "points_h": "Come guadagnare punti",
+ "p_each": "Ogni avvistamento",
+ "p_photo": "Avvistamento con foto",
+ "p_give": "Confermi l’avvistamento di qualcuno",
+ "p_get": "Qualcuno conferma il tuo",
+ "p_day": "Ogni giorno con l’app",
+ "checkin_toast": "+3 XP per oggi · serie {n}",
+ "src_label": "Fonte",
+ "src_link": "Vedi l’osservazione originale",
+ "src_note": "Un’osservazione reale da dati aperti (iNaturalist tramite GBIF). La mostriamo perché tu veda chi vive nei dintorni — non conta per la classifica.",
+ "settings_h": "Impostazioni",
+ "lang_l": "Lingua",
+ "lang_auto": "Automatica",
+ "map_style_l": "Stile della mappa",
+ "needs_key": "serve una chiave CARTO",
+ "style_note": "Lo stile viene salvato in questo browser. Scegli quello che ti piace di più.",
+ "near": "Vicino",
+ "world": "Mondo",
+ "week": "Settimana",
+ "all_time": "Sempre",
+ "rank_loading": "Caricamento classifica…",
+ "near_note": "“Vicino” si misura dal centro della mappa.",
+ "demo_rank": "Modalità demo: gli altri giocatori sono dati di esempio.",
+ "not_in_rank": "Non sei ancora in questa classifica. Segnala un avvistamento in questa zona.",
+ "rank_empty": "Qui nessuno ha ancora guadagnato punti in questo periodo. Puoi essere il primo.",
+ "rank_fail": "Impossibile caricare la classifica",
+ "playing_as": "Giochi come",
+ "change": "Cambia",
+ "save": "Salva",
+ "nick_ph": "Soprannome, 2–24 caratteri",
+ "nick_l": "Soprannome",
+ "nick_short": "Il soprannome deve avere almeno 2 caratteri",
+ "nick_saved": "Soprannome salvato",
+ "nick_fail": "Il soprannome non è stato salvato",
+ "no_results": "Nessun risultato",
+ "search_down": "La ricerca non risponde. Riprova tra poco.",
+ "geo_none": "Questo browser non condivide la posizione",
+ "geo_https": "La posizione funziona solo con https:// o localhost. Cerca invece la tua città.",
+ "geo_denied": "Nessun accesso alla posizione. Attivala nelle impostazioni del browser o cerca la tua città.",
+ "tiles_fail": "Impossibile caricare la mappa di base. Controlla la connessione o scegli un altro stile nell’Atlante.",
+ "style_fail": "Questo stile di mappa non si è caricato, torniamo a OpenStreetMap.",
+ "lib_fail": "Impossibile caricare la libreria della mappa. Controlla la connessione e ricarica la pagina.",
+ "demo_notice": "Modalità demo: gli avvistamenti di esempio compaiono intorno al luogo che stai guardando. Salvati solo in questo browser.",
+ "db_fallback": "Il database non risponde o manca la migrazione supabase_v4.sql. Per ora è attiva la modalità demo — salvato solo in questo browser.",
+ "start_fail": "Impossibile avviare l’app",
+ "onb1_e": "",
+ "onb1_t": "Condividiamo le nostre città con gli animali selvatici",
+ "onb1_p": "Cinghiali, volpi, ricci e lepri usano gli stessi parchi e le stesse strade che usiamo noi — in ogni città. Segna dove li vedi e insieme mapperemo i corridoi selvatici.",
+ "onb2_e": "Segnala in 20 secondi",
+ "onb2_t": "Hai visto un animale? Metti un segnaposto",
+ "onb2_p": "Tocca la mappa dove si trovava l’animale o usa il pulsante arancione. Scegli la specie — un mammifero o un uccello. Una foto è benvenuta.",
+ "onb3_e": "Il gioco dell’esploratore",
+ "onb3_t": "Raccogli XP e distintivi — anche nei giorni senza animali",
+ "onb3_p": "Guadagni XP con avvistamenti e tracce, aprendo l’app ogni giorno, con il quiz del giorno e invitando amici. Ogni livello sblocca qualcosa: una carta dell’esploratore, un segnaposto dorato, un attestato con il tuo nome e un posto nel rapporto per la città.",
+ "onb4_e": "Ultimo passo",
+ "onb4_t": "Come ti chiamiamo?",
+ "onb4_p": "Abbiamo scelto un soprannome per te — tienilo o scrivi il tuo. Puoi cambiarlo quando vuoi nel profilo. Poi ti chiederemo la posizione per mostrarti la mappa intorno a te.",
+ "onb_nick_ph": "es. TracciaVolpe",
+ "consent": "Accetto che il luogo e l’ora delle mie segnalazioni vengano salvati, pubblicati sulla mappa con il mio soprannome e condivisi come dati anonimizzati con città e ricercatori (GDPR). Puoi revocare il consenso scrivendo all’amministratore del progetto.",
+ "privacy_link": "Informativa sulla privacy",
+ "emergency": "In caso di emergenza chiama",
+ "back": "Indietro",
+ "onb_go": "Mostra la mappa intorno a me",
+ "step": "Passo",
+ "f_taxon_bird": "Quale uccello?",
+ "f_taxon_other": "Quale animale?",
+ "f_taxon_ph_bird": "es. gazza, picchio, airone",
+ "f_taxon_ph_other": "es. riccio, scoiattolo, faina",
+ "e_taxon_bird": "Scrivi quale uccello hai visto",
+ "e_taxon_other": "Scrivi quale animale hai visto",
+ "report_tap": "Segnala qui",
+ "popular": "Visti spesso",
+ "pick_from_list": "Scegli la specie tra i suggerimenti — così i dati restano precisi",
+ "no_match": "Nessun risultato. Prova un altro nome o il nome latino.",
+ "species_db_off": "Il database delle specie non risponde — scrivi tu il nome.",
+ "searching": "Ricerca…",
+ "did_you_know": "Lo sapevi…",
+ "more_wiki": "Altro su Wikipedia",
+ "photo_by": "Foto",
+ "recognized": "Selezionato",
+ "obs_world": "oss. nel mondo",
+ "obs_near": "oss. nei dintorni",
+ "edu_src": "Dati: iNaturalist, Wikipedia",
+ "fact_look": "Come riconoscerlo",
+ "fact_where": "Dove vive",
+ "fact_food": "Cosa mangia",
+ "fact_life": "Come vive",
+ "birds_h": "Uccelli",
+ "birds_none": "Segnala un uccello e comparirà qui. 5 specie = distintivo Birdwatcher.",
+ "perks_h": "Cosa ti danno gli XP",
+ "perk_now": "tuo",
+ "card_btn": "Scarica la carta dell’esploratore",
+ "cert_btn": "Scarica l’attestato",
+ "share_fail": "Impossibile preparare l’immagine",
+ "unlocks": "Sblocca",
+ "next_unlock": "Prossima ricompensa",
+ "ago_now": "proprio ora",
+ "ago_min": "min fa",
+ "ago_h": "h fa",
+ "ago_y": "ieri",
+ "ago_d": "giorni fa",
+ "profile_title": "Profilo e account",
+ "profile_btn": "Profilo e account",
+ "avatar_change": "Cambia foto del profilo",
+ "avatar_remove": "Rimuovi foto",
+ "avatar_saved": "Foto salvata",
+ "avatar_fail": "Impossibile salvare la foto",
+ "phone_l": "Telefono",
+ "phone_hint": "Solo per contattarti per i premi. Non lo mostriamo mai a nessuno.",
+ "phone_bad": "Controlla il numero di telefono",
+ "marketing_l": "Potete contattarmi per premi e iniziative",
+ "profile_saved": "Profilo salvato",
+ "profile_fail": "Impossibile salvare il profilo",
+ "acct_h": "Account",
+ "acct_anon_t": "I tuoi progressi sono solo su questo dispositivo",
+ "acct_anon_p": "Aggiungi la tua email per non perdere mai XP, distintivi o avvistamenti e accedere facilmente da un altro telefono. Niente password: ti inviamo un codice.",
+ "login_t": "Accedi",
+ "login_p": "Inserisci l’email del tuo account. I progressi di questo dispositivo verranno aggiunti al tuo account.",
+ "email_l": "Email",
+ "email_ph": "tu@email.it",
+ "send_code": "Invia codice",
+ "code_l": "Codice dall’email",
+ "verify": "Conferma",
+ "code_sent": "Abbiamo inviato un codice a {email}. Controlla anche la cartella spam.",
+ "resend": "Invia di nuovo",
+ "change_email": "Altro indirizzo",
+ "have_account": "Ho già un account — accedi",
+ "create_instead": "Non ho un account — aggiungi la mia email",
+ "email_bad": "Inserisci un indirizzo email valido",
+ "email_exists": "Questo account esiste già. Accedi — i progressi di questo dispositivo verranno aggiunti.",
+ "no_account": "Non esiste un account con questo indirizzo. Aggiungi invece la tua email a questo dispositivo.",
+ "code_bad": "Il codice è errato o scaduto",
+ "mail_off": "L’accesso via email non funziona ancora — stiamo configurando l’invio delle email. Riprova più tardi.",
+ "rate_limit": "Troppi tentativi. Aspetta un minuto e riprova.",
+ "acct_err": "Qualcosa è andato storto",
+ "acct_ok_p": "I tuoi progressi sono al sicuro. Su un altro dispositivo accedi con questo indirizzo.",
+ "account_created": "Account pronto — i tuoi progressi sono al sicuro",
+ "logged_in": "Accesso effettuato",
+ "logged_in_merged": "Accesso effettuato. Avvistamenti aggiunti da questo dispositivo: {n}",
+ "sign_out": "Esci",
+ "sign_out_q": "Su questo dispositivo ricomincerai da zero. Il tuo account e i progressi restano sul server.",
+ "sign_out_yes": "Sì, esci",
+ "signed_out": "Disconnesso",
+ "delete_acct": "Elimina account e dati",
+ "delete_q": "Soprannome, foto, telefono, conferme e statistiche verranno eliminati. Gli avvistamenti restano sulla mappa senza il tuo nome. L’operazione è irreversibile.",
+ "delete_yes": "Sì, elimina tutto",
+ "deleted": "Account e dati eliminati",
+ "demo_acct": "In modalità demo gli account non funzionano.",
+ "save_progress": "Salva i tuoi progressi",
+ "save_progress_p": "Aggiungi la tua email per conservare XP e distintivi quando cambi telefono.",
+ "onb_login": "Hai già un account? Accedi",
+ "onb_need_consent": "Prima spunta la casella del consenso",
+ "acct_opt_t": "Salva i progressi (facoltativo)",
+ "acct_opt_p": "Accedi per conservare XP e distintivi quando cambi telefono. Tutto funziona anche senza accesso — i tuoi progressi sono su questo dispositivo.",
+ "login_soon": "Tutto funziona senza accesso — i tuoi progressi sono salvati su questo dispositivo. L’accesso con Google e Apple arriverà presto.",
+ "cont_google": "Continua con Google",
+ "cont_apple": "Continua con Apple",
+ "cont_email": "Continua con l’email",
+ "signed_via": "Accesso con {p}",
+ "oauth_fail": "Impossibile accedere",
+ "nick_random": "Scegli un altro soprannome",
+ "nick_auto": "Abbiamo scelto un soprannome per te: {n}. Puoi cambiarlo nel profilo.",
+ "notif_h": "Notifiche",
+ "notif_l": "Promemoria",
+ "notif_p": "Serie di giorni, conferme dei tuoi avvistamenti, nuovi animali nei dintorni. Al massimo una volta al giorno, 10:00–20:00.",
+ "notif_on": "Notifiche attive",
+ "notif_off": "Notifiche disattivate",
+ "notif_blocked": "Le notifiche sono bloccate nelle impostazioni del browser o del telefono. Sbloccale lì e torna qui.",
+ "notif_unsupported": "Questo browser non supporta le notifiche.",
+ "notif_ios": "Su iPhone le notifiche funzionano quando Tropami è nella schermata Home: Safari → Condividi → “Aggiungi alla schermata Home”, poi aprila dall’icona.",
+ "notif_app_old": "Questa versione dell’app non supporta ancora le notifiche. Scarica la nuova versione dal sito di Tropami.",
+ "notif_fail": "Impossibile attivare le notifiche",
+ "n_streak": "Serie di giorni",
+ "n_confirm": "Conferme",
+ "n_nearby": "Novità nei dintorni",
+ "n_weekly": "Nuove sfide",
+ "push_ask_t": "Vuoi i promemoria di Tropami?",
+ "push_ask_p": "Ti avviseremo quando qualcuno conferma il tuo avvistamento o la tua serie sta per finire. Al massimo una volta al giorno.",
+ "push_yes": "Sì, ricordamelo",
+ "push_no": "Non ora",
+ "push_card": "Attiva i promemoria della serie",
+ "ok": "OK",
+ "privacy_h": "Privacy",
+ "stats_l": "Statistiche d’uso",
+ "stats_p": "Ci aiutano a capire cosa funziona nell’app. Non vendiamo i dati.",
+ "ev_q": "Animale o tracce?",
+ "ev_seen": "Animale",
+ "ev_traces": "Tracce",
+ "ev_traces_p": "Impronte, terreno rivoltato, una tana, un nido — contano anche loro e aiutano a trovare i luoghi in cui vivono gli animali.",
+ "tr_label": "Quali tracce?",
+ "traces_of": "Tracce",
+ "safe_t": "Prima la sicurezza",
+ "safe_p": "Non avvicinarti e non scattare foto da vicino. Una segnalazione senza foto vale lo stesso (+{xp} XP). Puoi segnalarla anche dopo — fino a 7 giorni prima.",
+ "photo_not_needed": "non serve",
+ "x_safe": "Distanza mantenuta",
+ "x_traces": "Tracce",
+ "p_safe": "Cinghiale o lupo senza foto (stai lontano!)",
+ "p_traces": "Tracce di animali (impronte, tana, terreno rivoltato)",
+ "p_streak7": "Ogni 7 giorni della tua serie",
+ "p_quiz": "Quiz del giorno (risposta giusta / tentativo)",
+ "p_share": "Condivisione (una volta al giorno)",
+ "p_invite": "Un amico invitato segnala il suo primo avvistamento",
+ "p_welcome": "Iscrizione con un invito",
+ "quiz_h": "Quiz del giorno",
+ "quiz_ok": "Esatto!",
+ "quiz_bad": "Quasi!",
+ "quiz_done": "Nuova domanda domani",
+ "quiz_xp": "+{xp} XP",
+ "inv_h": "Invita amici",
+ "inv_p": "+{xp} XP per ogni persona che arriva con il tuo link e segnala il suo primo avvistamento. Lei riceve +10 XP per iniziare.",
+ "inv_btn": "Invia un invito",
+ "inv_stat": "Invitati: {n} · con un avvistamento: {ok}",
+ "inv_text": "Sto mappando gli animali selvatici in città con Tropami. Unisciti — ricevi +10 XP per iniziare:",
+ "inv_copied": "Link copiato",
+ "ref_welcome": "Benvenuto! Sei arrivato con un invito — +10 XP per iniziare",
+ "share_btn": "Mostralo",
+ "share_btn_xp": "Mostralo · +5 XP",
+ "share_done": "+5 XP per la condivisione",
+ "share_story_cta": "Vedi animali selvatici in città?",
+ "share_story_cta2": "Mettili sulla mappa",
+ "share_seen_by": "avvistato da",
+ "share_code": "codice",
+ "share_save": "Salva immagine",
+ "share_copy": "Copia link",
+ "share_hold": "Tieni premuta l’immagine per salvarla o inviarla.",
+ "report_photo": "Segnala foto",
+ "report_q": "Che problema ha la foto?",
+ "rp_not_animal": "Non c’è nessun animale",
+ "rp_person": "Si vede una persona o una targa",
+ "rp_bad": "Contenuto inappropriato",
+ "rp_thanks": "Grazie — controlleremo questa foto",
+ "photo_pending": "La tua foto è in attesa di verifica — gli altri la vedranno dopo l’approvazione.",
+ "streak7_toast": "Una settimana intera di fila! +15 XP",
+ "share_prep": "Preparazione dell’immagine…",
+ "share_h": "Condividi",
+ "share_more": "Altro",
+ "share_save_s": "Salva",
+ "share_copy_s": "Link",
+ "share_saved": "Immagine salvata",
+ "share_note": "Condividere vale +5 XP una volta al giorno.",
+ "share_pick": "Scegli {net} dall’elenco delle app",
+ "share_ig_desk": "Instagram non permette di pubblicare dal computer — abbiamo salvato l’immagine. Inviala al telefono e aggiungila su Instagram.",
+ "share_tags": "#Tropami #FaunaUrbana",
+ "sh_sighting": "Incontro selvatico in città: {x} 🐾 Aggiungi i tuoi sulla mappa di Tropami (+10 XP per iniziare):",
+ "support_thanks": "Grazie per il caffè! ☕ Grazie a te la mappa cresce.",
+ "support_t": "Sostieni Tropami",
+ "support_p": "Costruiamo la mappa nel tempo libero. Un caffè aiuta a pagare i server e ad aggiungere nuove funzioni.",
+ "support_btn": "Offri un caffè",
+ "groups_h": "Gruppi di animali"
+};
+/* ---------- i18n: niemiecki i włoski (dane poza STR) ---------- */
+const QUIZ_DE = [
+  ['Was solltest du einem Igel NICHT zu trinken geben?', ['Kuhmilch','Wasser','Nichts, er findet selbst etwas'], 0, 'Igel vertragen keine Laktose — von Milch werden sie krank. Eine flache Schale Wasser hilft bei Hitze am meisten.'],
+  ['Wann kommen junge Füchse zur Welt?', ['Im Frühling','Im Sommer','Im Winter'], 0, 'Welpen kommen meist im März und April zur Welt und spielen im Mai vor dem Bau.'],
+  ['Du triffst ein Wildschwein in deinem Viertel. Was tust du?', ['Ruhig zurückweichen','Näher ran für ein Foto','Ihm Futter zuwerfen'], 0, 'Lass dem Wildschwein einen Fluchtweg und entferne dich. Füttern lässt Wildschweine wiederkommen und die Scheu verlieren.'],
+  ['Halten Eichhörnchen Winterschlaf?', ['Nein, sie sind das ganze Jahr aktiv','Ja, bis zum Frühling','Nur die Männchen'], 0, 'Im Winter verlassen Eichhörnchen ihr Nest nur seltener und leben von ihren Herbstvorräten.'],
+  ['Welcher Vogel erkennt sich im Spiegel?', ['Die Elster','Die Taube','Der Spatz'], 0, 'Die Elster hat als erstes Nicht-Säugetier den Spiegeltest bestanden — einer der klügsten Vögel überhaupt.'],
+  ['Welcher Vogel kann bis zu 10 Monate in der Luft bleiben, ohne zu landen?', ['Der Mauersegler','Die Rauchschwalbe','Die Möwe'], 0, 'Mauersegler fressen, trinken und schlafen im Flug. Sie landen fast nur am Nest.'],
+  ['Woran erkennst du, dass in der Nähe ein Biber lebt?', ['Bäume, wie ein Bleistift angenagt','Erdhaufen auf dem Rasen','Ausgetretene Pfade im Schnee'], 0, 'Ein Biber nagt Bäume so an, dass der Stumpf wie ein gespitzter Bleistift aussieht.'],
+  ['Morgens sieht ein Rasen aus wie umgepflügt. Wer war das?', ['Wildschweine auf der Suche nach Engerlingen','Ein Maulwurf','Ein Igel'], 0, 'Das ist ein Wühlplatz — Wildschweine drehen die Grasnarbe um, um Larven und Wurzeln zu finden. Melde ihn in Tropami als Spuren!'],
+  ['Wer ruft nachts „huu-hu-huuu“?', ['Der Waldkauz','Der Kolkrabe','Der Specht'], 0, 'Der Waldkauz ist die häufigste Eule in Städten — er lebt in Parks und auf alten Friedhöfen.'],
+  ['Du findest ein einzelnes Rehkitz im Gras. Was tust du?', ['Weggehen und es nicht anfassen','Es zum Tierarzt bringen','Es streicheln, damit es sich beruhigt'], 0, 'Die Mutter versteckt das Kitz und kommt zum Säugen zurück. Menschengeruch kann dazu führen, dass sie es verlässt.'],
+  ['Ein junger Vogel mit Federn hüpft am Boden und kann nicht fliegen. Was tust du?', ['Ihn lassen — die Eltern sind nah','Ihn mit nach Hause nehmen','Ihn mit Gewalt zurück ins Nest setzen'], 0, 'Das ist ein Ästling, der fliegen lernt, und die Eltern füttern ihn noch. Hilf, indem du Katzen und Hunde fernhältst.'],
+  ['Warum sollte man Enten kein Brot geben?', ['Es schadet ihnen und verschmutzt das Wasser','Enten mögen es nicht','Sie sind schon satt'], 0, 'Brot hat nicht die Nährstoffe, die Enten brauchen, und Reste verderben das Wasser. Besser: Haferflocken, Mais, gefrorene Erbsen.'],
+  ['Wie viele Insekten kann eine winzige Zwergfledermaus in einer Nacht fressen?', ['Bis zu etwa 3000','Etwa 10','Etwa 100'], 0, 'Fledermäuse sind natürliche Mückenjäger. Den Winter verbringen sie in Kellern, alten Festungen und Mauerritzen.'],
+  ['Welches Tier zerbeißt gern Kabel in Autos?', ['Der Steinmarder','Der Fuchs','Der Igel'], 0, 'Steinmarder verstecken sich gern unter der Motorhaube — warm und dunkel.'],
+  ['Du siehst einen Wolf in der Nähe von Häusern. Was tust du?', ['Abstand halten, Hund anleinen, melden','Ihm mit dem Handy folgen','Ihn heranrufen'], 0, 'Wölfe meiden Menschen. Halte Abstand, renne nicht und füttere nie. Melde einen Wolf im Siedlungsgebiet.'],
+  ['Welchen Laut gibt ein Fuchs in der Paarungszeit im Winter von sich?', ['Einen durchdringenden Schrei','Schnurren','Pfeifen'], 0, 'Der Schrei einer Füchsin in einer Januarnacht wird oft für einen menschlichen Schrei gehalten.'],
+  ['Welcher Rabenvogel brütet oft in Schornsteinen?', ['Die Dohle','Der Eichelhäher','Der Kolkrabe'], 0, 'Dohlen lieben Löcher in Gebäuden und Schornsteine. Du erkennst sie an den hellen, silbrigen Augen.'],
+  ['Wie füttert man Vögel im Winter am besten?', ['Ungesalzenes Fett und Körner','Gesalzenes Brot','Essensreste'], 0, 'Salz und Gewürze schaden Vögeln. Füttere bei Frost und Schnee und reinige das Futterhaus regelmäßig.'],
+  ['Wann hängt man Nistkästen am besten auf?', ['Im Herbst oder Winter','Im Juni','Im August'], 0, 'Vögel suchen Ende des Winters Brutplätze, und im Winter dient ein Kasten auch als Unterschlupf.'],
+  ['Wie sehen junge Wildschweine aus?', ['Gestreift wie eine Wassermelone','Weiß gepunktet','Ganz schwarz'], 0, 'Frischlinge tragen helle Streifen zur Tarnung im Wald. Sie verschwinden nach einigen Monaten.'],
+  ['Wie viele Stacheln hat ein erwachsener Igel?', ['Etwa 6000','Etwa 600','Etwa 60.000'], 0, 'Ein Igel hat meist 5000 bis 7000 Stacheln — umgewandelte Haare.'],
+  ['Wo überwintern Weißstörche aus Polen?', ['In Afrika','In Skandinavien','Sie bleiben in Polen'], 0, 'Polnische Störche fliegen über den Bosporus und den Nahen Osten bis nach Ost- und Südafrika.'],
+  ['Welcher Vogel wird in europäischen Städten seltener?', ['Der Haussperling','Die Ringeltaube','Die Elster'], 0, 'Spatzen nehmen ab, auch weil Gebäuden Nischen und Küken Insekten fehlen. Nistkästen und wilde Ecken helfen.'],
+  ['Welche ist die größte Taube in Städten?', ['Die Ringeltaube','Die Türkentaube','Die Stadttaube'], 0, 'Die Ringeltaube erkennst du am weißen Fleck am Hals und am weißen Band auf dem Flügel.'],
+  ['Wann erreichte die Türkentaube Polen?', ['Im 20. Jahrhundert','Im Mittelalter','Vor 5 Jahren'], 0, 'Die Türkentaube hat sich im 20. Jahrhundert vom Balkan aus verbreitet und lebt heute in jeder Stadt.'],
+  ['Welches amerikanische Tier breitet sich schnell in Deutschland und Westpolen aus?', ['Der Waschbär','Der Dachs','Der Igel'], 0, 'Waschbären stammen aus Nordamerika. In Europa sind sie eine invasive Art.'],
+  ['Welche Papageien leben wild in London und Rom?', ['Halsbandsittiche','Aras','Kakadus'], 0, 'Die grünen Sittiche stammen von entflogenen Haustieren ab und kommen gut mit europäischen Wintern zurecht.'],
+  ['Zu welcher Familie gehört der Dachs?', ['Zu den Mardern, wie Marder und Otter','Zu den Hunden, wie der Fuchs','Zu den Igeln'], 0, 'Der Dachs ist der größte Marder in Polen. Er gräbt große Baue mit vielen Eingängen.'],
+  ['Was fressen Füchse in der Stadt?', ['Fast alles: Nager, Obst, Reste','Nur Fleisch','Nur Vögel'], 0, 'Füchse sind Allesfresser. Sie fangen Mäuse und Ratten und fressen auch Obst und Regenwürmer.'],
+  ['Ein Igel läuft mittags über den Rasen. Was kann das bedeuten?', ['Er ist vielleicht krank — ruf eine Wildtierhilfe an','Das ist normal','Bring ihn in den Wald'], 0, 'Igel sind nachtaktiv. Tagsüber im Freien brauchen sie oft Hilfe.'],
+  ['Welcher Vogel singt in Städten auch nachts unter Straßenlaternen?', ['Das Rotkehlchen','Der Spatz','Die Saatkrähe'], 0, 'Künstliches Licht lässt Rotkehlchen und Amseln auch nach Einbruch der Dunkelheit singen.'],
+  ['Woher kommen im Winter die großen Schwärme schwarzer Vögel in polnischen Städten?', ['Saatkrähen aus dem Osten','Kolkraben aus den Bergen','Stare aus Afrika'], 0, 'Im Winter kommen Saatkrähen aus Russland und Belarus in unsere Städte. Im Frühling fliegen sie zurück nach Osten.'],
+  ['Wie weit kann eine Eule ungefähr den Kopf drehen?', ['Etwa 270°','Etwa 90°','Volle 360°'], 0, 'Eulen haben 14 Halswirbel — doppelt so viele wie Menschen.'],
+  ['Pfotenabdrücke in einer geraden Linie, wie an einer Schnur. Von wem?', ['Von einem Fuchs','Von einer Hauskatze','Von einem Hasen'], 0, 'Der Fuchs setzt die Hinterpfote in den Abdruck der Vorderpfote, deshalb bildet die Spur eine saubere Linie.'],
+  ['Was passiert mit den Nüssen, die ein Eichhörnchen nicht wiederfindet?', ['Aus ihnen können Bäume wachsen','Sie verrotten immer','Fische fressen sie'], 0, 'So pflanzen Eichhörnchen und Eichelhäher Wälder. Ein Teil der vergrabenen Samen keimt.'],
+  ['Wie sieht ein Stockenten-Weibchen aus?', ['Braun und gesprenkelt','Mit grünem Kopf','Ganz weiß'], 0, 'Der grüne Kopf gehört dem Erpel. Das Weibchen ist braun, damit es auf dem Nest gut versteckt ist.'],
+  ['Warum kommen Wildschweine in die Städte?', ['Sie suchen leichtes Futter','Sie fliehen vor der Kälte','Sie mögen Licht'], 0, 'Mülltonnen, Gärten und Füttern sind eine leichte Mahlzeit. Schließ deine Tonnen und lass kein Essen liegen.'],
+  ['Wozu brauchen Forschende Tiermeldungen aus Städten?', ['Sie zeigen, wo sich Tiere bewegen','Um Touristen zu zählen','Sie brauchen sie nicht'], 0, 'Viele Meldungen zeigen Wildtierkorridore — Routen, die beim Bauen geschützt werden müssen.'],
+  ['Welchen Specht siehst du in einer Stadt am ehesten?', ['Den Buntspecht','Den Schwarzspecht','Den Dreizehenspecht'], 0, 'Der Buntspecht hat rote Unterschwanzfedern, das Männchen zusätzlich einen roten Fleck im Nacken.'],
+  ['Was frisst ein Graureiher an einem Stadtfluss?', ['Fische, Frösche und Nager','Körner','Blätter'], 0, 'Ein Reiher jagt geduldig und steht dabei reglos im flachen Wasser oder auf einer Wiese.'],
+];
+const QUIZ_IT = [
+  ['Che cosa NON dovresti dare da bere a un riccio?', ['Latte vaccino','Acqua','Niente, trova da solo'], 0, 'I ricci non digeriscono il lattosio — il latte li fa ammalare. Una ciotola bassa d’acqua quando fa caldo è l’aiuto migliore.'],
+  ['Quando nascono i cuccioli di volpe?', ['In primavera','In estate','In inverno'], 0, 'I cuccioli nascono di solito a marzo e aprile e a maggio escono a giocare vicino alla tana.'],
+  ['Incontri un cinghiale nel tuo quartiere. Che cosa fai?', ['Mi allontano con calma','Mi avvicino per una foto','Gli lancio del cibo'], 0, 'Lascia al cinghiale una via di fuga e allontanati. Dargli da mangiare lo fa tornare e gli fa perdere la paura delle persone.'],
+  ['Gli scoiattoli vanno in letargo?', ['No, sono attivi tutto l’anno','Sì, fino alla primavera','Solo i maschi'], 0, 'In inverno gli scoiattoli escono meno dal nido e vivono delle scorte autunnali.'],
+  ['Quale uccello si riconosce allo specchio?', ['La gazza','Il piccione','Il passero'], 0, 'La gazza è stato il primo non mammifero a superare il test dello specchio — uno degli uccelli più intelligenti.'],
+  ['Quale uccello può restare in volo fino a 10 mesi senza posarsi?', ['Il rondone','La rondine','Il gabbiano'], 0, 'I rondoni mangiano, bevono e dormono in volo. Si posano quasi solo al nido.'],
+  ['Come capisci che nei dintorni vive un castoro?', ['Alberi rosicchiati come una matita','Mucchietti di terra sul prato','Sentieri battuti nella neve'], 0, 'Il castoro rosicchia gli alberi così che il ceppo sembra una matita temperata.'],
+  ['Al mattino un prato sembra arato. Chi è stato?', ['Cinghiali in cerca di larve','Una talpa','Un riccio'], 0, 'È un’arata — i cinghiali rivoltano la cotica erbosa per trovare larve e radici. Segnalala su Tropami come tracce!'],
+  ['Chi chiama di notte con un lungo «uhuuu» tremolante?', ['L’allocco','Il corvo imperiale','Il picchio'], 0, 'L’allocco è il gufo più comune in città — vive nei parchi e nei vecchi cimiteri.'],
+  ['Trovi un piccolo di capriolo da solo nell’erba. Che cosa fai?', ['Mi allontano e non lo tocco','Lo porto dal veterinario','Lo accarezzo per calmarlo'], 0, 'La madre nasconde il piccolo e torna ad allattarlo. L’odore umano può farglielo abbandonare.'],
+  ['Un giovane uccello già piumato saltella a terra e non sa volare. Che cosa fai?', ['Lo lascio — i genitori sono vicini','Lo porto a casa','Lo rimetto a forza nel nido'], 0, 'È un giovane che sta imparando a volare e i genitori lo nutrono ancora. Aiuta tenendo lontani cani e gatti.'],
+  ['Perché non dare pane alle anatre?', ['Fa loro male e sporca l’acqua','Alle anatre non piace','Sono già sazie'], 0, 'Il pane non ha i nutrienti di cui le anatre hanno bisogno e gli avanzi rovinano l’acqua. Meglio: fiocchi d’avena, mais, piselli surgelati.'],
+  ['Quanti insetti può mangiare in una notte un minuscolo pipistrello nano?', ['Fino a circa 3000','Circa 10','Circa 100'], 0, 'I pipistrelli sono cacciatori naturali di zanzare. D’inverno si rifugiano in cantine, vecchie fortezze e crepe dei muri.'],
+  ['Quale animale ama rosicchiare i cavi delle auto?', ['La faina','La volpe','Il riccio'], 0, 'Le faine amano nascondersi sotto il cofano — è caldo e buio.'],
+  ['Vedi un lupo vicino alle case. Che cosa fai?', ['Sto a distanza, lego il cane, lo segnalo','Lo seguo con il telefono','Lo chiamo'], 0, 'I lupi evitano le persone. Mantieni la distanza, non correre e non dargli mai da mangiare. Segnala un lupo in zona abitata.'],
+  ['Che verso fa la volpe nella stagione degli amori, in inverno?', ['Un grido acuto','Fa le fusa','Fischia'], 0, 'Il grido di una volpe in una notte di gennaio viene spesso scambiato per un grido umano.'],
+  ['Quale corvide nidifica spesso nei camini?', ['La taccola','La ghiandaia','Il corvo imperiale'], 0, 'Le taccole amano i buchi negli edifici e i camini. Le riconosci dagli occhi chiari, argentei.'],
+  ['Qual è il modo migliore di nutrire gli uccelli d’inverno?', ['Grasso non salato e semi','Pane salato','Avanzi della cena'], 0, 'Sale e spezie fanno male agli uccelli. Nutrili con gelo e neve e pulisci regolarmente la mangiatoia.'],
+  ['Quando conviene appendere le cassette nido?', ['In autunno o in inverno','A giugno','Ad agosto'], 0, 'Gli uccelli scelgono il sito del nido alla fine dell’inverno, e d’inverno la cassetta può anche fare da riparo.'],
+  ['Che aspetto hanno i cuccioli di cinghiale?', ['A strisce, come un’anguria','A pois bianchi','Tutti neri'], 0, 'I cinghialetti hanno strisce chiare che li mimetizzano nel bosco. Spariscono dopo qualche mese.'],
+  ['Quanti aculei ha un riccio adulto?', ['Circa 6000','Circa 600','Circa 60.000'], 0, 'Un riccio ha di solito da 5000 a 7000 aculei — sono peli trasformati.'],
+  ['Dove passano l’inverno le cicogne bianche polacche?', ['In Africa','In Scandinavia','Restano in Polonia'], 0, 'Le cicogne polacche passano sopra il Bosforo e il Medio Oriente fino all’Africa orientale e meridionale.'],
+  ['Quale uccello sta diventando più raro nelle città europee?', ['Il passero','Il colombaccio','La gazza'], 0, 'I passeri calano anche perché agli edifici mancano gli anfratti e ai pulcini gli insetti. Cassette nido e angoli selvatici aiutano.'],
+  ['Qual è il piccione più grande in città?', ['Il colombaccio','La tortora dal collare','Il piccione di città'], 0, 'Riconosci il colombaccio dalla macchia bianca sul collo e dalla barra bianca sull’ala.'],
+  ['Quando la tortora dal collare è arrivata in Polonia?', ['Nel XX secolo','Nel Medioevo','5 anni fa'], 0, 'La tortora dal collare si è diffusa dai Balcani nel XX secolo e oggi vive in ogni città.'],
+  ['Quale animale americano si sta diffondendo rapidamente in Germania e nella Polonia occidentale?', ['Il procione','Il tasso','Il riccio'], 0, 'I procioni vengono dal Nord America. In Europa sono una specie invasiva.'],
+  ['Quali pappagalli vivono liberi a Londra e a Roma?', ['I parrocchetti dal collare','Gli ara','I cacatua'], 0, 'I parrocchetti verdi discendono da animali scappati e sopportano bene gli inverni europei.'],
+  ['A quale famiglia appartiene il tasso?', ['Ai mustelidi, come faina e lontra','Ai canidi, come la volpe','Agli erinaceidi'], 0, 'Il tasso è il mustelide più grande della Polonia. Scava grandi tane con molti ingressi.'],
+  ['Che cosa mangiano le volpi in città?', ['Quasi tutto: roditori, frutta, avanzi','Solo carne','Solo uccelli'], 0, 'Le volpi sono onnivore. Catturano topi e ratti e mangiano anche frutta e lombrichi.'],
+  ['Un riccio cammina su un prato a mezzogiorno. Che cosa può significare?', ['Forse sta male — chiama un centro di recupero','È normale','Portalo in un bosco'], 0, 'I ricci sono notturni. Allo scoperto di giorno spesso hanno bisogno di aiuto.'],
+  ['Quale uccello canta in città anche di notte sotto i lampioni?', ['Il pettirosso','Il passero','Il corvo comune'], 0, 'La luce artificiale fa cantare pettirossi e merli anche dopo il tramonto.'],
+  ['Da dove arrivano d’inverno i grandi stormi di uccelli neri nelle città polacche?', ['Sono corvi comuni dall’est','Corvi imperiali dalle montagne','Storni dall’Africa'], 0, 'D’inverno nelle nostre città arrivano corvi comuni da Russia e Bielorussia. In primavera tornano a est.'],
+  ['Di quanto può girare la testa un gufo, all’incirca?', ['Circa 270°','Circa 90°','Un giro completo di 360°'], 0, 'I gufi hanno 14 vertebre cervicali — il doppio degli esseri umani.'],
+  ['Impronte in una sola linea retta, come su un filo. Di chi sono?', ['Di una volpe','Di un gatto domestico','Di una lepre'], 0, 'La volpe mette la zampa posteriore nell’impronta di quella anteriore, così la pista forma una linea pulita.'],
+  ['Che fine fanno le noci che uno scoiattolo non ritrova?', ['Possono diventare alberi','Marciscono sempre','Le mangiano i pesci'], 0, 'Così scoiattoli e ghiandaie piantano i boschi. Una parte dei semi sepolti germoglia.'],
+  ['Com’è la femmina del germano reale?', ['Marrone e screziata','Con la testa verde','Tutta bianca'], 0, 'La testa verde è del maschio. La femmina è marrone per restare nascosta sul nido.'],
+  ['Perché i cinghiali entrano in città?', ['Cercano cibo facile','Scappano dal freddo','Amano la luce'], 0, 'Cassonetti, orti e cibo lasciato fuori sono un pasto facile. Chiudi i bidoni e non lasciare avanzi.'],
+  ['A che cosa servono ai ricercatori le segnalazioni di animali in città?', ['Mostrano dove si spostano gli animali','A contare i turisti','Non servono'], 0, 'Molte segnalazioni rivelano i corridoi ecologici — percorsi da proteggere quando si costruisce.'],
+  ['Quale picchio vedi più facilmente in città?', ['Il picchio rosso maggiore','Il picchio nero','Il picchio tridattilo'], 0, 'Il picchio rosso maggiore ha il sottocoda rosso e il maschio anche una macchia rossa sulla nuca.'],
+  ['Che cosa mangia un airone cenerino lungo un fiume in città?', ['Pesci, rane e roditori','Semi','Foglie'], 0, 'L’airone caccia con pazienza, immobile nell’acqua bassa o su un prato.'],
+];
+const I18N_X = {
+  de: {
+    sp:{ 'Dzik':'Wildschwein', 'Lis':'Rotfuchs', 'Sarna':'Reh', 'Wilk':'Wolf', 'Borsuk':'Dachs', 'Ptak':'Vogel', 'Inne':'Anderes Tier', 'Wiewiórka':'Eichhörnchen', 'Jeż':'Igel' },
+    beh:{ 'Przechodził':'Zog vorbei', 'Żerował':'Bei der Nahrungssuche', 'Z młodymi':'Mit Jungen', 'W grupie':'In einer Gruppe', 'Agresywny':'Aggressiv', 'Ranny lub martwy':'Verletzt oder tot',
+          'Tropy':'Fußspuren', 'Ryjowisko':'Aufgewühlter Boden', 'Nora lub legowisko':'Bau oder Lager', 'Gniazdo':'Nest', 'Odchody':'Kot', 'Pióra lub sierść':'Federn oder Fell', 'Zgryzy, szyszki':'Angenagte Zapfen oder Rinde' },
+    birds:['Haussperling','Elster','Saatkrähe','Nebelkrähe','Dohle','Kolkrabe','Eichelhäher','Amsel','Star','Kohlmeise','Blaumeise','Rotkehlchen','Stadttaube','Ringeltaube','Türkentaube','Mauersegler','Rauchschwalbe','Buntspecht','Grünspecht','Kleiber','Gimpel','Stieglitz','Stockente','Höckerschwan','Graureiher','Kormoran','Lachmöwe','Eisvogel','Weißstorch','Fasan','Turmfalke','Wanderfalke','Sperber','Habicht','Mäusebussard','Seeadler','Waldkauz','Waldohreule','Wiedehopf','Bienenfresser','Flamingo','Sittich','Rotkardinal','Wanderdrossel','Blauhäher','Rotschwanzbussard','Weißkopfseeadler'],
+    others:['Igel','Eichhörnchen','Feldhase','Marder','Biber','Fischotter','Fledermaus','Elch','Rothirsch','Waschbär','Kojote','Schlange','Schildkröte','Frosch'],
+    tips:{
+      'Dzik':  'Halte Abstand und füttere es nicht. Eine Bache mit Frischlingen kann aggressiv sein — zieh dich langsam zurück. Ein aggressives oder verletztes Wildschwein meldest du der Stadt oder unter ',
+      'Lis':   'Füchse in der Stadt sind normal. Füttere sie nicht. Wenn einer keine Scheu vor Menschen hat oder unsicher auf den Beinen ist, melde es der Stadt oder dem Veterinäramt.',
+      'Sarna': 'Pass in der Dämmerung auf Straßen auf. Fass Kitze nicht an — die Mutter ist meist in der Nähe.',
+      'Wilk':  'Wölfe meiden Menschen. Geh nicht näher, nimm deinen Hund an die Leine. Ein Wolf im Siedlungsgebiet: ',
+      'Borsuk':'Scheu und nachtaktiv. Beobachte aus der Ferne.',
+      'Ptak':  'Störe Vögel nicht, besonders im Frühling. Ein Ästling am Boden wird meist von den Eltern versorgt — nimm ihn nicht mit nach Hause.',
+      'Inne':  'Fass wilde Tiere nicht an. Ein verletztes Tier meldest du der Stadt oder der nächsten Wildtierhilfe.',
+    },
+    emerg:'den Notruf (112 in Europa, 911 in den USA und Kanada)',
+    levels:['Neuling','Spurensucher','Ranger','Expertin/Experte','Legende'],
+    perks:[['Spurensucher-Karte','Ein Bild mit deinen Werten zum Teilen'],['Goldene Nadel','Deine Sichtungen bekommen auf der Karte einen goldenen Rahmen'],['Zertifikat mit Namen','Für Schule, Lebenslauf oder Ehrenamt'],['Platz im Bericht','Dein Spitzname im Dank des Berichts für die Stadt']],
+    plural:{ day:['Tag','Tage'], sighting:['Sichtung','Sichtungen'], species:['Art','Arten'] },
+    locale:'de-DE',
+    cert:{ title:'Wildtier-Beobachtungszertifikat', to:'verliehen an', level:'Level: ', with:' mit Tropami', subtitle:'Karte der Wildtiere in der Stadt',
+           line:(n, nw, s, sw, d, dw) => `für ${n} ${nw} von Wildtieren und ${s} ${sw} in ${d} ${dw} mit Tropami` },
+    ui:{ perday:'Tag', every7:'alle 7 Tage', inN:'noch', tracker:'Spurensucher #' },
+    badges:{
+      first:['Erste Spur','Deine erste Sichtung'], ten:['Feldnotizbuch','10 Sichtungen'], fifty:['Naturtagebuch','50 Sichtungen'],
+      photo5:['Fotofalle','5 Sichtungen mit Foto'], birder:['Vogelkundler','5 verschiedene Vogelarten'], birder10:['Vogelradio','10 verschiedene Vogelarten'],
+      groups4:['Nachbarn im Hof','4 verschiedene Tiergruppen'], traces3:['Spurenleser','Melde 3-mal Tierspuren'], dawn:['Morgenspaziergang','Eine Sichtung zwischen 6 und 10 Uhr'],
+      traveler:['Weltenbummler','Sichtungen 50 km voneinander entfernt'], streak3:['Auf der Spur','3 Tage in Folge'], streak7:['Eine Woche draußen','7 Tage in Folge'],
+      regular:['Stammgast','30 Tage mit der App'], quiz7:['Kluge Eule','7 richtige Antworten im Tagesquiz'], helper:['Helfende Pfote','Bestätige 10 fremde Sichtungen'],
+      trusted:['Verlässliche Quelle','Deine Sichtungen wurden 5-mal bestätigt'], sharer:['Wildtier-Botschafter','Teile 3-mal'], friend1:['Rudelführer','Eine eingeladene Person hat eine Sichtung gemeldet'],
+      friend3:['Eigenes Rudel','3 eingeladene Freunde'], tasker:['Aufgabenprofi','Alle Wochenaufgaben'],
+    },
+    quests:{ add3:'Melde 3 Sichtungen', photo2:'Füge 2 Sichtungen mit Foto hinzu', conf2:'Bestätige 2 fremde Sichtungen', sp:'Entdecke eine Art: {x}', traces1:'Finde und melde Tierspuren',
+             bird1:'Melde einen Vogel', days3:'Öffne die App an 3 Tagen dieser Woche', quiz3:'Beantworte 3 Tagesquiz', share1:'Teile eine Sichtung mit Freunden', variety:'2 verschiedene Arten diese Woche' },
+    nick:{ adj:[['Stiller','Stille','Stilles'],['Schneller','Schnelle','Schnelles'],['Kluger','Kluge','Kluges'],['Wilder','Wilde','Wildes'],['Flinker','Flinke','Flinkes'],['Wacher','Wache','Waches'],['Mutiger','Mutige','Mutiges'],['Fröhlicher','Fröhliche','Fröhliches']],
+           n:[['Fuchs',0],['Dachs',0],['Igel',0],['Biber',0],['Rabe',0],['Specht',0],['Hase',0],['Wolf',0],['Eule',1],['Elster',1],['Ente',1],['Amsel',1],['Reh',2],['Eichhörnchen',2]] },
+    wiki:{ look:/^(merkmale|beschreibung|aussehen|körperbau|gefieder)/i, where:/^(verbreitung|lebensraum|vorkommen)/i, food:/^(ernährung|nahrung)/i, life:/^(lebensweise|verhalten|ökologie|fortpflanzung)/i },
+  },
+  it: {
+    sp:{ 'Dzik':'Cinghiale', 'Lis':'Volpe', 'Sarna':'Capriolo', 'Wilk':'Lupo', 'Borsuk':'Tasso', 'Ptak':'Uccello', 'Inne':'Altro animale', 'Wiewiórka':'Scoiattolo', 'Jeż':'Riccio' },
+    beh:{ 'Przechodził':'Di passaggio', 'Żerował':'Si nutriva', 'Z młodymi':'Con i piccoli', 'W grupie':'In gruppo', 'Agresywny':'Aggressivo', 'Ranny lub martwy':'Ferito o morto',
+          'Tropy':'Impronte', 'Ryjowisko':'Terreno rivoltato', 'Nora lub legowisko':'Tana o giaciglio', 'Gniazdo':'Nido', 'Odchody':'Escrementi', 'Pióra lub sierść':'Piume o pelo', 'Zgryzy, szyszki':'Pigne o corteccia rosicchiate' },
+    birds:['Passera europea','Gazza','Corvo comune','Cornacchia grigia','Taccola','Corvo imperiale','Ghiandaia','Merlo','Storno','Cinciallegra','Cinciarella','Pettirosso','Piccione di città','Colombaccio','Tortora dal collare','Rondone','Rondine','Picchio rosso maggiore','Picchio verde','Picchio muratore','Ciuffolotto','Cardellino','Germano reale','Cigno reale','Airone cenerino','Cormorano','Gabbiano comune','Martin pescatore','Cicogna bianca','Fagiano','Gheppio','Falco pellegrino','Sparviere','Astore','Poiana','Aquila di mare','Allocco','Gufo comune','Upupa','Gruccione','Fenicottero','Parrocchetto','Cardinale rosso','Pettirosso americano','Ghiandaia azzurra','Poiana codarossa','Aquila calva'],
+    others:['Riccio','Scoiattolo','Lepre','Faina','Castoro','Lontra','Pipistrello','Alce','Cervo','Procione','Coyote','Serpente','Tartaruga','Rana'],
+    tips:{
+      'Dzik':  'Mantieni la distanza e non dargli da mangiare. Una femmina con i piccoli può essere aggressiva — allontanati lentamente. Segnala un cinghiale aggressivo o ferito al Comune o chiama ',
+      'Lis':   'Le volpi in città sono normali. Non dar loro da mangiare. Se una non ha paura delle persone o si regge male sulle zampe, segnalalo al Comune o ai servizi veterinari.',
+      'Sarna': 'Fai attenzione sulle strade al tramonto. Non toccare i piccoli — la madre di solito è vicina.',
+      'Wilk':  'I lupi evitano le persone. Non avvicinarti, tieni il cane al guinzaglio. Un lupo in zona abitata: chiama ',
+      'Borsuk':'Timido e attivo di notte. Osservalo da lontano.',
+      'Ptak':  'Non disturbare gli uccelli, soprattutto in primavera. Un giovane a terra di solito è accudito dai genitori — non portarlo a casa.',
+      'Inne':  'Non toccare gli animali selvatici. Segnala un animale ferito al Comune o al più vicino centro di recupero.',
+    },
+    emerg:'il numero di emergenza (112 in Europa, 911 negli USA e in Canada)',
+    levels:['Novellino','Esploratore','Ranger','Esperto','Leggenda'],
+    perks:[['Carta dell’esploratore','Un’immagine con i tuoi risultati da condividere'],['Segnaposto dorato','I tuoi avvistamenti hanno una cornice dorata sulla mappa'],['Attestato con il tuo nome','Per la scuola, il curriculum o il volontariato'],['Posto nel rapporto','Il tuo soprannome nei ringraziamenti del rapporto per la città']],
+    plural:{ day:['giorno','giorni'], sighting:['avvistamento','avvistamenti'], species:['specie','specie'] },
+    locale:'it-IT',
+    cert:{ title:'Attestato di osservatore della fauna', to:'conferito a', level:'Livello: ', with:' con Tropami', subtitle:'mappa degli animali selvatici in città',
+           line:(n, nw, s, sw, d, dw) => `per ${n} ${nw} di animali selvatici e ${s} ${sw} in ${d} ${dw} con Tropami` },
+    ui:{ perday:'giorno', every7:'ogni 7 giorni', inN:'ancora', tracker:'Esploratore #' },
+    badges:{
+      first:['Prima traccia','Il tuo primo avvistamento'], ten:['Taccuino da campo','10 avvistamenti'], fifty:['Diario del naturalista','50 avvistamenti'],
+      photo5:['Fototrappola','5 avvistamenti con foto'], birder:['Birdwatcher','5 specie diverse di uccelli'], birder10:['Radio uccelli','10 specie diverse di uccelli'],
+      groups4:['Vicini di cortile','4 gruppi diversi di animali'], traces3:['Lettore di tracce','Segnala tracce di animali 3 volte'], dawn:['Passeggiata mattutina','Un avvistamento tra le 6 e le 10'],
+      traveler:['Viaggiatore','Avvistamenti a 50 km di distanza'], streak3:['Sulle tracce','3 giorni di fila'], streak7:['Una settimana all’aperto','7 giorni di fila'],
+      regular:['Habitué','30 giorni con l’app'], quiz7:['Civetta saggia','7 risposte giuste nel quiz del giorno'], helper:['Zampa amica','Conferma 10 avvistamenti di altri'],
+      trusted:['Fonte affidabile','I tuoi avvistamenti confermati 5 volte'], sharer:['Ambasciatore selvatico','Condividi 3 volte'], friend1:['Guida del branco','Un amico invitato ha segnalato un avvistamento'],
+      friend3:['Il tuo branco','3 amici invitati'], tasker:['Stacanovista','Tutte le sfide della settimana'],
+    },
+    quests:{ add3:'Segnala 3 avvistamenti', photo2:'Aggiungi 2 avvistamenti con foto', conf2:'Conferma 2 avvistamenti di altri', sp:'Avvista una specie: {x}', traces1:'Trova e segnala tracce di animali',
+             bird1:'Segnala un uccello', days3:'Apri l’app in 3 giorni di questa settimana', quiz3:'Rispondi a 3 quiz del giorno', share1:'Condividi un avvistamento con gli amici', variety:'2 specie diverse questa settimana' },
+    nick:{ adj:[['Silenzioso','Silenziosa'],['Veloce','Veloce'],['Notturno','Notturna'],['Furbo','Furba'],['Selvatico','Selvatica'],['Agile','Agile'],['Attento','Attenta'],['Coraggioso','Coraggiosa'],['Allegro','Allegra']],
+           n:[['Riccio',0],['Tasso',0],['Castoro',0],['Corvo',0],['Picchio',0],['Lupo',0],['Gufo',0],['Capriolo',0],['Volpe',1],['Civetta',1],['Lepre',1],['Gazza',1],['Lontra',1],['Faina',1]] },
+    wiki:{ look:/^(descrizione|morfologia|aspetto|caratteristiche|piumaggio)/i, where:/^(distribuzione|habitat|areale)/i, food:/^(alimentazione|dieta)/i, life:/^(biologia|comportamento|ecologia|riproduzione)/i },
+  },
+};
+
+const t = k => STR[LANG]?.[k] ?? STR.en[k] ?? STR.pl[k] ?? k;
+const tl = o => o?.[LANG] ?? o?.en;
 const appName = () => CONFIG.APP_NAME;
-const LOCALE = () => LANG === 'pl' ? 'pl-PL' : 'en-GB';
-function plural(n, pl3, en2){
-  if(LANG === 'en') return n === 1 ? en2[0] : en2[1];
+const LOCALE = () => ({ pl:'pl-PL', de:'de-DE', it:'it-IT' })[LANG] || 'en-GB';
+function plural(n, pl3, en2, k){
+  if(LANG !== 'pl'){ const f = I18N_X[LANG]?.plural?.[k] || en2; return n === 1 ? f[0] : f[1]; }
   const a = Math.abs(n) % 100, b = a % 10;
   if(n === 1) return pl3[0]; if(b >= 2 && b <= 4 && (a < 12 || a > 14)) return pl3[1]; return pl3[2];
 }
@@ -854,7 +1716,7 @@ const P = {
   sighting: [['obserwacja','obserwacje','obserwacji'], ['sighting','sightings']],
   species:  [['gatunek','gatunki','gatunków'], ['species','species']],
 };
-const pw = (n, k) => plural(n, P[k][0], P[k][1]);
+const pw = (n, k) => plural(n, P[k][0], P[k][1], k);
 
 /* Nazwy gatunków i zachowań: w bazie po polsku, wyświetlane w wybranym języku */
 const SP_EN = { 'Dzik':'Wild boar', 'Lis':'Red fox', 'Sarna':'Roe deer', 'Wilk':'Wolf', 'Borsuk':'Badger', 'Ptak':'Bird', 'Inne':'Other animal', 'Wiewiórka':'Squirrel', 'Jeż':'Hedgehog' };
@@ -920,10 +1782,10 @@ async function inatByLatin(latin){
 }
 // Z artykułu w Wikipedii bierzemy wstęp i krótkie fragmenty: wygląd, gdzie żyje, co je, tryb życia
 const WIKI_SECTIONS = {
-  look:  /^(wygląd|morfologia|charakterystyka|opis|budowa|upierzenie|description|appearance|characteristics|identification|build|morphology|physical|plumage)/i,
-  where: /^(występowanie|zasięg|środowisko|siedlisko|rozmieszczenie|distribution|habitat|range)/i,
-  food:  /^(pożywienie|pokarm|odżywianie|dieta|diet|feeding|food)/i,
-  life:  /^(tryb życia|biologia|ekologia|zachowanie|behaviou?r|ecology|biology|life)/i,
+  look:  /^(merkmale|beschreibung|aussehen|körperbau|descrizione|morfologia|aspetto|caratteristiche|piumaggio|wygląd|morfologia|charakterystyka|opis|budowa|upierzenie|description|appearance|characteristics|identification|build|morphology|physical|plumage)/i,
+  where: /^(verbreitung|lebensraum|vorkommen|distribuzione|areale|występowanie|zasięg|środowisko|siedlisko|rozmieszczenie|distribution|habitat|range)/i,
+  food:  /^(ernährung|nahrung|alimentazione|pożywienie|pokarm|odżywianie|dieta|diet|feeding|food)/i,
+  life:  /^(lebensweise|verhalten|ökologie|comportamento|riproduzione|tryb życia|biologia|ekologia|zachowanie|behaviou?r|ecology|biology|life)/i,
 };
 const sentences = (txt, max) => { const out = []; let len = 0;
   for(const s of txt.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ0-9„(])/)){ if(len && len + s.length > max) break; out.push(s); len += s.length; if(len > max * .6) break; }
@@ -977,19 +1839,20 @@ function taxonTitle(s){
   const base = !s.taxon ? spName(sp) : sp?.name_pl === 'Inne' ? s.taxon : `${spName(sp)} · ${s.taxon}`;
   return s.evidence === 'traces' ? `${t('traces_of')}: ${base}` : base;
 }
-const spName = sp => !sp ? t('unknown') : (LANG === 'en' ? (SP_EN[sp.name_pl] || sp.name_pl) : sp.name_pl);
+const spName = sp => !sp ? t('unknown') : LANG === 'pl' ? sp.name_pl : ((LANG === 'en' ? SP_EN : I18N_X[LANG]?.sp || SP_EN)[sp.name_pl] || SP_EN[sp.name_pl] || sp.name_pl);
 const BEHAVIORS = ['Przechodził','Żerował','Z młodymi','W grupie','Agresywny','Ranny lub martwy'];
 const BEH_EN = { 'Przechodził':'Passing by', 'Żerował':'Feeding', 'Z młodymi':'With young', 'W grupie':'In a group', 'Agresywny':'Aggressive', 'Ranny lub martwy':'Injured or dead' };
 const TRACES = ['Tropy','Ryjowisko','Nora lub legowisko','Gniazdo','Odchody','Pióra lub sierść','Zgryzy, szyszki'];
 const TRACES_EN = { 'Tropy':'Footprints', 'Ryjowisko':'Rooted-up ground', 'Nora lub legowisko':'Burrow or den', 'Gniazdo':'Nest', 'Odchody':'Droppings', 'Pióra lub sierść':'Feathers or fur', 'Zgryzy, szyszki':'Gnawed cones or bark' };
 Object.assign(BEH_EN, TRACES_EN);
 
-const behName = b => LANG === 'en' ? (BEH_EN[b] || b) : b;
+const behMap = () => LANG === 'en' ? BEH_EN : (I18N_X[LANG]?.beh || BEH_EN);
+const behName = b => LANG === 'pl' ? b : (behMap()[b] || BEH_EN[b] || b);
 function behText(s){
   if(!s || LANG === 'pl') return s;
   const i = s.indexOf(' — '), head = i < 0 ? s : s.slice(0, i), tail = i < 0 ? '' : s.slice(i);
-  const parts = head.split(', ');
-  return parts.every(p => BEH_EN[p]) ? parts.map(p => BEH_EN[p]).join(', ') + tail : s;
+  const parts = head.split(', '), M = behMap();
+  return parts.every(p => M[p] || BEH_EN[p]) ? parts.map(p => M[p] || BEH_EN[p]).join(', ') + tail : s;
 }
 const SP_TIPS = {
   pl: {
@@ -1099,6 +1962,11 @@ const QUIZ = {
     ['What does a grey heron eat by a city river?', ['Fish, frogs and rodents','Seeds','Leaves'], 0, 'A heron hunts patiently, standing still in shallow water or on a meadow.'],
   ],
 };
+QUIZ.de = QUIZ_DE; QUIZ.it = QUIZ_IT;
+for(const L of ['de', 'it']){
+  SP_TIPS[L] = { ...I18N_X[L].tips };
+  SP_TIPS[L]['Dzik'] += EMERG[L] + '.'; SP_TIPS[L]['Wilk'] += EMERG[L] + '.';
+}
 /* ---------- reguły gry ---------- */
 const XP = { sighting:10, photo:10, confirmGiven:5, confirmReceived:5, checkin:3, streak7:15, quizOk:5, quizTry:2, share:5, invite:30, welcome:10 };
 /* Nie nagradzamy podchodzenia: przy dziku i wilku zgłoszenie bez zdjęcia daje tyle co ze zdjęciem.
@@ -1113,12 +1981,14 @@ const LEVELS = [
   { pl:'Ekspert',   en:'Expert',  xp:700 },
   { pl:'Legenda',   en:'Legend',  xp:1500 },
 ];
+LEVELS.forEach((l, i) => { l.de = I18N_X.de.levels[i]; l.it = I18N_X.it.levels[i]; });
 const PERKS = [
   { lvl:1, icon:'star',   pl:['Karta tropiciela','Obrazek z Twoimi wynikami do udostępnienia'],          en:['Tracker card','An image with your stats to share'] },
   { lvl:2, icon:'pin',    pl:['Złota pinezka','Twoje zgłoszenia na mapie dostają złotą ramkę'],          en:['Gold pin','Your sightings get a gold frame on the map'] },
   { lvl:3, icon:'book',   pl:['Imienny certyfikat','Do szkoły, CV albo wolontariatu'],                   en:['Named certificate','For school, your CV or volunteering'] },
   { lvl:4, icon:'users',  pl:['Miejsce w raporcie','Twój pseudonim w podziękowaniach raportu dla miasta'], en:['Credit in the report','Your nickname in the credits of the report for the city'] },
 ];
+PERKS.forEach((p, i) => { p.de = I18N_X.de.perks[i]; p.it = I18N_X.it.perks[i]; });
 const perkFor = lvl => PERKS.find(p => p.lvl === lvl);
 const CELL = 0.009;
 const SP_ORDER = ['Ptak','Wiewiórka','Jeż','Lis','Dzik','Sarna','Borsuk','Wilk','Inne'];
@@ -1538,7 +2408,7 @@ function streakOf(my){
 function levelOf(xp){
   let i = 0; LEVELS.forEach((l, k) => { if(xp >= l.xp) i = k; });
   const cur = LEVELS[i], nx = LEVELS[i+1];
-  return { idx:i, name:cur[LANG], next:nx && { name:nx[LANG], xp:nx.xp }, pct: nx ? (xp - cur.xp) / (nx.xp - cur.xp) : 1, toNext: nx ? nx.xp - xp : 0 };
+  return { idx:i, name:tl(cur), next:nx && { name:tl(nx), xp:nx.xp }, pct: nx ? (xp - cur.xp) / (nx.xp - cur.xp) : 1, toNext: nx ? nx.xp - xp : 0 };
 }
 const spIdByName = n => S.species.find(s => s.name_pl === n)?.id;
 const hourOf = s => new Date(s.seen_at).getHours();
@@ -1567,7 +2437,8 @@ const BADGES = [
   { id:'friend3',  e:'🐺', tier:3, pl:['Własne stado','3 znajomych z zaproszenia'],              en:['Your own pack','3 invited friends'],                 prog: st => [st.invited, 3] },
   { id:'tasker',   e:'🏁', tier:3, pl:['Zadaniowiec','Wszystkie wyzwania tygodnia'],             en:['Taskmaster','All weekly quests'],                    prog: () => [LS.get('dk_qweeks', []).length ? 1 : 0, 1] },
 ];
-const bName = b => b[LANG][0], bDesc = b => b[LANG][1];
+BADGES.forEach(b => { for(const L of ['de', 'it']) b[L] = I18N_X[L].badges[b.id] || b.en; });
+const bName = b => tl(b)[0], bDesc = b => tl(b)[1];
 const unlocked = st => BADGES.filter(b => { const [a, n] = b.prog(st); return a >= n; }).map(b => b.id);
 function medalHtml(b, on, pct = 1, size = 'md'){
   const p = Math.max(0, Math.min(1, pct));
@@ -1598,6 +2469,7 @@ function weeklyQuests(){
     { id:'share1',  icon:'users',  pl:'Udostępnij obserwację znajomym',  en:'Share a sighting with friends',    target:1, p: c => c.shares },
     { id:'variety', icon:'star',   pl:'2 różne gatunki w tym tygodniu', en:'2 different species this week',    target:2, p: c => new Set(c.wk.map(s => s.species_id)).size },
   ].filter(Boolean);
+  T.forEach(q => { for(const L of ['de', 'it']){ const k = q.id.startsWith('sp-') ? 'sp' : q.id; q[L] = (I18N_X[L].quests[k] || q.en).replace('{x}', I18N_X[L].sp[sp?.name_pl] || ''); } });
   for(let i = T.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [T[i], T[j]] = [T[j], T[i]]; }
   // zawsze jedno zadanie, które da się zrobić bez spotkania zwierzęcia
   const easy = ['days3','quiz3','share1','conf2'], out = T.slice(0, 3);
@@ -1873,7 +2745,7 @@ async function openCard(id){
   else if(s.confirmed_by_me) action = `<button class="btn moss block" disabled>${ICON.check} ${esc(t('confirmed'))}</button>`;
   else action = `<button class="btn primary block" id="confirmBtn">${ICON.check} ${esc(t('confirm_btn'))} · +${XP.confirmGiven} XP</button>`;
   if(!s.source && !s.is_mine && !API.account().demo) action += `<div class="cardlinks"><button class="linkbtn" id="shareBtn">${small(ICON.users, 16)} ${esc(t('share_btn'))}</button>${s.has_photo ? `<button class="linkbtn" id="reportBtn">${small(ICON.flag, 16)} ${esc(t('report_photo'))}</button>` : ''}</div>`;
-  const tip = SP_TIPS[LANG][sp.name_pl];
+  const tip = tl(SP_TIPS)[sp.name_pl];
   $('#cardBody').innerHTML = `
     <div class="sc-head"><div class="sc-ico d${sp.danger_level}">${esc(spIcon(sp))}</div>
       <div><h2>${esc(taxonTitle(s))}</h2><div class="meta"><span>${ICON.clock}${ago(s.seen_at)} · ${when.toLocaleString(LOCALE(), { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' })}</span><span id="placeLbl">${ICON.pin}…</span></div></div></div>
@@ -1979,7 +2851,7 @@ function openForm(){
       $('#fTaxon').placeholder = t(bird ? 'f_taxon_ph_bird' : 'f_taxon_ph_other');
       $('#fTaxon').value = ''; $('#taxSugg').innerHTML = ''; $('#taxPicked').hidden = true; $('#taxPopular').hidden = false;
       $('#taxPopular').innerHTML = `<span class="muted" style="font-size:12px;width:100%">${esc(t('popular'))}</span>` +
-        (bird ? BIRDS.slice(0, 12) : OTHERS.slice(0, 8)).map(([p, e]) => `<button class="chip" data-q="${esc(LANG === 'en' ? e : p)}">${esc(LANG === 'en' ? e : p)}</button>`).join('');
+        (bird ? BIRDS.slice(0, 12) : OTHERS.slice(0, 8)).map(([p, e], i) => { const nm = LANG === 'pl' ? p : LANG === 'en' ? e : (I18N_X[LANG]?.[bird ? 'birds' : 'others']?.[i] || e); return `<button class="chip" data-q="${esc(nm)}">${esc(nm)}</button>`; }).join('');
       $$('#taxPopular [data-q]').forEach(c => c.onclick = () => { $('#fTaxon').value = c.dataset.q; taxonLookup(c.dataset.q, bird, true); });
       $('#fTaxon').oninput = () => { F.tx = null; $('#taxPicked').hidden = true; $('#spEdu').innerHTML = '';
         clearTimeout(F.tm); const q = $('#fTaxon').value.trim(); $('#taxPopular').hidden = q.length > 0; if(q.length < 2){ $('#taxSugg').innerHTML = ''; return; }
@@ -2130,8 +3002,8 @@ function reward(before, kind, extra = {}){
           stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - from)).toFixed(1)}" transform="rotate(-90 74 74)" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1) .2s"/></svg>
       <div><b id="gainNum">+0</b><span>XP</span></div></div>
     <div class="rw-chips">${chips.map(([e, v]) => `<span><span class="e">${esc(e)}</span>${esc(v)}</span>`).join('')}</div>
-    ${lvUp ? `<div class="rw-up"><b>${esc(la.name)}!</b>${perkNow ? `<small>${esc(t('unlocks'))}: ${esc(perkNow[LANG][0])}</small>` : ''}</div>`
-           : `<div class="rw-lv"><b>${esc(la.name)}</b>${la.next ? ` · ${la.toNext} XP → ${esc(perkNext ? '🎁 ' + perkNext[LANG][0] : la.next.name)}` : ''}</div>`}
+    ${lvUp ? `<div class="rw-up"><b>${esc(la.name)}!</b>${perkNow ? `<small>${esc(t('unlocks'))}: ${esc(tl(perkNow)[0])}</small>` : ''}</div>`
+           : `<div class="rw-lv"><b>${esc(la.name)}</b>${la.next ? ` · ${la.toNext} XP → ${esc(perkNext ? '🎁 ' + tl(perkNext)[0] : la.next.name)}` : ''}</div>`}
     ${newBadges.length ? `<div class="newbadges">${newBadges.map(b => `<div class="badge pop">${medalHtml(b, true, 1, 'lg')}<b>${esc(bName(b))}</b><small>${esc(bDesc(b))}</small></div>`).join('')}</div>` : ''}
     ${canShare ? `<button class="btn primary block" id="mShare">${small(ICON.users, 18)} ${esc(t(sharedToday ? 'share_btn' : 'share_btn_xp'))}</button>` : ''}
     <button class="btn ${canShare ? 'ghost' : 'moss'} block" id="mOk">${esc(t('next'))}</button></div>`;
@@ -2147,7 +3019,7 @@ function reward(before, kind, extra = {}){
 
 /* ---------- panele ---------- */
 function quizToday(){
-  const day = localDay(), bank = QUIZ[LANG] || QUIZ.pl, n = bank.length;
+  const day = localDay(), bank = QUIZ[LANG] || QUIZ.en, n = bank.length;
   const dayNum = Math.floor(Date.UTC(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10)) / 864e5);
   const r = rng('quiz-order-v1'), perm = [...Array(n).keys()];
   for(let i = n - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
@@ -2197,14 +3069,14 @@ function renderQuests(){
     <div class="streakcard">
       <div class="big">${ICON.flame}<div><b>${st.streak}</b></div><div><div style="font-weight:700">${pw(st.streak, 'day')} ${esc(t('q_in_row'))}</div><div class="muted" style="font-size:13px">${esc(doneToday ? t('q_today_done') : st.streak ? t('q_keep') : t('q_start'))}</div></div></div>
       <div class="days">${names.map((n, i) => { const d = new Date(ws); d.setDate(d.getDate() + i); const k = dayKey(d); return `<div class="${active.has(k) ? 'on' : ''}${k === today ? ' today' : ''}"><i></i>${n}</div>`; }).join('')}</div>
-      <div class="muted" style="font-size:12.5px">📅 +${XP.checkin} XP / ${esc(LANG === 'pl' ? 'dzień' : 'day')} · 🔥 +${XP.streak7} XP ${esc(LANG === 'pl' ? 'co 7 dni' : 'every 7 days')}${toWeek && st.streak ? ` · ${esc(LANG === 'pl' ? 'jeszcze' : 'in')} ${toWeek} ${pw(toWeek, 'day')}` : ''}</div>
+      <div class="muted" style="font-size:12.5px">📅 +${XP.checkin} XP / ${esc(LANG === 'pl' ? 'dzień' : I18N_X[LANG]?.ui.perday || 'day')} · 🔥 +${XP.streak7} XP ${esc(LANG === 'pl' ? 'co 7 dni' : I18N_X[LANG]?.ui.every7 || 'every 7 days')}${toWeek && st.streak ? ` · ${esc(LANG === 'pl' ? 'jeszcze' : I18N_X[LANG]?.ui.inN || 'in')} ${toWeek} ${pw(toWeek, 'day')}` : ''}</div>
     </div>
     ${quizHtml()}
     <div class="sec">
       <div class="sec-h"><h3>${esc(t('q_weekly'))}</h3><span class="mono">${esc(t('q_new_in'))} ${daysLeft} ${pw(daysLeft, 'day')}</span></div>
       ${qs.map(q => { const p = Math.min(q.p(c), q.target), d = p >= q.target; return `
         <div class="quest${d ? ' done' : ''}"><div class="qi">${d ? ICON.check : ICON[q.icon]}</div>
-          <div><b>${esc(q[LANG])}</b><div class="bar"><i style="width:${p / q.target * 100}%"></i></div></div>
+          <div><b>${esc(tl(q))}</b><div class="bar"><i style="width:${p / q.target * 100}%"></i></div></div>
           <span class="mono">${p}/${q.target}</span></div>`; }).join('')}
       <p class="muted" style="margin:0;font-size:13px">${esc(t('q_all3'))}</p>
     </div>
@@ -2229,14 +3101,14 @@ function renderAtlas(){
     <div class="levelcard">
       <div class="top-l"><div style="position:relative;width:64px;height:64px">${ring(lv.pct, 64, 6)}<b class="mono" style="position:absolute;inset:0;display:grid;place-items:center;font-size:22px">${lv.idx + 1}</b></div>
         <div style="min-width:0;cursor:pointer" id="lvName"><div class="eyebrow" style="color:inherit;opacity:.75">${esc(S.nickname || t('your_level'))} ✎</div><h3>${esc(lv.name)}</h3><div class="xp">${st.xp} XP${lv.next ? ` · ${lv.toNext} ${esc(t('r_to'))}: ${esc(lv.next.name)}` : ''}</div></div></div>
-      <div class="ladder">${LEVELS.map((l, i) => `<div class="${i <= lv.idx ? 'on' : ''}"><i></i><span>${esc(l[LANG])}</span><span>${l.xp}</span></div>`).join('')}</div>
+      <div class="ladder">${LEVELS.map((l, i) => `<div class="${i <= lv.idx ? 'on' : ''}"><i></i><span>${esc(tl(l))}</span><span>${l.xp}</span></div>`).join('')}</div>
     </div>
     <button class="btn ghost block" id="profBtn">${avatarHtml(S.profile?.avatar_url, S.nickname, 'sm')} ${esc(t('profile_btn'))}</button>
     ${API.account().anon && !API.account().demo && st.my.length && (PROVIDERS?.google || PROVIDERS?.apple || PROVIDERS?.email) ? `<button class="nudge" id="saveNudge"><span style="font-size:26px">💾</span><span><b>${esc(t('save_progress'))}</b><small>${esc(t('save_progress_p'))}</small></span></button>` : ''}
     <div class="sec"><h3>${esc(t('perks_h'))}</h3><div class="perks">
       ${PERKS.map(pk => { const on = lv.idx >= pk.lvl; return `<div class="perk${on ? ' on' : ''}"><div class="pi">${ICON[pk.icon]}</div>
-        <div><b>${esc(pk[LANG][0])}</b><small>${esc(pk[LANG][1])}</small></div>
-        <span class="lvn">${on ? '✓ ' + esc(t('perk_now')) : esc(LEVELS[pk.lvl][LANG]) + '<br>' + LEVELS[pk.lvl].xp + ' XP'}</span></div>`; }).join('')}
+        <div><b>${esc(tl(pk)[0])}</b><small>${esc(tl(pk)[1])}</small></div>
+        <span class="lvn">${on ? '✓ ' + esc(t('perk_now')) : esc(tl(LEVELS[pk.lvl])) + '<br>' + LEVELS[pk.lvl].xp + ' XP'}</span></div>`; }).join('')}
       </div>
       <div class="btns col">
         <button class="btn ghost" id="cardBtn"${lv.idx >= 1 ? '' : ' disabled'}>${small(ICON.star, 18)} ${esc(t('card_btn'))}</button>
@@ -2264,7 +3136,7 @@ function renderAtlas(){
       <span>${esc(t('p_welcome'))}</span><span>+${XP.welcome}</span></div></div>
     <div class="sec settings"><h3>${esc(t('settings_h'))}</h3>
       <div class="field"><label>${esc(t('lang_l'))}</label><div class="bchips">
-        ${[['auto', t('lang_auto')], ['pl', 'Polski'], ['en', 'English']].map(([v, l]) => `<button class="chip${langSaved === v ? ' on' : ''}" data-lang="${v}">${esc(l)}</button>`).join('')}</div></div>
+        ${[['auto', t('lang_auto')], ['pl', 'Polski'], ['en', 'English'], ['de', 'Deutsch'], ['it', 'Italiano']].map(([v, l]) => `<button class="chip${langSaved === v ? ' on' : ''}" data-lang="${v}">${esc(l)}</button>`).join('')}</div></div>
       <div class="field"><label>${esc(t('map_style_l'))}</label><div class="stylelist">
         ${STYLES.map(s => { const av = styleAvailable(s); return `<button class="chip${styleId === s.id ? ' on' : ''}" data-style="${s.id}"${av ? '' : ' disabled'}>${esc(s.name)}${av ? '' : ` <small>· ${esc(t('needs_key'))}</small>`}</button>`; }).join('')}</div>
         <p class="muted" style="margin:0;font-size:12.5px">${esc(t('style_note'))}</p></div>
@@ -2303,7 +3175,7 @@ async function renderRank(){
     const me = rows.find(r => r.is_me);
     $('#rankList').innerHTML = rows.length ? rows.map((r, i) => `
       <div class="rrow${r.is_me ? ' isme' : ''}${i === 0 ? ' top1' : ''}"><span class="n">${i + 1}</span>
-        <div class="rname">${avatarHtml(r.is_me ? S.profile?.avatar_url : r.avatar_url, r.is_me ? S.nickname : r.nickname, 'sm')}<div><b>${esc(r.is_me ? (S.nickname || t('you')) : String(r.nickname).replace(/^Tropiciel #/, LANG === 'en' ? 'Tracker #' : 'Tropiciel #'))}${r.is_me ? ' · ' + esc(t('you')) : ''}</b><small>${r.sightings} ${pw(r.sightings, 'sighting')} · ${r.species} ${pw(r.species, 'species')}</small></div></div>
+        <div class="rname">${avatarHtml(r.is_me ? S.profile?.avatar_url : r.avatar_url, r.is_me ? S.nickname : r.nickname, 'sm')}<div><b>${esc(r.is_me ? (S.nickname || t('you')) : String(r.nickname).replace(/^Tropiciel #/, LANG === 'pl' ? 'Tropiciel #' : I18N_X[LANG]?.ui.tracker || 'Tracker #'))}${r.is_me ? ' · ' + esc(t('you')) : ''}</b><small>${r.sightings} ${pw(r.sightings, 'sighting')} · ${r.species} ${pw(r.species, 'species')}</small></div></div>
         <span class="x">${r.xp}</span></div>`).join('')
       + (me ? '' : `<p class="muted" style="font-size:13px">${esc(t('not_in_rank'))}</p>`)
       : `<p class="muted">${esc(t('rank_empty'))}</p>`;
@@ -2325,7 +3197,7 @@ async function shareImage(kind){
     const g = c.getContext('2d'), F = (w, s) => `${Math.min(+w, 700)} ${s}px 'Fredoka', 'Nunito', system-ui, sans-serif`;
     const url = location.origin + location.pathname.replace(/index\.html$/, '');
     const spIcons = S.species.filter(s => st.species.has(s.id)).map(spIcon).join(' ');
-    const stats = [[st.my.length, pw(st.my.length, 'sighting')], [st.species.size, pw(st.species.size, 'species')], [st.days, pw(st.days, 'day') + (LANG === 'pl' ? ' z Tropami' : ' with Tropami')], [unlocked(st).length, t('badges_h').toLowerCase()]];
+    const stats = [[st.my.length, pw(st.my.length, 'sighting')], [st.species.size, pw(st.species.size, 'species')], [st.days, pw(st.days, 'day') + (LANG === 'pl' ? ' z Tropami' : I18N_X[LANG]?.cert.with || ' with Tropami')], [unlocked(st).length, t('badges_h').toLowerCase()]];
     if(card){
       g.fillStyle = '#2D5843'; g.fillRect(0, 0, W, H);
       g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 3;
@@ -2346,16 +3218,17 @@ async function shareImage(kind){
       g.textAlign = 'center'; g.fillStyle = '#2D5843';
       g.font = F(700, 40); g.fillText(appName().toUpperCase(), W / 2, 210);
       g.fillStyle = '#14221A'; g.font = F(800, 92);
-      g.fillText(LANG === 'pl' ? 'Certyfikat obserwatora przyrody' : 'Wildlife Observer Certificate', W / 2, 360);
-      g.font = F(500, 40); g.fillStyle = '#55665B'; g.fillText(LANG === 'pl' ? 'przyznany dla' : 'awarded to', W / 2, 460);
+      g.fillText(LANG === 'pl' ? 'Certyfikat obserwatora przyrody' : I18N_X[LANG]?.cert.title || 'Wildlife Observer Certificate', W / 2, 360);
+      g.font = F(500, 40); g.fillStyle = '#55665B'; g.fillText(LANG === 'pl' ? 'przyznany dla' : I18N_X[LANG]?.cert.to || 'awarded to', W / 2, 460);
       g.fillStyle = '#E2832B'; let fs = 110; g.font = F(800, fs); while(g.measureText(name).width > W - 260 && fs > 48){ fs -= 4; g.font = F(800, fs); }
       g.fillText(name, W / 2, 600);
       g.fillStyle = '#14221A'; g.font = F(500, 42);
-      const line = LANG === 'pl'
+      const XC = I18N_X[LANG]?.cert;
+      const line = XC ? XC.line(st.my.length, pw(st.my.length, 'sighting'), st.species.size, pw(st.species.size, 'species'), st.days, pw(st.days, 'day')) : LANG === 'pl'
         ? `za ${st.my.length} ${pw(st.my.length, 'sighting')} dzikich zwierząt i ${st.species.size} ${pw(st.species.size, 'species')} w ciągu ${st.days} ${pw(st.days, 'day')} z Tropami`
         : `for ${st.my.length} ${pw(st.my.length, 'sighting')} of wild animals and ${st.species.size} species over ${st.days} ${pw(st.days, 'day')} with Tropami`;
       g.fillText(line, W / 2, 720);
-      g.fillText((LANG === 'pl' ? 'Poziom: ' : 'Level: ') + lv.name + ` · ${st.xp} XP`, W / 2, 790);
+      g.fillText((LANG === 'pl' ? 'Poziom: ' : I18N_X[LANG]?.cert.level || 'Level: ') + lv.name + ` · ${st.xp} XP`, W / 2, 790);
       g.font = '80px sans-serif'; g.fillText(spIcons, W / 2, 940);
       g.font = F(500, 34); g.fillStyle = '#55665B';
       g.fillText(new Date().toLocaleDateString(LOCALE(), { day:'numeric', month:'long', year:'numeric' }) + '  ·  ' + url, W / 2, 1090);
@@ -2502,7 +3375,7 @@ async function storyBlob(s, fmt = 'story'){
   g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 3;
   for(let i = 0; i < 10; i++){ g.beginPath(); g.ellipse(900, 210, 80 + i * 75, 60 + i * 58, -.35, 0, Math.PI * 2); g.stroke(); }
   g.fillStyle = '#fff'; g.font = F(600, 52); g.fillText('Tropami', 80, L.hy);
-  g.globalAlpha = .7; g.font = F(500, 32); g.fillText(LANG === 'pl' ? 'mapa dzikich zwierząt w mieście' : 'a map of wild animals in the city', 80, L.sy); g.globalAlpha = 1;
+  g.globalAlpha = .7; g.font = F(500, 32); g.fillText(LANG === 'pl' ? 'mapa dzikich zwierząt w mieście' : I18N_X[LANG]?.cert.subtitle || 'a map of wild animals in the city', 80, L.sy); g.globalAlpha = 1;
   // zdjęcie albo duża ikona
   const X = L.X, Y = L.Y, S2 = L.S;
   g.save(); rr(g, X, Y, S2, S2, 56); g.clip();
@@ -2804,6 +3677,8 @@ const NICK = {
 function genNick(){
   const r = a => a[Math.floor(Math.random() * a.length)], num = 10 + Math.floor(Math.random() * 90);
   if(LANG === 'pl'){ const fem = Math.random() < .45, a = r(NICK.pl.adj); return `${fem ? a[1] : a[0]} ${r(fem ? NICK.pl.f : NICK.pl.m)} ${num}`; }
+  if(LANG === 'de'){ const N = I18N_X.de.nick, [n, g] = r(N.n); return `${r(N.adj)[g]} ${n} ${num}`; }
+  if(LANG === 'it'){ const N = I18N_X.it.nick, [n, g] = r(N.n); return `${n} ${r(N.adj)[g]} ${num}`; }
   return `${r(NICK.en.adj)} ${r(NICK.en.n)} ${num}`;
 }
 async function ensureNickname(silent){
@@ -3149,7 +4024,7 @@ function openOnboarding(){ onbStep = 0; $('#onb').hidden = false; renderOnb(); }
 function renderOnb(){
   const s = SLIDES[onbStep], eyebrow = t(s.k + '_e') || appName();
   AN.track('onboarding_view', { step:onbStep + 1 });
-  const langChips = `<div class="bchips" style="justify-content:flex-end">${[['pl','PL'],['en','EN']].map(([v, l]) => `<button class="chip${LANG === v ? ' on' : ''}" data-onblang="${v}" style="height:30px">${l}</button>`).join('')}</div>`;
+  const langChips = `<div class="bchips" style="justify-content:flex-end">${[['pl','PL'],['en','EN'],['de','DE'],['it','IT']].map(([v, l]) => `<button class="chip${LANG === v ? ' on' : ''}" data-onblang="${v}" style="height:30px">${l}</button>`).join('')}</div>`;
   $('#onbIn').innerHTML = `
     ${onbStep === 0 ? langChips : ''}
     ${s.art ? `<div class="onb-art">${s.art}</div>` : ''}
@@ -3158,7 +4033,7 @@ function renderOnb(){
     ${s.last ? `
       <div class="field"><label for="onbNick">${esc(t('nick_l'))}</label><div class="nickform"><input class="input" id="onbNick" maxlength="24" placeholder="${esc(t('onb_nick_ph'))}" value="${esc(S.nickname || (S.nickSuggest ||= genNick()))}"><button type="button" class="iconbtn dice" id="onbDice" aria-label="${esc(t('nick_random'))}" title="${esc(t('nick_random'))}">🎲</button></div></div>
       <label class="consent"><input type="checkbox" id="onbOk"><span>${esc(t('consent'))} <a href="../privacy.html" target="_blank" rel="noopener">${esc(t('privacy_link'))}</a></span></label>
-      <p style="font-size:13px">${esc(t('emergency'))} ${esc(EMERG[LANG])}.</p>
+      <p style="font-size:13px">${esc(t('emergency'))} ${esc(tl(EMERG))}.</p>
       ${DEMO || !(PROVIDERS?.google || PROVIDERS?.apple || PROVIDERS?.email) ? '' : `<button class="linkbtn" id="onbLogin" style="align-self:flex-start">${esc(t('onb_login'))}</button>`}` : ''}
     <div class="btns" style="margin-top:auto">
       ${onbStep ? `<button class="btn ghost" id="onbBack">${esc(t('back'))}</button>` : ''}
@@ -3266,6 +4141,12 @@ async function boot(){
       AN.track('referral_claim', { ok:okRef });
       if(okRef){ await loadRewards(); renderAll(); toast(t('ref_welcome'), 'xp'); }
     }).catch(() => {});
+  }
+  // powrót ze strony płatności Stripe (?thanks=1)
+  if(qp.get('thanks')){
+    AN.track('support_paid', {});
+    try{ history.replaceState(null, '', location.pathname); }catch(e){}
+    setTimeout(() => toast(t('support_thanks'), 'xp'), 900);
   }
   dailyCheckin();
   // logowanie: dostępni dostawcy, powrót z Google/Apple (strona) i z przeglądarki (aplikacja Android)
