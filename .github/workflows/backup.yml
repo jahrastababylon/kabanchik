@@ -1,0 +1,64 @@
+# Codzienna kopia bazy Supabase (plan Free nie robi kopii, które można przywrócić).
+# Potrzebne sekrety: SUPABASE_DB_URL (Session pooler, z hasłem) i BACKUP_PASSPHRASE.
+# Kopia jest szyfrowana (GPG, AES-256) i trzymana 30 dni jako artefakt workflow — repozytorium jest publiczne,
+# więc bez hasła nikt jej nie odczyta.
+# Odszyfrowanie: gpg -d tropami-backup-DATA.tar.gz.gpg > backup.tar.gz
+name: Backup
+
+on:
+  schedule:
+    - cron: '41 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Sprawdź sekrety
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$DB" ] || [ -z "$PASS" ]; then
+            echo "::warning title=Backup::Brak sekretów SUPABASE_DB_URL lub BACKUP_PASSPHRASE — kopia pominięta"; exit 0; fi
+          echo "READY=1" >> "$GITHUB_ENV"
+
+      - uses: supabase/setup-cli@v1
+        if: env.READY == '1'
+        with:
+          version: latest
+
+      - name: Zrzut bazy (role, schemat, dane)
+        if: env.READY == '1'
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          mkdir -p dump
+          supabase db dump --db-url "$DB" -f dump/roles.sql --role-only
+          supabase db dump --db-url "$DB" -f dump/schema.sql
+          supabase db dump --db-url "$DB" -f dump/data.sql --use-copy --data-only
+          ls -la dump
+          echo "### Kopia bazy" >> "$GITHUB_STEP_SUMMARY"
+          echo "$(du -sh dump | cut -f1) · $(grep -c '^COPY' dump/data.sql || true) tabel z danymi" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Szyfrowanie
+        if: env.READY == '1'
+        env:
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          NAME="tropami-backup-$(date -u +%Y-%m-%d)"
+          echo "NAME=$NAME" >> "$GITHUB_ENV"
+          tar -czf "$NAME.tar.gz" dump
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$PASS" --symmetric --cipher-algo AES256 -o "$NAME.tar.gz.gpg" "$NAME.tar.gz"
+          rm -rf dump "$NAME.tar.gz"
+
+      - uses: actions/upload-artifact@v4
+        if: env.READY == '1'
+        with:
+          name: ${{ env.NAME }}
+          path: ${{ env.NAME }}.tar.gz.gpg
+          retention-days: 30
+          if-no-files-found: error

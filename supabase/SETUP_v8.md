@@ -137,3 +137,14 @@ select name, count(*) from analytics.events where name in ('share','share_bonus'
 
 ## v12: уведомления на немецком и итальянском
 SQL Editor → `supabase/supabase_v12_lang.sql` → Run. Без него приложение на DE/IT работает, но push приходят по-английски.
+
+## Резервные копии (план Free их не делает)
+1. Supabase → **Connect** → вкладка «Session pooler» → скопируй URI вида
+   `postgresql://postgres.jxvjurltvjgcqxvhbfhx:[YOUR-PASSWORD]@aws-…pooler.supabase.com:5432/postgres`
+   и подставь пароль базы (Settings → Database → Reset password, если не помнишь).
+2. GitHub → Settings → Secrets and variables → Actions → New secret:
+   `SUPABASE_DB_URL` = этот URI; `BACKUP_PASSPHRASE` = длинная фраза (сохрани её в менеджере паролей — без неё копию не открыть).
+3. Actions → **Backup** → Run workflow. Дальше каждый день в 3:41 по Варшаве, хранится 30 дней.
+Восстановление: скачать артефакт → `gpg -d файл.tar.gz.gpg > b.tar.gz && tar xzf b.tar.gz` →
+в новом проекте: `psql "$NEW_DB" -f dump/roles.sql -f dump/schema.sql -f dump/data.sql`.
+Фото (Storage) в копию не входят.
