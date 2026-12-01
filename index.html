@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl" data-lang="pl">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -410,7 +410,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
     document.title = l === 'pl' ? 'Tropami — mapa dzikich zwierząt w mieście' : 'Tropami — a map of wild animals in your city';
   }
   var saved = get(), auto = (navigator.languages || [navigator.language || 'en']).some(function(x){ return /^pl\b/i.test(x); }) ? 'pl' : 'en';
-  setLang(saved === 'pl' || saved === 'en' ? saved : auto);
+  setLang(saved === 'pl' || saved === 'en' ? saved : 'en');   // domyślnie angielski
   document.querySelectorAll('[data-setlang]').forEach(function(b){ b.onclick = function(){ setLang(b.dataset.setlang); try{ localStorage.setItem('tr_lang', b.dataset.setlang); localStorage.setItem('dk_lang', JSON.stringify(b.dataset.setlang)); }catch(e){} }; });
 
   // zakładki instalacji: domyślnie system odwiedzającego

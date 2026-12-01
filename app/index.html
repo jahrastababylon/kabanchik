@@ -22,7 +22,7 @@
 /* Manifest w języku użytkownika (opis aplikacji); nazwa zawsze „Tropami” */
 (function(){
   var pl = false;
-  try{ var s = JSON.parse(localStorage.getItem('dk_lang') || '"auto"'); pl = s === 'pl' || (s !== 'en' && (navigator.languages || [navigator.language]).some(function(l){ return /^pl\b/i.test(l); })); }catch(e){}
+  try{ var s = JSON.parse(localStorage.getItem('dk_lang') || '"en"'); pl = s === 'pl' || (s === 'auto' && (navigator.languages || [navigator.language]).some(function(l){ return /^pl\b/i.test(l); })); }catch(e){}
   var l = document.createElement('link'); l.rel = 'manifest'; l.href = pl ? 'manifest-pl.webmanifest' : 'manifest-en.webmanifest'; document.head.appendChild(l);
 })();
 </script>
@@ -280,6 +280,13 @@ body.adding .tabbar, body.adding .float, body.adding .top .row2, body.adding .to
 /* karta obserwacji: linki pomocnicze; podgląd udostępniania */
 .cardlinks{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
 .linkbtn{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--ink-2);font:500 13.5px var(--f-body);padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
+.instcard{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--moss-soft)}
+.instcard .e{font-size:28px}.instcard b{display:block;font:600 16px var(--f-display)}.instcard small{font-size:12.5px;color:var(--ink-2);line-height:1.3}.instcard button{margin-left:auto;flex:none}
+.instbar{position:fixed;z-index:900;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);font:600 14px var(--f-body);animation:tin .3s ease-out}
+.instbar span{flex:1}.instbar .x{border:0;background:none;font-size:22px;color:var(--ink-2);width:32px;height:32px}
+.inst-steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.35}
+.ios-share{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--surface-2);font-size:15px}
+.supportlink{display:block;text-align:center;font-size:13.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;margin-top:2px}
 .supportcard{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--fox-soft);color:var(--ink);text-decoration:none}
 .supportcard .e{font-size:30px}.supportcard b{display:block;font:600 16px var(--f-display)}.supportcard small{font-size:12.5px;color:var(--ink-2);line-height:1.3}
 .supportcard .go{margin-left:auto;flex:none;background:var(--fox);color:var(--fox-ink);border-radius:12px;padding:9px 12px;font:600 14px var(--f-display)}
@@ -557,7 +564,7 @@ const CONFIG = {
   // W aplikacji z App Store przycisk jest zawsze ukryty (zasady Apple), w APK i w przeglądarce działa.
   SUPPORT_URL: '',
 };
-const APP_VERSION = '1.8.0';
+const APP_VERSION = '1.9.0';
 let DEMO = !CONFIG.SUPABASE_ANON_KEY || CONFIG.SUPABASE_ANON_KEY.startsWith('__');
 
 /* =====================================================================
@@ -569,7 +576,7 @@ const LS = {
 };
 const LANGS = ['pl', 'en', 'de', 'it'];
 function detectLang(){
-  const saved = LS.get('dk_lang', 'auto');
+  const saved = LS.get('dk_lang', 'en');   // domyślnie angielski; „Automatyczny” tylko gdy ktoś go wybierze
   if(LANGS.includes(saved)) return saved;
   const list = navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];
   for(const l of list){ const c = String(l).slice(0, 2).toLowerCase(); if(LANGS.includes(c)) return c; }
@@ -817,6 +824,9 @@ Object.assign(STR.pl, {
   share_note:'Za udostępnienie: +5 XP raz dziennie.', share_pick:'Wybierz {net} z listy aplikacji',
   share_ig_desk:'Instagram nie pozwala publikować z komputera — zapisaliśmy obrazek. Wyślij go na telefon i dodaj w Instagramie.',
   share_tags:'#Tropami #DzikieWMieście', sh_sighting:'Spotkanie w mieście: {x} 🐾 Dodaj swoje obserwacje na mapie Tropami (+10 XP na start):',
+  inst_t:'Zainstaluj aplikację', inst_p:'Ikona na ekranie, pełny ekran i powiadomienia — bez sklepu.', inst_btn:'Zainstaluj', inst_bar:'Dodaj Tropami do ekranu głównego',
+  inst_ios_t:'Dodaj Tropami do ekranu', inst_ios_1:'Stuknij „Udostępnij” na dole Safari', inst_ios_2:'Wybierz „Do ekranu początkowego”', inst_ios_3:'Otwieraj Tropami z nowej ikony — działa jak aplikacja',
+  support_nudge:'Podoba Ci się Tropami? Postaw nam kawę',
   support_thanks:'Dziękujemy za kawę! ☕ Dzięki Tobie mapa rośnie.', support_t:'Wesprzyj Tropami', support_p:'Robimy mapę po godzinach. Kawa pomaga utrzymać serwery i dodawać nowe funkcje.', support_btn:'Postaw kawę',
   b_rare_none:'', groups_h:'Grupy zwierząt',
 });
@@ -841,6 +851,9 @@ Object.assign(STR.en, {
   share_note:'Sharing earns +5 XP once a day.', share_pick:'Choose {net} from the app list',
   share_ig_desk:'Instagram does not allow posting from a computer — we saved the image. Send it to your phone and add it in Instagram.',
   share_tags:'#Tropami #UrbanWildlife', sh_sighting:'City wildlife encounter: {x} 🐾 Add yours to the Tropami map (+10 XP to start):',
+  inst_t:'Install the app', inst_p:'Home-screen icon, full screen and notifications — no app store.', inst_btn:'Install', inst_bar:'Add Tropami to your home screen',
+  inst_ios_t:'Add Tropami to your Home Screen', inst_ios_1:'Tap “Share” at the bottom of Safari', inst_ios_2:'Choose “Add to Home Screen”', inst_ios_3:'Open Tropami from the new icon — it works like an app',
+  support_nudge:'Enjoying Tropami? Buy us a coffee',
   support_thanks:'Thank you for the coffee! ☕ You help the map grow.', support_t:'Support Tropami', support_p:'We build the map after hours. A coffee helps keep the servers running and add new features.', support_btn:'Buy a coffee',
   b_rare_none:'', groups_h:'Animal groups',
 });
@@ -1185,6 +1198,15 @@ STR.de = {
  "share_ig_desk": "Instagram erlaubt kein Posten vom Computer — wir haben das Bild gespeichert. Schick es an dein Handy und füge es in Instagram hinzu.",
  "share_tags": "#Tropami #WildtiereInDerStadt",
  "sh_sighting": "Wildtier-Begegnung in der Stadt: {x} 🐾 Trag deine auf der Tropami-Karte ein (+10 XP zum Start):",
+ "inst_t": "App installieren",
+ "inst_p": "Symbol auf dem Startbildschirm, Vollbild und Benachrichtigungen — ohne App-Store.",
+ "inst_btn": "Installieren",
+ "inst_bar": "Tropami zum Startbildschirm hinzufügen",
+ "inst_ios_t": "Tropami zum Home-Bildschirm hinzufügen",
+ "inst_ios_1": "Tippe unten in Safari auf „Teilen“",
+ "inst_ios_2": "Wähle „Zum Home-Bildschirm“",
+ "inst_ios_3": "Öffne Tropami über das neue Symbol — es funktioniert wie eine App",
+ "support_nudge": "Gefällt dir Tropami? Spendier uns einen Kaffee",
  "support_thanks": "Danke für den Kaffee! ☕ Mit dir wächst die Karte.",
  "support_t": "Tropami unterstützen",
  "support_p": "Wir bauen die Karte nach Feierabend. Ein Kaffee hilft, die Server zu bezahlen und neue Funktionen zu bauen.",
@@ -1532,6 +1554,15 @@ STR.it = {
  "share_ig_desk": "Instagram non permette di pubblicare dal computer — abbiamo salvato l’immagine. Inviala al telefono e aggiungila su Instagram.",
  "share_tags": "#Tropami #FaunaUrbana",
  "sh_sighting": "Incontro selvatico in città: {x} 🐾 Aggiungi i tuoi sulla mappa di Tropami (+10 XP per iniziare):",
+ "inst_t": "Installa l’app",
+ "inst_p": "Icona nella schermata Home, schermo intero e notifiche — senza app store.",
+ "inst_btn": "Installa",
+ "inst_bar": "Aggiungi Tropami alla schermata Home",
+ "inst_ios_t": "Aggiungi Tropami alla schermata Home",
+ "inst_ios_1": "Tocca «Condividi» in fondo a Safari",
+ "inst_ios_2": "Scegli «Aggiungi alla schermata Home»",
+ "inst_ios_3": "Apri Tropami dalla nuova icona — funziona come un’app",
+ "support_nudge": "Ti piace Tropami? Offrici un caffè",
  "support_thanks": "Grazie per il caffè! ☕ Grazie a te la mappa cresce.",
  "support_t": "Sostieni Tropami",
  "support_p": "Costruiamo la mappa nel tempo libero. Un caffè aiuta a pagare i server e ad aggiungere nuove funzioni.",
@@ -3006,11 +3037,14 @@ function reward(before, kind, extra = {}){
            : `<div class="rw-lv"><b>${esc(la.name)}</b>${la.next ? ` · ${la.toNext} XP → ${esc(perkNext ? '🎁 ' + tl(perkNext)[0] : la.next.name)}` : ''}</div>`}
     ${newBadges.length ? `<div class="newbadges">${newBadges.map(b => `<div class="badge pop">${medalHtml(b, true, 1, 'lg')}<b>${esc(bName(b))}</b><small>${esc(bDesc(b))}</small></div>`).join('')}</div>` : ''}
     ${canShare ? `<button class="btn primary block" id="mShare">${small(ICON.users, 18)} ${esc(t(sharedToday ? 'share_btn' : 'share_btn_xp'))}</button>` : ''}
-    <button class="btn ${canShare ? 'ghost' : 'moss'} block" id="mOk">${esc(t('next'))}</button></div>`;
+    <button class="btn ${canShare ? 'ghost' : 'moss'} block" id="mOk">${esc(t('next'))}</button>
+    ${supportNudge(lvUp, kind === 'add' ? S.mine.length : -1)}</div>`;
   $('#modal').hidden = false;
   $('#mOk').focus();
   $('#mOk').onclick = () => { $('#modal').hidden = true; if(kind === 'add') afterReward(); };
   if($('#mShare')) $('#mShare').onclick = () => { $('#modal').hidden = true; shareSighting(extra.id, 'reward'); };
+  if($('[data-support-nudge]')) $('[data-support-nudge]').onclick = () => AN.track('support_click', { via:'reward' });
+  if(kind === 'add') setTimeout(() => INST.nudge(), 1500);
   requestAnimationFrame(() => requestAnimationFrame(() => { const a = $('#rwArc'); if(a) a.style.strokeDashoffset = (C * (1 - la.pct)).toFixed(1); }));
   const t0 = performance.now(), el = $('#gainNum');
   const step = ts => { const k = Math.min(1, (ts - t0) / 800); el.textContent = '+' + Math.round(gained * (1 - Math.pow(1 - k, 3))); if(k < 1) requestAnimationFrame(step); };
@@ -3096,7 +3130,7 @@ function renderAtlas(){
   const st = myStats(), lv = levelOf(st.xp), ul = new Set(unlocked(st));
   const counts = {}; st.my.forEach(s => counts[s.species_id] = (counts[s.species_id] || 0) + 1);
   const atlasSp = S.species.filter(s => s.name_pl !== 'Inne');
-  const langSaved = LS.get('dk_lang', 'auto'), styleId = currentStyleId();
+  const langSaved = LS.get('dk_lang', 'en'), styleId = currentStyleId();
   $('#atlasBody').innerHTML = `
     <div class="levelcard">
       <div class="top-l"><div style="position:relative;width:64px;height:64px">${ring(lv.pct, 64, 6)}<b class="mono" style="position:absolute;inset:0;display:grid;place-items:center;font-size:22px">${lv.idx + 1}</b></div>
@@ -3104,6 +3138,8 @@ function renderAtlas(){
       <div class="ladder">${LEVELS.map((l, i) => `<div class="${i <= lv.idx ? 'on' : ''}"><i></i><span>${esc(tl(l))}</span><span>${l.xp}</span></div>`).join('')}</div>
     </div>
     <button class="btn ghost block" id="profBtn">${avatarHtml(S.profile?.avatar_url, S.nickname, 'sm')} ${esc(t('profile_btn'))}</button>
+    ${INST.html()}
+    ${supportHtml()}
     ${API.account().anon && !API.account().demo && st.my.length && (PROVIDERS?.google || PROVIDERS?.apple || PROVIDERS?.email) ? `<button class="nudge" id="saveNudge"><span style="font-size:26px">💾</span><span><b>${esc(t('save_progress'))}</b><small>${esc(t('save_progress_p'))}</small></span></button>` : ''}
     <div class="sec"><h3>${esc(t('perks_h'))}</h3><div class="perks">
       ${PERKS.map(pk => { const on = lv.idx >= pk.lvl; return `<div class="perk${on ? ' on' : ''}"><div class="pi">${ICON[pk.icon]}</div>
@@ -3118,7 +3154,6 @@ function renderAtlas(){
       <div class="atlas">${S.species.map(s => { const n = counts[s.id] || 0; return `<div class="atl${n ? '' : ' locked'}"><span class="e">${esc(spIcon(s))}</span><b>${n ? esc(spName(s)) : '???'}</b><span class="mono">${n ? n + ' ×' : '—'}</span></div>`; }).join('')}</div></div>
     <div class="sec"><div class="sec-h"><h3>🐦 ${esc(t('birds_h'))}</h3><span class="mono">${st.birds.size}</span></div>
       ${st.birds.size ? `<div class="birdlist">${[...st.birds].map(b => `<span>${esc(b.charAt(0).toUpperCase() + b.slice(1))}</span>`).join('')}</div>` : `<p class="muted" style="margin:0;font-size:13px">${esc(t('birds_none'))}</p>`}</div>
-    ${supportHtml()}
     <div class="sec"><div class="sec-h"><h3>${esc(t('badges_h'))}</h3><span class="mono">${ul.size}/${BADGES.length}</span></div>
       <div class="badges">${[...BADGES].sort((x, y) => ul.has(y.id) - ul.has(x.id)).map(b => { const [a, n] = b.prog(st), on = ul.has(b.id); return `<div class="badge${on ? '' : ' locked'}">${medalHtml(b, on, Math.min(a, n) / n)}<b>${esc(bName(b))}</b><small>${on ? esc(bDesc(b)) : `${esc(bDesc(b))} · ${Math.min(a, n)}/${n}`}</small></div>`; }).join('')}</div></div>
     <div class="sec"><h3>${esc(t('points_h'))}</h3><div class="rules">
@@ -3142,6 +3177,7 @@ function renderAtlas(){
         <p class="muted" style="margin:0;font-size:12.5px">${esc(t('style_note'))}</p></div>
     </div>`;
   $$('#atlasBody [data-support]').forEach(a => a.onclick = () => AN.track('support_click', { via:'atlas' }));
+  $$('#atlasBody [data-install]').forEach(b => b.onclick = () => INST.go('atlas'));
   $('#profBtn').onclick = () => openProfile('atlas');
   $('#lvName').onclick = () => openProfile('atlas_name');
   if($('#saveNudge')) $('#saveNudge').onclick = () => openProfile('atlas_nudge');
@@ -3530,7 +3566,52 @@ const AN = {
 };
 addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') AN.flush(true); });
 addEventListener('pagehide', () => AN.flush(true));
-addEventListener('appinstalled', () => AN.track('pwa_installed'));
+addEventListener('appinstalled', () => { AN.track('pwa_installed'); INST.evt = null; INST.hideBar(); renderPanelIfOpen('atlas'); });
+/* ---------- instalacja jako aplikacja (PWA) ----------
+   Android/Chrome: systemowe okno „Zainstaluj”. iPhone: instrukcja Udostępnij → Do ekranu początkowego.
+   Pasek z zachętą pokazuje się najwyżej raz na 14 dni i dopiero po pierwszej obserwacji albo przy drugiej wizycie. */
+const INST = {
+  evt:null,
+  standalone:() => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true,
+  can(){ return !inNativeApp() && !this.standalone() && (!!this.evt || (typeof IS_IOS !== 'undefined' && IS_IOS)); },
+  async go(via){
+    AN.track('pwa_install_click', { via, prompt:!!this.evt });
+    this.hideBar();
+    if(this.evt){
+      const e = this.evt; e.prompt();
+      try{ const r = await e.userChoice; AN.track('pwa_prompt', { via, outcome:r.outcome }); if(r.outcome === 'accepted') this.evt = null; }catch(err){}
+      renderPanelIfOpen('atlas'); return;
+    }
+    $('#mcard').innerHTML = `<div class="rw" style="text-align:left;align-items:stretch">
+      <h2 style="font-size:22px;margin:0">${esc(t('inst_ios_t'))}</h2>
+      <ol class="inst-steps"><li>${esc(t('inst_ios_1'))} <span class="ios-share">⬆︎</span></li><li>${esc(t('inst_ios_2'))}</li><li>${esc(t('inst_ios_3'))}</li></ol>
+      <button class="btn moss block" id="instOk">${esc(t('ok'))}</button></div>`;
+    $('#modal').hidden = false; $('#instOk').onclick = () => { $('#modal').hidden = true; };
+  },
+  html(){ return this.can() ? `<div class="instcard"><span class="e">📲</span><span><b>${esc(t('inst_t'))}</b><small>${esc(t('inst_p'))}</small></span><button class="btn moss" data-install style="height:40px;padding:0 14px">${esc(t('inst_btn'))}</button></div>` : ''; },
+  nudge(){
+    if(!this.can() || $('#instBar')) return;
+    const last = LS.get('dk_inst_nudge', 0), visits = LS.get('dk_visits', 0);
+    if(Date.now() - last < 14 * 864e5 || (S.mine.length < 1 && visits < 2)) return;
+    LS.set('dk_inst_nudge', Date.now());
+    const bar = document.createElement('div'); bar.id = 'instBar'; bar.className = 'instbar';
+    bar.innerHTML = `<span>📲 ${esc(t('inst_bar'))}</span><button class="btn moss" data-install style="height:36px;padding:0 12px">${esc(t('inst_btn'))}</button><button class="x" aria-label="${esc(t('close'))}">×</button>`;
+    document.body.appendChild(bar);
+    bar.querySelector('[data-install]').onclick = () => this.go('bar');
+    bar.querySelector('.x').onclick = () => { AN.track('pwa_bar_close'); this.hideBar(); };
+    AN.track('pwa_bar_shown');
+  },
+  hideBar(){ $('#instBar')?.remove(); },
+};
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); INST.evt = e; AN.track('pwa_prompt_ready'); renderPanelIfOpen('atlas'); setTimeout(() => INST.nudge(), 4000); });
+/* Wsparcie: widoczne w Atlasie zawsze, a w nagrodzie tylko przy awansie albo 5/20/50 obserwacji — i nie częściej niż raz na 30 dni */
+function supportNudge(lvUp, n){
+  if(!supportOn()) return '';
+  const last = LS.get('dk_support_nudge', 0);
+  if(Date.now() - last < 30 * 864e5 || !(lvUp || [5, 20, 50].includes(n))) return '';
+  LS.set('dk_support_nudge', Date.now()); AN.track('support_nudge', { lv_up:lvUp, n });
+  return `<a class="supportlink" href="${esc(CONFIG.SUPPORT_URL)}" target="_blank" rel="noopener" data-support-nudge>☕ ${esc(t('support_nudge'))}</a>`;
+}
 addEventListener('error', e => { if(AN.errs++ < 5) AN.track('js_error', { msg:String(e.message || '').slice(0, 160), src:String(e.filename || '').split('/').pop().slice(0, 40), line:e.lineno || 0 }); });
 addEventListener('unhandledrejection', e => { if(AN.errs++ < 5) AN.track('js_error', { msg:String(e.reason?.message || e.reason || '').slice(0, 160), src:'promise' }); });
 
@@ -4125,6 +4206,7 @@ async function boot(){
   if(fromPush){ AN.track('push_open', { kind:fromPush, channel:'web' }); qp.delete('push'); history.replaceState(null, '', location.pathname + (qp.toString() ? '?' + qp : '') + location.hash);
     if(fromPush === 'streak' || fromPush === 'weekly') setTab('quests'); }
   const lastOpen = LS.get('dk_last_open', 0); LS.set('dk_last_open', Date.now());
+  if(Date.now() - lastOpen > 6 * 3600e3) LS.set('dk_visits', LS.get('dk_visits', 0) + 1);
   // skąd przyszedł użytkownik (link z ?src= lub utm_source) — zapamiętujemy pierwsze źródło
   const srcNow = (qp.get('src') || qp.get('utm_source') || '').slice(0, 40);
   if(srcNow && !LS.get('dk_src', '')) LS.set('dk_src', srcNow);
@@ -4149,6 +4231,7 @@ async function boot(){
     setTimeout(() => toast(t('support_thanks'), 'xp'), 900);
   }
   dailyCheckin();
+  setTimeout(() => INST.nudge(), 9000);
   // logowanie: dostępni dostawcy, powrót z Google/Apple (strona) i z przeglądarki (aplikacja Android)
   oauthErrorFromUrl();
   const pendingMerge = LS.get('dk_merge', null), merging = pendingMerge && Date.now() - (pendingMerge.ts || 0) < 15 * 60e3;
