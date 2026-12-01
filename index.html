@@ -47,8 +47,8 @@ h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.005em;text-wrap:balance;font
 p{margin:0}
 :focus-visible{outline:3px solid var(--fox);outline-offset:3px;border-radius:6px}
 [hidden]{display:none!important}
-/* dwa języki w HTML, widoczny jeden */
-html[data-lang="pl"] [lang="en"]:not(html), html[data-lang="en"] [lang="pl"]:not(html){display:none!important}
+/* cztery języki w HTML, widoczny jeden */
+html[data-lang="pl"] :is([lang="en"],[lang="de"],[lang="it"]), html[data-lang="en"] :is([lang="pl"],[lang="de"],[lang="it"]), html[data-lang="de"] :is([lang="pl"],[lang="en"],[lang="it"]), html[data-lang="it"] :is([lang="pl"],[lang="en"],[lang="de"]){display:none!important}
 
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .eyebrow{font:600 13px var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--fox)}
@@ -65,6 +65,8 @@ html[data-lang="pl"] [lang="en"]:not(html), html[data-lang="en"] [lang="pl"]:not
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .lang button{border:0;background:none;padding:6px 10px;font:700 12px var(--f-mono);color:var(--ink-2);cursor:pointer}
 .lang button.on{background:var(--ink);color:var(--bg)}
+.langsel{display:none;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:700 13px var(--f-mono);height:40px;padding:0 8px}
+@media (max-width:560px){ .lang{display:none} .langsel{display:block} }
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 22px;border-radius:15px;border:0;font:600 16px var(--f-head);text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn svg{width:22px;height:22px;flex:none}
 .btn.fox{background:var(--fox);color:var(--fox-ink)}
@@ -187,14 +189,15 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
     <a class="brand" href="#top"><img src="assets/icon-192.png" alt="">Tropami</a>
     <div class="sp"></div>
     <nav class="links">
-      <a href="#how"><span lang="pl">Jak to działa</span><span lang="en">How it works</span></a>
-      <a href="#install"><span lang="pl">Instalacja</span><span lang="en">Install</span></a>
-      <a href="#cities"><span lang="pl">Dla miast</span><span lang="en">For cities</span></a>
+      <a href="#how"><span lang="pl">Jak to działa</span><span lang="en">How it works</span><span lang="de">So funktioniert's</span><span lang="it">Come funziona</span></a>
+      <a href="#install"><span lang="pl">Instalacja</span><span lang="en">Install</span><span lang="de">Installieren</span><span lang="it">Installa</span></a>
+      <a href="#cities"><span lang="pl">Dla miast</span><span lang="en">For cities</span><span lang="de">Für Städte</span><span lang="it">Per le città</span></a>
     </nav>
-    <div class="lang" role="group" aria-label="Język / Language">
-      <button data-setlang="pl">PL</button><button data-setlang="en">EN</button>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-setlang="en">EN</button><button data-setlang="pl">PL</button><button data-setlang="de">DE</button><button data-setlang="it">IT</button>
     </div>
-    <a class="btn fox small" href="app/"><span lang="pl">Otwórz</span><span lang="en">Open</span></a>
+    <select class="langsel" aria-label="Language"><option value="en">EN</option><option value="pl">PL</option><option value="de">DE</option><option value="it">IT</option></select>
+    <a class="btn fox small" href="app/"><span lang="pl">Otwórz</span><span lang="en">Open</span><span lang="de">Öffnen</span><span lang="it">Apri</span></a>
   </div>
 </header>
 
@@ -202,19 +205,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow"><span lang="pl">Nauka obywatelska · cała Europa</span><span lang="en">Citizen science · all of Europe</span></div>
-      <h1><span lang="pl">Miasto dzielimy z&nbsp;<em>dzikimi</em> zwierzętami</span><span lang="en">We share our cities with <em>wild</em> animals</span></h1>
-      <p class="lead"><span lang="pl">Widzisz dzika, lisa, jeża, zająca albo czaplę? Zaznacz to na mapie w 20 sekund. Razem odkrywamy dzikie korytarze, którymi zwierzęta przemierzają nasze miasta.</span><span lang="en">Seen a wild boar, a fox, a hedgehog, a hare or a heron? Mark it on the map in 20 seconds. Together we uncover the wild corridors animals use to move through our cities.</span></p>
+      <div class="eyebrow"><span lang="pl">Nauka obywatelska · cała Europa</span><span lang="en">Citizen science · all of Europe</span><span lang="de">Bürgerwissenschaft · ganz Europa</span><span lang="it">Citizen science · tutta Europa</span></div>
+      <h1><span lang="pl">Miasto dzielimy z&nbsp;<em>dzikimi</em> zwierzętami</span><span lang="en">We share our cities with <em>wild</em> animals</span><span lang="de">Wir teilen unsere Städte mit <em>wilden</em> Tieren</span><span lang="it">Condividiamo le nostre città con animali <em>selvatici</em></span></h1>
+      <p class="lead"><span lang="pl">Widzisz dzika, lisa, jeża, zająca albo czaplę? Zaznacz to na mapie w 20 sekund. Razem odkrywamy dzikie korytarze, którymi zwierzęta przemierzają nasze miasta.</span><span lang="en">Seen a wild boar, a fox, a hedgehog, a hare or a heron? Mark it on the map in 20 seconds. Together we uncover the wild corridors animals use to move through our cities.</span><span lang="de">Ein Wildschwein, einen Fuchs, einen Igel, einen Hasen oder einen Reiher gesehen? Markiere es in 20 Sekunden auf der Karte. Gemeinsam entdecken wir die wilden Korridore, auf denen Tiere durch unsere Städte ziehen.</span><span lang="it">Hai visto un cinghiale, una volpe, un riccio, una lepre o un airone? Segnalalo sulla mappa in 20 secondi. Insieme scopriamo i corridoi selvatici che gli animali usano per attraversare le nostre città.</span></p>
       <div class="cta">
         <a class="btn fox" href="#install" data-install-cta>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          <span lang="pl">Zainstaluj aplikację</span><span lang="en">Install the app</span></a>
-        <a class="btn ghost" href="app/"><span lang="pl">Otwórz w przeglądarce</span><span lang="en">Open in browser</span></a>
+          <span lang="pl">Zainstaluj aplikację</span><span lang="en">Install the app</span><span lang="de">App installieren</span><span lang="it">Installa l'app</span></a>
+        <a class="btn ghost" href="app/"><span lang="pl">Otwórz w przeglądarce</span><span lang="en">Open in browser</span><span lang="de">Im Browser öffnen</span><span lang="it">Apri nel browser</span></a>
       </div>
     </div>
     <div class="phones" aria-hidden="true">
       <div class="phone a"><img src="assets/screen-map.jpg" data-en="assets/screen-map-en.jpg" alt=""></div>
-      <div class="phone b"><img src="assets/screen-edu.jpg" data-en="assets/screen-edu-en.jpg" alt=""><div class="tag"><i>🦔</i><span lang="pl">Jeż wschodni rozpoznany</span><span lang="en">Hedgehog identified</span></div></div>
+      <div class="phone b"><img src="assets/screen-edu.jpg" data-en="assets/screen-edu-en.jpg" alt=""><div class="tag"><i>🦔</i><span lang="pl">Jeż wschodni rozpoznany</span><span lang="en">Hedgehog identified</span><span lang="de">Igel erkannt</span><span lang="it">Riccio riconosciuto</span></div></div>
     </div>
   </div>
 </section>
@@ -222,19 +225,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 <section id="how">
   <div class="wrap">
     <div class="sec-h">
-      <div class="eyebrow"><span lang="pl">Jak to działa</span><span lang="en">How it works</span></div>
-      <h2><span lang="pl">Trzy kroki. Bez rejestracji.</span><span lang="en">Three steps. No sign-up.</span></h2>
+      <div class="eyebrow"><span lang="pl">Jak to działa</span><span lang="en">How it works</span><span lang="de">So funktioniert's</span><span lang="it">Come funziona</span></div>
+      <h2><span lang="pl">Trzy kroki. Bez rejestracji.</span><span lang="en">Three steps. No sign-up.</span><span lang="de">Drei Schritte. Ohne Anmeldung.</span><span lang="it">Tre passi. Senza registrazione.</span></h2>
     </div>
     <div class="steps">
       <div class="step"><span class="e">👀</span><span class="n">01</span>
-        <h3><span lang="pl">Zobacz</span><span lang="en">Spot</span></h3>
-        <p><span lang="pl">Dzik w parku, lis na osiedlu, dzięcioł za oknem — każde spotkanie się liczy.</span><span lang="en">A boar in the park, a fox on your street, a woodpecker outside the window — every encounter counts.</span></p></div>
+        <h3><span lang="pl">Zobacz</span><span lang="en">Spot</span><span lang="de">Entdecken</span><span lang="it">Avvista</span></h3>
+        <p><span lang="pl">Dzik w parku, lis na osiedlu, dzięcioł za oknem — każde spotkanie się liczy.</span><span lang="en">A boar in the park, a fox on your street, a woodpecker outside the window — every encounter counts.</span><span lang="de">Ein Wildschwein im Park, ein Fuchs auf deiner Straße, ein Specht vor dem Fenster — jede Begegnung zählt.</span><span lang="it">Un cinghiale nel parco, una volpe nella tua via, un picchio fuori dalla finestra — ogni incontro conta.</span></p></div>
       <div class="step"><span class="e">📍</span><span class="n">02</span>
-        <h3><span lang="pl">Zaznacz</span><span lang="en">Pin it</span></h3>
-        <p><span lang="pl">Stuknij w mapę, wybierz gatunek ze zdjęć podpowiedzi. Zdjęcie mile widziane.</span><span lang="en">Tap the map and pick the species from photo suggestions. A photo is welcome.</span></p></div>
+        <h3><span lang="pl">Zaznacz</span><span lang="en">Pin it</span><span lang="de">Markieren</span><span lang="it">Segnala</span></h3>
+        <p><span lang="pl">Stuknij w mapę, wybierz gatunek ze zdjęć podpowiedzi. Zdjęcie mile widziane.</span><span lang="en">Tap the map and pick the species from photo suggestions. A photo is welcome.</span><span lang="de">Tippe auf die Karte und wähle die Art aus Fotovorschlägen. Ein Foto ist willkommen.</span><span lang="it">Tocca la mappa e scegli la specie tra i suggerimenti con foto. Una foto è benvenuta.</span></p></div>
       <div class="step"><span class="e">🏅</span><span class="n">03</span>
-        <h3><span lang="pl">Ucz się i zdobywaj</span><span lang="en">Learn and level up</span></h3>
-        <p><span lang="pl">Poznaj ciekawostki o gatunku, zbieraj XP i odznaki, rozwiązuj zagadkę dnia i zapraszaj znajomych.</span><span lang="en">Read about the species, collect XP and badges, answer the daily quiz and invite friends.</span></p></div>
+        <h3><span lang="pl">Ucz się i zdobywaj</span><span lang="en">Learn and level up</span><span lang="de">Lernen und aufsteigen</span><span lang="it">Impara e sali di livello</span></h3>
+        <p><span lang="pl">Poznaj ciekawostki o gatunku, zbieraj XP i odznaki, rozwiązuj zagadkę dnia i zapraszaj znajomych.</span><span lang="en">Read about the species, collect XP and badges, answer the daily quiz and invite friends.</span><span lang="de">Lies über die Art, sammle XP und Abzeichen, löse das Tagesquiz und lade Freunde ein.</span><span lang="it">Leggi della specie, raccogli XP e medaglie, rispondi al quiz del giorno e invita gli amici.</span></p></div>
     </div>
   </div>
 </section>
@@ -244,26 +247,26 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
     <div class="feat">
       <div class="shot"><div class="phone"><img src="assets/screen-species.jpg" data-en="assets/screen-species-en.jpg" alt="Podpowiedzi gatunków ze zdjęciami / Species suggestions with photos" loading="lazy"></div></div>
       <div>
-        <div class="eyebrow"><span lang="pl">Edukacja</span><span lang="en">Learning</span></div>
-        <h3><span lang="pl">Rozpoznasz gatunek, nawet jeśli nie jesteś przyrodnikiem</span><span lang="en">Identify the species even if you are not a naturalist</span></h3>
-        <p><span lang="pl">Wpisujesz „wiewiórka” — aplikacja pokazuje zdjęcia gatunków, które naprawdę żyją w Twojej okolicy. Po wyborze dowiesz się, jak go rozpoznać, gdzie żyje i co je.</span><span lang="en">Type “squirrel” and the app shows photos of the species that actually live near you. After choosing, you learn how to recognise it, where it lives and what it eats.</span></p>
+        <div class="eyebrow"><span lang="pl">Edukacja</span><span lang="en">Learning</span><span lang="de">Lernen</span><span lang="it">Imparare</span></div>
+        <h3><span lang="pl">Rozpoznasz gatunek, nawet jeśli nie jesteś przyrodnikiem</span><span lang="en">Identify the species even if you are not a naturalist</span><span lang="de">Erkenne die Art, auch ohne Naturkundler zu sein</span><span lang="it">Riconosci la specie anche se non sei un naturalista</span></h3>
+        <p><span lang="pl">Wpisujesz „wiewiórka” — aplikacja pokazuje zdjęcia gatunków, które naprawdę żyją w Twojej okolicy. Po wyborze dowiesz się, jak go rozpoznać, gdzie żyje i co je.</span><span lang="en">Type “squirrel” and the app shows photos of the species that actually live near you. After choosing, you learn how to recognise it, where it lives and what it eats.</span><span lang="de">Tippe „Eichhörnchen“ und die App zeigt Fotos der Arten, die wirklich in deiner Nähe leben. Danach erfährst du, wie man sie erkennt, wo sie lebt und was sie frisst.</span><span lang="it">Scrivi «scoiattolo» e l'app mostra le foto delle specie che vivono davvero vicino a te. Poi scopri come riconoscerla, dove vive e cosa mangia.</span></p>
         <ul>
-          <li><span lang="pl">Ssaki, ptaki, gady i płazy</span><span lang="en">Mammals, birds, reptiles and amphibians</span></li>
-          <li><span lang="pl">Najpierw gatunki widywane w promieniu 150 km</span><span lang="en">Species seen within 150 km come first</span></li>
-          <li><span lang="pl">Porady bezpieczeństwa przy dzikach i wilkach</span><span lang="en">Safety tips for wild boars and wolves</span></li>
+          <li><span lang="pl">Ssaki, ptaki, gady i płazy</span><span lang="en">Mammals, birds, reptiles and amphibians</span><span lang="de">Säugetiere, Vögel, Reptilien und Amphibien</span><span lang="it">Mammiferi, uccelli, rettili e anfibi</span></li>
+          <li><span lang="pl">Najpierw gatunki widywane w promieniu 150 km</span><span lang="en">Species seen within 150 km come first</span><span lang="de">Arten aus 150 km Umkreis zuerst</span><span lang="it">Prima le specie viste entro 150 km</span></li>
+          <li><span lang="pl">Porady bezpieczeństwa przy dzikach i wilkach</span><span lang="en">Safety tips for wild boars and wolves</span><span lang="de">Sicherheitstipps zu Wildschweinen und Wölfen</span><span lang="it">Consigli di sicurezza su cinghiali e lupi</span></li>
         </ul>
       </div>
     </div>
     <div class="feat rev">
       <div class="shot"><div class="phone"><img src="assets/screen-map-dark.jpg" data-en="assets/screen-map-dark-en.jpg" alt="Mapa w trybie ciemnym / Map in dark mode" loading="lazy"></div></div>
       <div>
-        <div class="eyebrow"><span lang="pl">Gra w tropiciela</span><span lang="en">The tracker game</span></div>
-        <h3><span lang="pl">Od Świeżaka do Legendy</span><span lang="en">From Rookie to Legend</span></h3>
-        <p><span lang="pl">Każde zgłoszenie daje XP. Poziomy odblokowują kartę tropiciela, złotą pinezkę, imienny certyfikat i miejsce w raporcie dla miasta.</span><span lang="en">Every report earns XP. Levels unlock a tracker card, a gold pin, a named certificate and a credit in the report for the city.</span></p>
+        <div class="eyebrow"><span lang="pl">Gra w tropiciela</span><span lang="en">The tracker game</span><span lang="de">Das Fährtenleser-Spiel</span><span lang="it">Il gioco del tracciatore</span></div>
+        <h3><span lang="pl">Od Świeżaka do Legendy</span><span lang="en">From Rookie to Legend</span><span lang="de">Vom Neuling zur Legende</span><span lang="it">Da Novellino a Leggenda</span></h3>
+        <p><span lang="pl">Każde zgłoszenie daje XP. Poziomy odblokowują kartę tropiciela, złotą pinezkę, imienny certyfikat i miejsce w raporcie dla miasta.</span><span lang="en">Every report earns XP. Levels unlock a tracker card, a gold pin, a named certificate and a credit in the report for the city.</span><span lang="de">Jede Meldung bringt XP. Level schalten eine Fährtenleser-Karte, eine goldene Nadel, ein Zertifikat mit deinem Namen und eine Nennung im Bericht für die Stadt frei.</span><span lang="it">Ogni segnalazione dà XP. I livelli sbloccano una tessera da tracciatore, un segnaposto d'oro, un attestato col tuo nome e una menzione nel rapporto per la città.</span></p>
         <ul>
-          <li><span lang="pl">Wyzwania tygodnia i seria dni</span><span lang="en">Weekly quests and day streaks</span></li>
-          <li><span lang="pl">Atlas gatunków i 20 odznak</span><span lang="en">Species atlas and 20 badges</span></li>
-          <li><span lang="pl">Ranking okolicy i świata</span><span lang="en">Local and world ranking</span></li>
+          <li><span lang="pl">Wyzwania tygodnia i seria dni</span><span lang="en">Weekly quests and day streaks</span><span lang="de">Wochenaufgaben und Tagesserien</span><span lang="it">Missioni settimanali e serie di giorni</span></li>
+          <li><span lang="pl">Atlas gatunków i 20 odznak</span><span lang="en">Species atlas and 20 badges</span><span lang="de">Artenatlas und 20 Abzeichen</span><span lang="it">Atlante delle specie e 20 medaglie</span></li>
+          <li><span lang="pl">Ranking okolicy i świata</span><span lang="en">Local and world ranking</span><span lang="de">Lokale und weltweite Rangliste</span><span lang="it">Classifica locale e mondiale</span></li>
         </ul>
       </div>
     </div>
@@ -273,52 +276,52 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 <section id="install">
   <div class="wrap">
     <div class="install">
-      <div class="eyebrow"><span lang="pl">Instalacja</span><span lang="en">Install</span></div>
-      <h2><span lang="pl">Zainstaluj Tropami</span><span lang="en">Install Tropami</span></h2>
-      <p><span lang="pl">Prosto z tej strony, bez sklepu z aplikacjami.</span><span lang="en">Straight from this page, no app store needed.</span></p>
+      <div class="eyebrow"><span lang="pl">Instalacja</span><span lang="en">Install</span><span lang="de">Installieren</span><span lang="it">Installa</span></div>
+      <h2><span lang="pl">Zainstaluj Tropami</span><span lang="en">Install Tropami</span><span lang="de">Tropami installieren</span><span lang="it">Installa Tropami</span></h2>
+      <p><span lang="pl">Prosto z tej strony, bez sklepu z aplikacjami.</span><span lang="en">Straight from this page, no app store needed.</span><span lang="de">Direkt von dieser Seite, ohne App-Store.</span><span lang="it">Direttamente da questa pagina, senza app store.</span></p>
 
       <div class="tabs" role="tablist">
         <button role="tab" data-tab="android"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8a11.4 11.4 0 0 0-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Android</button>
         <button role="tab" data-tab="ios"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8a4.6 4.6 0 0 0-3.6-1.9c-1.5-.2-3 .9-3.7.9s-2-.9-3.2-.9a4.8 4.8 0 0 0-4 2.4c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8 2.1-1.2 2.9-2.4a10 10 0 0 0 1.3-2.7 4.2 4.2 0 0 1-2.3-3.8zM14 5.3a4.2 4.2 0 0 0 1-3.1 4.4 4.4 0 0 0-2.9 1.5 4.1 4.1 0 0 0-1 3 3.7 3.7 0 0 0 2.9-1.4z"/></svg>iPhone</button>
-        <button role="tab" data-tab="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span lang="pl">Komputer</span><span lang="en">Computer</span></button>
+        <button role="tab" data-tab="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span lang="pl">Komputer</span><span lang="en">Computer</span><span lang="de">Computer</span><span lang="it">Computer</span></button>
       </div>
 
       <div class="pane" data-pane="android">
         <ol>
-          <li><div><b lang="pl">Pobierz plik aplikacji</b><b lang="en">Download the app file</b><span lang="pl">Przycisk obok pobiera tropami.apk (ok. 4 MB).</span><span lang="en">The button downloads tropami.apk (about 4 MB).</span></div></li>
-          <li><div><b lang="pl">Otwórz pobrany plik</b><b lang="en">Open the downloaded file</b><span lang="pl">Telefon zapyta o zgodę na instalację z przeglądarki — potwierdź „Zezwól”.</span><span lang="en">Your phone asks to allow installing from the browser — tap “Allow”.</span></div></li>
-          <li><div><b lang="pl">Zainstaluj i otwórz</b><b lang="en">Install and open</b><span lang="pl">Ikona Tropami pojawi się na ekranie głównym.</span><span lang="en">The Tropami icon appears on your home screen.</span></div></li>
+          <li><div><b lang="pl">Pobierz plik aplikacji</b><b lang="en">Download the app file</b><b lang="de">App-Datei herunterladen</b><b lang="it">Scarica il file dell'app</b><span lang="pl">Przycisk obok pobiera tropami.apk (ok. 5 MB).</span><span lang="en">The button downloads tropami.apk (about 5 MB).</span><span lang="de">Der Button lädt tropami.apk herunter (ca. 5 MB).</span><span lang="it">Il pulsante scarica tropami.apk (circa 5 MB).</span></div></li>
+          <li><div><b lang="pl">Otwórz pobrany plik</b><b lang="en">Open the downloaded file</b><b lang="de">Heruntergeladene Datei öffnen</b><b lang="it">Apri il file scaricato</b><span lang="pl">Telefon zapyta o zgodę na instalację z przeglądarki — potwierdź „Zezwól”.</span><span lang="en">Your phone asks to allow installing from the browser — tap “Allow”.</span><span lang="de">Dein Telefon fragt, ob die Installation aus dem Browser erlaubt ist — tippe auf „Zulassen“.</span><span lang="it">Il telefono chiede di consentire l'installazione dal browser — tocca «Consenti».</span></div></li>
+          <li><div><b lang="pl">Zainstaluj i otwórz</b><b lang="en">Install and open</b><b lang="de">Installieren und öffnen</b><b lang="it">Installa e apri</b><span lang="pl">Ikona Tropami pojawi się na ekranie głównym.</span><span lang="en">The Tropami icon appears on your home screen.</span><span lang="de">Das Tropami-Symbol erscheint auf deinem Startbildschirm.</span><span lang="it">L'icona di Tropami appare nella schermata Home.</span></div></li>
         </ol>
         <div class="box">
           <a class="btn fox" href="https://github.com/jahrastababylon/kabanchik/releases/latest/download/tropami.apk" data-apk>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-            <span lang="pl">Pobierz dla Androida</span><span lang="en">Download for Android</span></a>
-          <p><span lang="pl">Wolisz bez pliku? Otwórz aplikację w Chrome, stuknij menu ⋮ i wybierz „Zainstaluj aplikację”.</span><span lang="en">Prefer no file? Open the app in Chrome, tap the ⋮ menu and choose “Install app”.</span></p>
-          <a class="btn ghost small" style="color:inherit;border-color:rgba(255,255,255,.3)" href="app/"><span lang="pl">Otwórz w Chrome</span><span lang="en">Open in Chrome</span></a>
+            <span lang="pl">Pobierz dla Androida</span><span lang="en">Download for Android</span><span lang="de">Für Android herunterladen</span><span lang="it">Scarica per Android</span></a>
+          <p><span lang="pl">Wolisz bez pliku? Otwórz aplikację w Chrome, stuknij menu ⋮ i wybierz „Zainstaluj aplikację”.</span><span lang="en">Prefer no file? Open the app in Chrome, tap the ⋮ menu and choose “Install app”.</span><span lang="de">Lieber ohne Datei? Öffne die App in Chrome, tippe auf das Menü ⋮ und wähle „App installieren“.</span><span lang="it">Preferisci senza file? Apri l'app in Chrome, tocca il menu ⋮ e scegli «Installa app».</span></p>
+          <a class="btn ghost small" style="color:inherit;border-color:rgba(255,255,255,.3)" href="app/"><span lang="pl">Otwórz w Chrome</span><span lang="en">Open in Chrome</span><span lang="de">In Chrome öffnen</span><span lang="it">Apri in Chrome</span></a>
         </div>
       </div>
 
       <div class="pane" data-pane="ios" hidden>
         <ol>
-          <li><div><b lang="pl">Otwórz w Safari</b><b lang="en">Open in Safari</b><span lang="pl">Stuknij przycisk obok — aplikacja otworzy się w Safari.</span><span lang="en">Tap the button — the app opens in Safari.</span></div></li>
-          <li><div><b lang="pl">Stuknij „Udostępnij”</b><b lang="en">Tap “Share”</b><span lang="pl">Ikona <span class="ios-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg></span> na dole ekranu.</span><span lang="en">The <span class="ios-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg></span> icon at the bottom of the screen.</span></div></li>
-          <li><div><b lang="pl">„Do ekranu początkowego”</b><b lang="en">“Add to Home Screen”</b><span lang="pl">Przewiń listę w dół i wybierz tę opcję, potem „Dodaj”.</span><span lang="en">Scroll the list down, choose this option, then “Add”.</span></div></li>
+          <li><div><b lang="pl">Otwórz w Safari</b><b lang="en">Open in Safari</b><b lang="de">In Safari öffnen</b><b lang="it">Apri in Safari</b><span lang="pl">Stuknij przycisk obok — aplikacja otworzy się w Safari.</span><span lang="en">Tap the button — the app opens in Safari.</span><span lang="de">Tippe auf den Button — die App öffnet sich in Safari.</span><span lang="it">Tocca il pulsante — l'app si apre in Safari.</span></div></li>
+          <li><div><b lang="pl">Stuknij „Udostępnij”</b><b lang="en">Tap “Share”</b><b lang="de">Tippe auf „Teilen“</b><b lang="it">Tocca «Condividi»</b><span lang="pl">Ikona <span class="ios-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg></span> na dole ekranu.</span><span lang="en">The <span class="ios-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg></span> icon at the bottom of the screen.</span><span lang="de">Das Symbol <span class="ios-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg></span> unten auf dem Bildschirm.</span><span lang="it">L'icona <span class="ios-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg></span> in fondo allo schermo.</span></div></li>
+          <li><div><b lang="pl">„Do ekranu początkowego”</b><b lang="en">“Add to Home Screen”</b><b lang="de">„Zum Home-Bildschirm“</b><b lang="it">«Aggiungi alla schermata Home»</b><span lang="pl">Przewiń listę w dół i wybierz tę opcję, potem „Dodaj”.</span><span lang="en">Scroll the list down, choose this option, then “Add”.</span><span lang="de">Scrolle die Liste nach unten, wähle diese Option und dann „Hinzufügen“.</span><span lang="it">Scorri l'elenco verso il basso, scegli questa opzione e poi «Aggiungi».</span></div></li>
         </ol>
         <div class="box">
-          <a class="btn fox" href="app/"><span lang="pl">Otwórz aplikację</span><span lang="en">Open the app</span></a>
-          <p><span lang="pl">Tropami zadziała jak zwykła aplikacja: ikona na ekranie, pełny ekran, lokalizacja i aparat.</span><span lang="en">Tropami then works like a regular app: home screen icon, full screen, location and camera.</span></p>
-          <p class="note"><span lang="pl">Na iPhonie aplikację spoza App Store można dodać tylko przez Safari.</span><span lang="en">On iPhone, apps from outside the App Store can only be added through Safari.</span></p>
+          <a class="btn fox" href="app/"><span lang="pl">Otwórz aplikację</span><span lang="en">Open the app</span><span lang="de">App öffnen</span><span lang="it">Apri l'app</span></a>
+          <p><span lang="pl">Tropami zadziała jak zwykła aplikacja: ikona na ekranie, pełny ekran, lokalizacja i aparat.</span><span lang="en">Tropami then works like a regular app: home screen icon, full screen, location and camera.</span><span lang="de">Tropami funktioniert dann wie eine normale App: Symbol auf dem Startbildschirm, Vollbild, Standort und Kamera.</span><span lang="it">Tropami funziona poi come una normale app: icona nella Home, schermo intero, posizione e fotocamera.</span></p>
+          <p class="note"><span lang="pl">Na iPhonie aplikację spoza App Store można dodać tylko przez Safari.</span><span lang="en">On iPhone, apps from outside the App Store can only be added through Safari.</span><span lang="de">Auf dem iPhone lassen sich Apps außerhalb des App Store nur über Safari hinzufügen.</span><span lang="it">Su iPhone le app esterne all'App Store si possono aggiungere solo tramite Safari.</span></p>
         </div>
       </div>
 
       <div class="pane" data-pane="web" hidden>
         <ol>
-          <li><div><b lang="pl">Otwórz aplikację</b><b lang="en">Open the app</b><span lang="pl">Działa w każdej nowoczesnej przeglądarce.</span><span lang="en">It works in any modern browser.</span></div></li>
-          <li><div><b lang="pl">Zainstaluj (opcjonalnie)</b><b lang="en">Install (optional)</b><span lang="pl">W Chrome i Edge kliknij ikonę instalacji w pasku adresu.</span><span lang="en">In Chrome and Edge, click the install icon in the address bar.</span></div></li>
+          <li><div><b lang="pl">Otwórz aplikację</b><b lang="en">Open the app</b><b lang="de">App öffnen</b><b lang="it">Apri l'app</b><span lang="pl">Działa w każdej nowoczesnej przeglądarce.</span><span lang="en">It works in any modern browser.</span><span lang="de">Sie läuft in jedem modernen Browser.</span><span lang="it">Funziona in qualsiasi browser moderno.</span></div></li>
+          <li><div><b lang="pl">Zainstaluj (opcjonalnie)</b><b lang="en">Install (optional)</b><b lang="de">Installieren (optional)</b><b lang="it">Installa (facoltativo)</b><span lang="pl">W Chrome i Edge kliknij ikonę instalacji w pasku adresu.</span><span lang="en">In Chrome and Edge, click the install icon in the address bar.</span><span lang="de">Klicke in Chrome und Edge auf das Installationssymbol in der Adressleiste.</span><span lang="it">In Chrome ed Edge, clicca l'icona di installazione nella barra degli indirizzi.</span></div></li>
         </ol>
         <div class="box">
-          <a class="btn fox" href="app/"><span lang="pl">Otwórz Tropami</span><span lang="en">Open Tropami</span></a>
-          <p><span lang="pl">Na telefonie zrób to samo — albo zeskanuj adres tej strony aparatem.</span><span lang="en">Do the same on your phone — or scan this page’s address with your camera.</span></p>
+          <a class="btn fox" href="app/"><span lang="pl">Otwórz Tropami</span><span lang="en">Open Tropami</span><span lang="de">Tropami öffnen</span><span lang="it">Apri Tropami</span></a>
+          <p><span lang="pl">Na telefonie zrób to samo — albo zeskanuj adres tej strony aparatem.</span><span lang="en">Do the same on your phone — or scan this page’s address with your camera.</span><span lang="de">Mach dasselbe auf dem Telefon — oder scanne die Adresse dieser Seite mit der Kamera.</span><span lang="it">Fai lo stesso sul telefono — oppure inquadra l'indirizzo di questa pagina con la fotocamera.</span></p>
         </div>
       </div>
     </div>
@@ -328,25 +331,25 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 <section id="cities">
   <div class="wrap">
     <div class="sec-h">
-      <div class="eyebrow"><span lang="pl">Dla miast, szkół i partnerów</span><span lang="en">For cities, schools and partners</span></div>
-      <h2><span lang="pl">Dane z ulic, których nie ma nigdzie indziej</span><span lang="en">Street-level data you will not find anywhere else</span></h2>
-      <p><span lang="pl">Mieszkańcy widzą zwierzęta tam, gdzie nie ma fotopułapek. Tropami zamienia te spotkania w uporządkowane dane z nazwą łacińską, miejscem i czasem.</span><span lang="en">Residents see animals where there are no camera traps. Tropami turns those encounters into structured data with Latin name, place and time.</span></p>
+      <div class="eyebrow"><span lang="pl">Dla miast, szkół i partnerów</span><span lang="en">For cities, schools and partners</span><span lang="de">Für Städte, Schulen und Partner</span><span lang="it">Per città, scuole e partner</span></div>
+      <h2><span lang="pl">Dane z ulic, których nie ma nigdzie indziej</span><span lang="en">Street-level data you will not find anywhere else</span><span lang="de">Daten aus der Nachbarschaft, die es sonst nirgends gibt</span><span lang="it">Dati dal livello della strada che non trovi altrove</span></h2>
+      <p><span lang="pl">Mieszkańcy widzą zwierzęta tam, gdzie nie ma fotopułapek. Tropami zamienia te spotkania w uporządkowane dane z nazwą łacińską, miejscem i czasem.</span><span lang="en">Residents see animals where there are no camera traps. Tropami turns those encounters into structured data with Latin name, place and time.</span><span lang="de">Anwohner sehen Tiere dort, wo es keine Wildkameras gibt. Tropami macht aus diesen Begegnungen strukturierte Daten mit lateinischem Namen, Ort und Zeit.</span><span lang="it">I residenti vedono animali dove non ci sono fototrappole. Tropami trasforma questi incontri in dati strutturati con nome latino, luogo e ora.</span></p>
     </div>
     <div class="cards">
       <div class="card"><div class="ico">🏙️</div>
-        <h3><span lang="pl">Samorządy</span><span lang="en">Cities</span></h3>
-        <p><span lang="pl">Mapa konfliktów z dzikami, gorące punkty, raporty dla zarządów zieleni i straży miejskiej.</span><span lang="en">Maps of wildlife conflicts and hotspots, reports for parks departments and city wardens.</span></p></div>
+        <h3><span lang="pl">Samorządy</span><span lang="en">Cities</span><span lang="de">Städte</span><span lang="it">Città</span></h3>
+        <p><span lang="pl">Mapa konfliktów z dzikami, gorące punkty, raporty dla zarządów zieleni i straży miejskiej.</span><span lang="en">Maps of wildlife conflicts and hotspots, reports for parks departments and city wardens.</span><span lang="de">Karten von Wildtierkonflikten und Hotspots, Berichte für Grünflächenämter und Ordnungsdienste.</span><span lang="it">Mappe di conflitti e hotspot della fauna, rapporti per gli uffici del verde e la polizia locale.</span></p></div>
       <div class="card"><div class="ico">🏫</div>
-        <h3><span lang="pl">Szkoły</span><span lang="en">Schools</span></h3>
-        <p><span lang="pl">Rywalizacja klas, panel nauczyciela i lekcje przyrody w terenie oparte na prawdziwych obserwacjach.</span><span lang="en">Class competitions, a teacher dashboard and outdoor nature lessons built on real sightings.</span></p></div>
+        <h3><span lang="pl">Szkoły</span><span lang="en">Schools</span><span lang="de">Schulen</span><span lang="it">Scuole</span></h3>
+        <p><span lang="pl">Rywalizacja klas, panel nauczyciela i lekcje przyrody w terenie oparte na prawdziwych obserwacjach.</span><span lang="en">Class competitions, a teacher dashboard and outdoor nature lessons built on real sightings.</span><span lang="de">Klassenwettbewerbe, ein Lehrer-Dashboard und Naturunterricht im Freien auf Basis echter Sichtungen.</span><span lang="it">Gare tra classi, una dashboard per insegnanti e lezioni di natura all'aperto basate su avvistamenti reali.</span></p></div>
       <div class="card"><div class="ico">🤝</div>
-        <h3><span lang="pl">Partnerzy</span><span lang="en">Partners</span></h3>
-        <p><span lang="pl">Wyzwania sponsorowane, nagrody dla aktywnych mieszkańców, wspólne akcje przyrodnicze.</span><span lang="en">Sponsored quests, rewards for active residents, joint nature campaigns.</span></p></div>
+        <h3><span lang="pl">Partnerzy</span><span lang="en">Partners</span><span lang="de">Partner</span><span lang="it">Partner</span></h3>
+        <p><span lang="pl">Wyzwania sponsorowane, nagrody dla aktywnych mieszkańców, wspólne akcje przyrodnicze.</span><span lang="en">Sponsored quests, rewards for active residents, joint nature campaigns.</span><span lang="de">Gesponserte Aufgaben, Belohnungen für aktive Anwohner, gemeinsame Naturkampagnen.</span><span lang="it">Missioni sponsorizzate, premi per i residenti attivi, campagne naturalistiche congiunte.</span></p></div>
     </div>
     <div class="contact">
-      <span lang="pl">Napisz do nas:</span><span lang="en">Write to us:</span>
+      <span lang="pl">Napisz do nas:</span><span lang="en">Write to us:</span><span lang="de">Schreib uns:</span><span lang="it">Scrivici:</span>
       <code id="mail">hello@tropami.com</code>
-      <button class="btn moss small" id="copyMail"><span lang="pl">Kopiuj adres</span><span lang="en">Copy address</span></button>
+      <button class="btn moss small" id="copyMail"><span lang="pl">Kopiuj adres</span><span lang="en">Copy address</span><span lang="de">Adresse kopieren</span><span lang="it">Copia indirizzo</span></button>
     </div>
   </div>
 </section>
@@ -357,10 +360,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
     <div class="coffee">
       <div class="cup" aria-hidden="true">☕</div>
       <div>
-        <h2><span lang="pl">Postaw Tropami kawę</span><span lang="en">Buy Tropami a coffee</span></h2>
-        <p><span lang="pl">Tworzymy Tropami po godzinach. Jedna kawa albo mała kwota co miesiąc pokrywa serwery i mapy.</span><span lang="en">We build Tropami after hours. One coffee or a small monthly amount covers servers and maps.</span></p>
+        <h2><span lang="pl">Postaw Tropami kawę</span><span lang="en">Buy Tropami a coffee</span><span lang="de">Spendier Tropami einen Kaffee</span><span lang="it">Offri un caffè a Tropami</span></h2>
+        <p><span lang="pl">Tworzymy Tropami po godzinach. Jedna kawa albo mała kwota co miesiąc pokrywa serwery i mapy.</span><span lang="en">We build Tropami after hours. One coffee or a small monthly amount covers servers and maps.</span><span lang="de">Wir bauen Tropami nach Feierabend. Ein Kaffee oder ein kleiner Monatsbetrag deckt Server und Karten.</span><span lang="it">Costruiamo Tropami dopo il lavoro. Un caffè o una piccola cifra mensile copre server e mappe.</span></p>
       </div>
-      <a class="btn fox" data-support-link target="_blank" rel="noopener"><span lang="pl">Wesprzyj</span><span lang="en">Support</span></a>
+      <a class="btn fox" data-support-link target="_blank" rel="noopener"><span lang="pl">Wesprzyj</span><span lang="en">Support</span><span lang="de">Unterstützen</span><span lang="it">Sostieni</span></a>
     </div>
   </div>
 </section>
@@ -368,14 +371,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 <section style="padding-top:0">
   <div class="wrap">
     <div class="sec-h">
-      <div class="eyebrow"><span lang="pl">Otwarte dane</span><span lang="en">Open data</span></div>
-      <h2><span lang="pl">Zbudowane na otwartej wiedzy</span><span lang="en">Built on open knowledge</span></h2>
+      <div class="eyebrow"><span lang="pl">Otwarte dane</span><span lang="en">Open data</span><span lang="de">Offene Daten</span><span lang="it">Dati aperti</span></div>
+      <h2><span lang="pl">Zbudowane na otwartej wiedzy</span><span lang="en">Built on open knowledge</span><span lang="de">Auf offenem Wissen gebaut</span><span lang="it">Costruito su conoscenza aperta</span></h2>
     </div>
     <div class="open">
-      <div><b>OpenStreetMap</b><span lang="pl">mapy całego świata</span><span lang="en">maps of the whole world</span></div>
-      <div><b>VersaTiles</b><span lang="pl">styl mapy</span><span lang="en">map style</span></div>
-      <div><b>iNaturalist</b><span lang="pl">gatunki i zdjęcia</span><span lang="en">species and photos</span></div>
-      <div><b>Wikipedia</b><span lang="pl">opisy gatunków</span><span lang="en">species descriptions</span></div>
+      <div><b>OpenStreetMap</b><span lang="pl">mapy całego świata</span><span lang="en">maps of the whole world</span><span lang="de">Karten der ganzen Welt</span><span lang="it">mappe di tutto il mondo</span></div>
+      <div><b>VersaTiles</b><span lang="pl">styl mapy</span><span lang="en">map style</span><span lang="de">Kartenstil</span><span lang="it">stile della mappa</span></div>
+      <div><b>iNaturalist</b><span lang="pl">gatunki i zdjęcia</span><span lang="en">species and photos</span><span lang="de">Arten und Fotos</span><span lang="it">specie e foto</span></div>
+      <div><b>Wikipedia</b><span lang="pl">opisy gatunków</span><span lang="en">species descriptions</span><span lang="de">Artbeschreibungen</span><span lang="it">descrizioni delle specie</span></div>
     </div>
   </div>
 </section>
@@ -383,10 +386,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 
 <footer>
   <div class="wrap">
-    <div>© 2026 Tropami · <span lang="pl">mapa dzikich zwierząt w mieście</span><span lang="en">a map of wild animals in the city</span></div>
+    <div>© 2026 Tropami · <span lang="pl">mapa dzikich zwierząt w mieście</span><span lang="en">a map of wild animals in the city</span><span lang="de">eine Karte der Wildtiere in der Stadt</span><span lang="it">una mappa degli animali selvatici in città</span></div>
     <nav>
-      <a href="privacy.html"><span lang="pl">Polityka prywatności</span><span lang="en">Privacy policy</span></a>
-      <a href="app/"><span lang="pl">Aplikacja</span><span lang="en">App</span></a>
+      <a href="privacy.html"><span lang="pl">Polityka prywatności</span><span lang="en">Privacy policy</span><span lang="de">Datenschutz</span><span lang="it">Privacy</span></a>
+      <a href="app/"><span lang="pl">Aplikacja</span><span lang="en">App</span><span lang="de">App</span><span lang="it">App</span></a>
       <a href="https://github.com/jahrastababylon/kabanchik" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
@@ -398,20 +401,24 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
   var SUPPORT_URL = '';
   if(SUPPORT_URL){ document.getElementById('support').hidden = false; document.querySelectorAll('[data-support-link]').forEach(function(a){ a.href = SUPPORT_URL; }); }
   var root = document.documentElement;
+  var LANGS = ['en','pl','de','it'];
   function get(){ try{ return localStorage.getItem('tr_lang'); }catch(e){ return null; } }
   function setLang(l){
     root.dataset.lang = l; root.lang = l;
     document.querySelectorAll('[data-setlang]').forEach(function(b){ b.classList.toggle('on', b.dataset.setlang === l); });
+    var sel = document.querySelector('.langsel'); if(sel) sel.value = l;
     document.querySelectorAll('img[data-en]').forEach(function(im){
       if(!im.dataset.pl) im.dataset.pl = im.getAttribute('src');
-      var want = l === 'en' ? im.dataset.en : im.dataset.pl;
+      var want = l === 'pl' ? im.dataset.pl : im.dataset.en;
       if(im.getAttribute('src') !== want) im.setAttribute('src', want);
     });
-    document.title = l === 'pl' ? 'Tropami — mapa dzikich zwierząt w mieście' : 'Tropami — a map of wild animals in your city';
+    document.title = 'Tropami — ' + ({pl:'mapa dzikich zwierząt w mieście', en:'a map of wild animals in your city', de:'Wildtierkarte deiner Stadt', it:'la mappa degli animali selvatici in città'})[l];
   }
   var saved = get(), auto = (navigator.languages || [navigator.language || 'en']).some(function(x){ return /^pl\b/i.test(x); }) ? 'pl' : 'en';
-  setLang(saved === 'pl' || saved === 'en' ? saved : 'en');   // domyślnie angielski
-  document.querySelectorAll('[data-setlang]').forEach(function(b){ b.onclick = function(){ setLang(b.dataset.setlang); try{ localStorage.setItem('tr_lang', b.dataset.setlang); localStorage.setItem('dk_lang', JSON.stringify(b.dataset.setlang)); }catch(e){} }; });
+  setLang(LANGS.indexOf(saved) >= 0 ? saved : 'en');   // domyślnie angielski
+  function pick(l){ setLang(l); try{ localStorage.setItem('tr_lang', l); localStorage.setItem('dk_lang', JSON.stringify(l)); }catch(e){} }
+  document.querySelectorAll('[data-setlang]').forEach(function(b){ b.onclick = function(){ pick(b.dataset.setlang); }; });
+  document.querySelector('.langsel').onchange = function(e){ pick(e.target.value); };
 
   // zakładki instalacji: domyślnie system odwiedzającego
   var ua = navigator.userAgent, isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document), isAndroid = /Android/.test(ua);
@@ -425,7 +432,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
   // przycisk kopiowania adresu
   var mail = document.getElementById('mail'), copy = document.getElementById('copyMail');
   copy.onclick = function(){
-    var done = function(){ var l = root.dataset.lang; copy.textContent = l === 'pl' ? 'Skopiowano' : 'Copied'; };
+    var done = function(){ var l = root.dataset.lang; copy.textContent = ({pl:'Skopiowano', de:'Kopiert', it:'Copiato'})[l] || 'Copied'; };
     if(navigator.clipboard) navigator.clipboard.writeText(mail.textContent).then(done, function(){ getSelection().selectAllChildren(mail); });
     else getSelection().selectAllChildren(mail);
   };
