@@ -3176,7 +3176,12 @@ function renderAtlas(){
       <div class="field"><label>${esc(t('map_style_l'))}</label><div class="stylelist">
         ${STYLES.map(s => { const av = styleAvailable(s); return `<button class="chip${styleId === s.id ? ' on' : ''}" data-style="${s.id}"${av ? '' : ' disabled'}>${esc(s.name)}${av ? '' : ` <small>· ${esc(t('needs_key'))}</small>`}</button>`; }).join('')}</div>
         <p class="muted" style="margin:0;font-size:12.5px">${esc(t('style_note'))}</p></div>
-    </div>`;
+    </div>
+    <p class="muted" id="verTap" style="text-align:center;font-size:12px;margin:14px 0 4px;user-select:none">Tropami ${APP_VERSION}${LS.get('dk_team', false) ? ' · team' : ''}</p>`;
+  // 7 stuknięć w numer wersji = oznacz urządzenie jako zespół/tester (klucz z SQL v13); działa też w aplikacji z APK
+  { let taps = 0, tt; $('#verTap').onclick = async () => { clearTimeout(tt); tt = setTimeout(() => taps = 0, 1500);
+      if(++taps < 7) return; taps = 0; const k = prompt('Team key'); if(!k) return;
+      const okT = await API.teamMark?.(k.trim(), platformName()); LS.set('dk_team', !!okT); toast(okT ? '🛠️ Team device — excluded from stats' : '🛠️ Team key not accepted'); renderAtlas(); }; }
   $$('#atlasBody [data-support]').forEach(a => a.onclick = () => AN.track('support_click', { via:'atlas' }));
   $$('#atlasBody [data-install]').forEach(b => b.onclick = () => INST.go('atlas'));
   $('#profBtn').onclick = () => openProfile('atlas');
