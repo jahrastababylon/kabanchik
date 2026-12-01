@@ -564,7 +564,7 @@ const CONFIG = {
   // W aplikacji z App Store przycisk jest zawsze ukryty (zasady Apple), w APK i w przeglądarce działa.
   SUPPORT_URL: '',
 };
-const APP_VERSION = '1.9.0';
+const APP_VERSION = '1.9.1';
 let DEMO = !CONFIG.SUPABASE_ANON_KEY || CONFIG.SUPABASE_ANON_KEY.startsWith('__');
 
 /* =====================================================================
@@ -2219,6 +2219,7 @@ function supaApi(){
     async bonus(kind, day, okAns){ try{ return +ok(await rpc('dk_bonus_claim', { p_kind:kind, p_day:day, p_ok:okAns ?? null })) || 0; }catch(e){ if(!missing(e)) console.warn(e); return 0; } },
     async refCode(){ try{ return ok(await rpc('dk_my_ref_code')); }catch(e){ if(!missing(e)) console.warn(e); return null; } },
     async refClaim(code){ try{ return !!ok(await rpc('dk_referral_claim', { p_code:code })); }catch(e){ if(!missing(e)) console.warn(e); return false; } },
+    async teamMark(key, note){ try{ return !!ok(await rpc('dk_team_mark', { p_key:key, p_note:note })); }catch(e){ console.warn(e); return false; } },
     async reportPhoto(id, reason){ ok(await rpc('dk_report_photo', { p_sighting:id, p_reason:reason })); },
     async setNickname(n){ ok(await rpc('dk_set_nickname', { p_nickname:n })); },
     // --- profil (v8; bez migracji: tylko pseudonim) ---
@@ -2354,7 +2355,7 @@ function demoApi(){
       shares:(db.bonus || []).filter(b => b.kind === 'share').length, quiz_ok:(db.bonus || []).filter(b => b.kind === 'quiz' && b.xp === 5).length }; },
     async bonus(kind, day, okAns){ db.bonus ||= []; if(db.bonus.some(b => b.kind === kind && b.day === day)) return 0;
       const xp = kind === 'quiz' ? (okAns ? 5 : 2) : kind === 'share' ? 5 : 0; if(!xp) return 0; db.bonus.unshift({ kind, day, xp }); save(); return xp; },
-    async refCode(){ return 'demo42'; }, async refClaim(){ return false; }, async reportPhoto(){},
+    async refCode(){ return 'demo42'; }, async refClaim(){ return false; }, async teamMark(){ return false; }, async reportPhoto(){},
     async photo(id){ return db.s.find(x => x.id === id)?.photo_url || null; },
     async add(o){
       const id = 'm' + Date.now().toString(36);
@@ -4205,6 +4206,10 @@ async function boot(){
   const qp = new URLSearchParams(location.search), fromPush = qp.get('push');
   if(fromPush){ AN.track('push_open', { kind:fromPush, channel:'web' }); qp.delete('push'); history.replaceState(null, '', location.pathname + (qp.toString() ? '?' + qp : '') + location.hash);
     if(fromPush === 'streak' || fromPush === 'weekly') setTab('quests'); }
+  // urządzenie zespołu/testera: ?team=KLUCZ (klucz z SQL v13) — nie liczy się w statystykach; klucz od razu znika z adresu
+  const teamKey = qp.get('team');
+  if(teamKey){ qp.delete('team'); history.replaceState(null, '', location.pathname + (qp.toString() ? '?' + qp : '') + location.hash);
+    setTimeout(async () => { const okT = await API.teamMark?.(teamKey, platformName()); LS.set('dk_team', !!okT); toast(okT ? '🛠️ Team device — excluded from stats' : '🛠️ Team key not accepted'); }, 1500); }
   const lastOpen = LS.get('dk_last_open', 0); LS.set('dk_last_open', Date.now());
   if(Date.now() - lastOpen > 6 * 3600e3) LS.set('dk_visits', LS.get('dk_visits', 0) + 1);
   // skąd przyszedł użytkownik (link z ?src= lub utm_source) — zapamiętujemy pierwsze źródło

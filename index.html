@@ -420,6 +420,29 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
   document.querySelectorAll('[data-setlang]').forEach(function(b){ b.onclick = function(){ pick(b.dataset.setlang); }; });
   document.querySelector('.langsel').onchange = function(e){ pick(e.target.value); };
 
+
+  // Liczniki odwiedzin (bez cookies, bez identyfikatora osoby): wyświetlenie strony, pobranie APK, przejście do aplikacji
+  var SB = 'https://jxvjurltvjgcqxvhbfhx.supabase.co', SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp4dmp1cmx0dmpnY3F4dmhiZmh4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxMTM4OTUsImV4cCI6MjA5ODY4OTg5NX0.HycGM6xiG0HVwRl774d6KPwvZHXGD9RGt8Xy5qgPXxg';
+  var qp0 = new URLSearchParams(location.search), src0 = (qp0.get('src') || qp0.get('utm_source') || '').slice(0, 40);
+  var ref0 = ''; try{ ref0 = document.referrer ? new URL(document.referrer).hostname : ''; }catch(e){}
+  if(ref0 === location.hostname) ref0 = '';
+  var dev0 = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && 'ontouchend' in document) ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : 'desktop';
+  function hit(name, props){
+    if(navigator.doNotTrack === '1' || /^(localhost|127\.|site\.test)/.test(location.hostname)) return;
+    try{ fetch(SB + '/rest/v1/rpc/dk_site_hit', { method:'POST', keepalive:true,
+      headers:{ 'Content-Type':'application/json', apikey:SBK, Authorization:'Bearer ' + SBK },
+      body:JSON.stringify({ p_name:name, p_page:location.pathname, p_src:src0 || null, p_ref:ref0 || null, p_lang:root.dataset.lang, p_device:dev0, p_props:props || {} }) }).catch(function(){}); }catch(e){}
+  }
+  window.TRHIT = hit;
+  hit('page_view');
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a,button'); if(!a) return;
+    if(a.hasAttribute('data-apk')) hit('apk_download');
+    else if((a.getAttribute('href') || '').indexOf('app/') === 0) hit('app_open_click', { where:a.closest('header') ? 'nav' : ((a.closest('section') || {}).id || 'hero') });
+    else if(a.dataset.tab) hit('install_tab', { tab:a.dataset.tab });
+    else if(a.hasAttribute('data-support-link')) hit('support_click');
+  }, true);
+
   // zakładki instalacji: domyślnie system odwiedzającego
   var ua = navigator.userAgent, isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document), isAndroid = /Android/.test(ua);
   function tab(name){
@@ -428,6 +451,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
   }
   tab(isIOS ? 'ios' : isAndroid ? 'android' : 'web');
   document.querySelectorAll('[data-tab]').forEach(function(b){ b.onclick = function(){ tab(b.dataset.tab); }; });
+  // źródło (?src=) przechodzi dalej do aplikacji, żeby wiedzieć, która kampania przyniosła użytkownika
+  document.querySelectorAll('a[href="app/"]').forEach(function(a){ a.href = 'app/?src=' + encodeURIComponent(src0 || (ref0 ? 'site-ref:' + ref0 : 'site')); });
 
   // przycisk kopiowania adresu
   var mail = document.getElementById('mail'), copy = document.getElementById('copyMail');

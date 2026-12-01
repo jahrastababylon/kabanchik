@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tropami — stats</title>
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<style>
+:root{
+  --bg:#F3F5EF; --surface:#FFFFFF; --ink:#14221A; --ink-2:#55665B; --line:#E1E6DD; --grid:#EDF0EA;
+  --s1:#257de0; --s2:#f47230; --s1-soft:#cce3fd;
+  --f:'Nunito',ui-rounded,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0E1611; --surface:#17211B; --ink:#E6EEE8; --ink-2:#9EAEA4; --line:#2B3930; --grid:#223028;
+         --s1:#338ced; --s2:#e76624; --s1-soft:#1b3a5c; color-scheme:dark; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--f);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:20px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+header h1{font-size:22px;margin:0;display:flex;gap:10px;align-items:center}
+header h1 img{width:30px;height:30px;border-radius:8px}
+header .sp{flex:1}
+.muted{color:var(--ink-2)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--ink-2);padding:7px 12px;font:700 13px var(--f);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+button.ghost{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 12px;font:700 13px var(--f);cursor:pointer}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.tile .k{font-size:12px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+.tile .v{font-size:28px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.tile .s{font-size:12.5px;color:var(--ink-2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;min-width:0}
+.card h2{font-size:15px;margin:0 0 2px}
+.card .sub{font-size:12.5px;color:var(--ink-2);margin-bottom:10px}
+.two{grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){ .two,.three{grid-template-columns:1fr} }
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:7px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));opacity:0;transition:opacity .1s;z-index:3}
+.tip b{font-variant-numeric:tabular-nums}
+.hb{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:6px 10px;align-items:center;font-size:13.5px}
+.hb .bar{height:14px;border-radius:0 4px 4px 0;background:var(--s1);min-width:2px}
+.hb .n{font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:right}
+.hb .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--ink-2);font-weight:700}
+.empty{color:var(--ink-2);font-size:13px;padding:8px 0}
+#login{max-width:420px;margin:12vh auto;text-align:center}
+#login input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:15px var(--f);margin:14px 0}
+#login button{width:100%;padding:12px;border-radius:12px;border:0;background:var(--s1);color:#fff;font:800 15px var(--f);cursor:pointer}
+.err{color:#d03b3b;font-size:13.5px;margin-top:10px}
+details summary{cursor:pointer;font-size:13px;color:var(--ink-2);margin-top:8px}
+.note{font-size:12.5px;color:var(--ink-2);margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login" hidden>
+    <h1 style="font-size:22px">Tropami stats</h1>
+    <p class="muted">Paste the admin key (Supabase → SQL Editor → result of <code>supabase_v13_analytics.sql</code>). It is stored only in this browser.</p>
+    <input id="key" type="password" autocomplete="off" placeholder="admin key">
+    <button id="go">Open</button>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div id="app" hidden>
+    <header>
+      <h1><img src="assets/icon-192.png" alt="">Tropami stats</h1>
+      <span class="muted" id="gen"></span>
+      <div class="sp"></div>
+      <div class="seg" id="period"><button data-d="7">7 d</button><button data-d="30">30 d</button><button data-d="90">90 d</button><button data-d="365">1 y</button></div>
+      <button class="ghost" id="refresh">Refresh</button>
+      <button class="ghost" id="logout">Log out</button>
+    </header>
+
+    <div class="grid kpis" id="kpis"></div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h2>Users per day</h2><div class="sub">Active = opened the app that day · New = first day ever</div>
+        <div class="legend"><span><i style="background:var(--s1)"></i>Active</span><span><i style="background:var(--s2)"></i>New</span></div>
+        <div class="chart" id="cUsers"></div>
+        <details><summary>Table</summary><div id="tDaily"></div></details></div>
+      <div class="card"><h2>Sightings per day</h2><div class="sub">Reports sent from the app (imported open data not included)</div>
+        <div class="chart" id="cReports"></div></div>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h2>New-user funnel</h2><div class="sub">Users who first opened the app in this period — how far they got</div><div id="funnel"></div></div>
+      <div class="card"><h2>Retention by weekly cohort</h2><div class="sub">% of a week's new users who came back on day 1, in week 2 and after a month (— = too early to tell)</div><div id="ret"></div></div>
+    </div>
+
+    <div class="grid three" style="margin-top:14px">
+      <div class="card"><h2>Where users come from</h2><div class="sub">First source per user (?src= link, referrer or direct)</div><div id="sources"></div></div>
+      <div class="card"><h2>Cities</h2><div class="sub">Approximate area of the last app open (~10 km)</div><div id="cities"></div></div>
+      <div class="card"><h2>Platforms</h2><div class="sub">android_app = APK · *_pwa = installed from browser · *_web = in browser</div><div id="platforms"></div></div>
+    </div>
+
+    <div class="grid three" style="margin-top:14px">
+      <div class="card"><h2>Languages</h2><div class="sub">App language of each user</div><div id="langs"></div></div>
+      <div class="card"><h2>Species reported</h2><div class="sub">From the app in this period</div><div id="species"></div></div>
+      <div class="card"><h2>tropami.com sources</h2><div class="sub">Page views in this period</div><div id="siteSources"></div></div>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h2>Website views per day</h2><div class="sub">tropami.com page views · tooltip shows APK downloads and clicks to the app</div><div class="chart" id="cSite"></div></div>
+      <div class="card"><h2>Top events (7 days)</h2><div class="sub">What people do in the app</div><div id="events"></div></div>
+    </div>
+
+    <p class="note" id="foot"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var SB = 'https://jxvjurltvjgcqxvhbfhx.supabase.co';
+  var SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp4dmp1cmx0dmpnY3F4dmhiZmh4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxMTM4OTUsImV4cCI6MjA5ODY4OTg5NX0.HycGM6xiG0HVwRl774d6KPwvZHXGD9RGt8Xy5qgPXxg';
+  var $ = function(s){ return document.querySelector(s); };
+  var LS = { get:function(k, d){ try{ var v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } },
+             set:function(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }, del:function(k){ try{ localStorage.removeItem(k); }catch(e){} } };
+  var days = +LS.get('tr_admin_days', 30), key = LS.get('tr_admin_key', ''), last = null;
+  var nf = new Intl.NumberFormat('en'), esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
+  var fmt = function(n){ return n == null ? '—' : nf.format(n); };
+  var pct = function(a, b){ return b ? Math.round(100 * a / b) + '%' : '—'; };
+
+  async function load(){
+    var r = await fetch(SB + '/rest/v1/rpc/dk_admin_stats', { method:'POST',
+      headers:{ 'Content-Type':'application/json', apikey:SBK, Authorization:'Bearer ' + SBK },
+      body:JSON.stringify({ p_key:key, p_days:days }) });
+    var j = await r.json().catch(function(){ return null; });
+    if(!r.ok) throw new Error(j && j.message === 'bad key' ? 'Wrong key' : (j && j.message) || ('HTTP ' + r.status));
+    return j;
+  }
+
+  function showLogin(msg){ $('#app').hidden = true; $('#login').hidden = false; $('#err').textContent = msg || ''; $('#key').focus(); }
+  async function run(){
+    $('#refresh').disabled = true;
+    try{ var d = await load(); last = d; $('#login').hidden = true; $('#app').hidden = false; render(d); }
+    catch(e){ if(/key/i.test(e.message)){ LS.del('tr_admin_key'); key = ''; showLogin(e.message); } else alert(e.message); }
+    finally{ $('#refresh').disabled = false; }
+  }
+
+  $('#go').onclick = function(){ key = $('#key').value.trim(); if(!key) return; LS.set('tr_admin_key', key); run(); };
+  $('#key').onkeydown = function(e){ if(e.key === 'Enter') $('#go').click(); };
+  $('#logout').onclick = function(){ LS.del('tr_admin_key'); key = ''; showLogin(); };
+  $('#refresh').onclick = run;
+  document.querySelectorAll('#period button').forEach(function(b){
+    b.classList.toggle('on', +b.dataset.d === days);
+    b.onclick = function(){ days = +b.dataset.d; LS.set('tr_admin_days', days);
+      document.querySelectorAll('#period button').forEach(function(x){ x.classList.toggle('on', x === b); }); run(); };
+  });
+
+  /* ---------- rendering ---------- */
+  function render(d){
+    var k = d.kpi || {};
+    $('#gen').textContent = 'updated ' + new Date(d.generated_at).toLocaleString();
+    var tiles = [
+      ['Users (all time)', fmt(k.users_total), fmt(k.new_period) + ' new in ' + d.days + ' d'],
+      ['Active today', fmt(k.dau), 'last 24 h'],
+      ['Active 7 d', fmt(k.wau), 'stickiness ' + pct(k.dau, k.mau) + ' DAU/MAU'],
+      ['Active 30 d', fmt(k.mau), fmt(k.sessions_period) + ' sessions in ' + d.days + ' d'],
+      ['Sightings', fmt(k.sightings_period), fmt(k.sightings_total) + ' total · ' + pct(k.sightings_photo, k.sightings_total) + ' with photo'],
+      ['Observers', fmt(k.observers), 'people with ≥1 sighting'],
+      ['Push on', fmt(k.push_on), fmt(k.accounts) + ' with an account'],
+      ['Website views', fmt(k.site_views_period), fmt(k.apk_period) + ' APK downloads']
+    ];
+    $('#kpis').innerHTML = tiles.map(function(t){ return '<div class="tile"><div class="k">' + t[0] + '</div><div class="v">' + t[1] + '</div><div class="s">' + t[2] + '</div></div>'; }).join('');
+
+    var daily = d.daily || [];
+    lineChart($('#cUsers'), daily, [{ key:'active', name:'Active', color:'var(--s1)' }, { key:'new', name:'New', color:'var(--s2)' }]);
+    barChart($('#cReports'), daily, 'reports', function(r){ return '<b>' + fmt(r.reports) + '</b> sightings · ' + fmt(r.photos) + ' with photo'; });
+    barChart($('#cSite'), daily, 'site_views', function(r){ return '<b>' + fmt(r.site_views) + '</b> views · ' + fmt(r.apk) + ' APK · ' + fmt(r.app_clicks) + ' to app'; });
+    $('#tDaily').innerHTML = table(['Day', 'Active', 'New', 'Sessions', 'Sightings', 'Site views', 'APK'],
+      daily.slice().reverse().map(function(r){ return [r.day, r.active, r.new, r.sessions, r.reports, r.site_views, r.apk]; }));
+
+    var f = d.funnel || [], base = f.length ? f[0].n : 0, names = { opened:'Opened the app', onboarded:'Finished onboarding', location:'Allowed location',
+      report_started:'Started a report', reported:'Sent a report', came_back:'Came back another day', push:'Turned on push', account:'Created an account' };
+    hbars($('#funnel'), f.map(function(x){ return { k:names[x.step] || x.step, n:x.n, label:fmt(x.n) + ' · ' + pct(x.n, base) }; }), base);
+
+    var ret = d.retention || [];
+    $('#ret').innerHTML = ret.length ? table(['Cohort (week of)', 'New users', 'Day 1', 'Week 2', 'Month'],
+      ret.map(function(r){ var p = function(v){ return v == null ? '—' : v + '%'; }; return [r.week, r.users, p(r.d1), p(r.d7), p(r.d30)]; })) : '<div class="empty">No data yet</div>';
+
+    hbars($('#sources'), d.sources); hbars($('#cities'), d.cities); hbars($('#platforms'), d.platforms);
+    hbars($('#langs'), d.langs); hbars($('#species'), d.species); hbars($('#siteSources'), d.site_sources);
+    $('#events').innerHTML = (d.top_events || []).length ? table(['Event', 'Count', 'Users'], d.top_events.map(function(e){ return [e.k, e.n, e.users]; })) : '<div class="empty">No events yet</div>';
+    $('#foot').textContent = 'Team and tester devices are excluded (' + (d.internal_devices || 0) + ' marked). Mark a phone: open tropami.com/app/?team=YOUR_KEY on it.';
+  }
+
+  function table(head, rows){
+    return '<table><thead><tr>' + head.map(function(h){ return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + esc(typeof c === 'number' ? fmt(c) : c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+
+  function hbars(el, items, maxN){
+    items = items || [];
+    if(!items.length){ el.innerHTML = '<div class="empty">No data yet</div>'; return; }
+    var max = maxN || Math.max.apply(null, items.map(function(x){ return x.n; })) || 1;
+    el.innerHTML = '<div class="hb">' + items.map(function(x){
+      return '<div class="lab" title="' + esc(x.k) + '">' + esc(x.k) + '</div><div><div class="bar" style="width:' + Math.max(1, 100 * x.n / max) + '%"></div></div><div class="n">' + esc(x.label || fmt(x.n)) + '</div>';
+    }).join('') + '</div>';
+  }
+
+  // ---- shared axis frame ----
+  function frame(el, rows, maxV){
+    var W = Math.max(320, el.clientWidth || 560), H = 220, L = 34, R = 10, T = 10, B = 24;
+    var nice = function(v){ if(v <= 4) return 4; var p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return (m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+    var top = nice(Math.max(1, maxV)), x = function(i){ return L + (rows.length <= 1 ? 0 : i * (W - L - R) / (rows.length - 1)); },
+        y = function(v){ return T + (H - T - B) * (1 - v / top); };
+    var g = '';
+    var nt = (top % 5 === 0 && top !== 20 && top !== 200 && top !== 2000) ? 5 : 4;
+    for(var i = 0; i <= nt; i++){ var v = top * i / nt, yy = y(v);
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--grid)" stroke-width="1"/>' +
+           '<text x="' + (L - 6) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" fill="var(--ink-2)">' + fmt(Math.round(v)) + '</text>'; }
+    var step = Math.ceil(rows.length / 6);
+    rows.forEach(function(r, i){ if(i % step === 0 || i === rows.length - 1 && rows.length - 1 - i < step / 2)
+      g += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="var(--ink-2)">' + r.day.slice(5).replace('-', '.') + '</text>'; });
+    return { W:W, H:H, L:L, R:R, T:T, B:B, x:x, y:y, grid:g };
+  }
+  function attachHover(el, f, rows, html, mark){
+    var tip = document.createElement('div'); tip.className = 'tip'; el.appendChild(tip);
+    var svg = el.querySelector('svg'), cross = svg.querySelector('.cross');
+    function at(ev){
+      var rc = svg.getBoundingClientRect(), sx = (ev.clientX - rc.left) * f.W / rc.width;
+      var i = Math.round((sx - f.L) / ((f.W - f.L - f.R) / Math.max(1, rows.length - 1)));
+      i = Math.max(0, Math.min(rows.length - 1, i));
+      var px = f.x(i) * rc.width / f.W;
+      tip.innerHTML = '<div class="muted" style="color:inherit;opacity:.7">' + rows[i].day + '</div>' + html(rows[i]);
+      tip.style.left = Math.min(Math.max(px, 80), rc.width - 80) + 'px'; tip.style.top = (mark(i) * rc.height / f.H) + 'px'; tip.style.opacity = 1;
+      if(cross){ cross.setAttribute('x1', f.x(i)); cross.setAttribute('x2', f.x(i)); cross.style.opacity = 1; }
+      svg.querySelectorAll('[data-i]').forEach(function(n){ n.style.opacity = +n.dataset.i === i ? 1 : (n.dataset.dim ? .55 : 1); });
+    }
+    svg.addEventListener('pointermove', at); svg.addEventListener('pointerdown', at);
+    svg.addEventListener('pointerleave', function(){ tip.style.opacity = 0; if(cross) cross.style.opacity = 0; svg.querySelectorAll('[data-i]').forEach(function(n){ n.style.opacity = 1; }); });
+  }
+
+  function lineChart(el, rows, series){
+    if(!rows.length){ el.innerHTML = '<div class="empty">No data yet</div>'; return; }
+    var max = 0; rows.forEach(function(r){ series.forEach(function(s){ max = Math.max(max, r[s.key] || 0); }); });
+    var f = frame(el, rows, max), svg = '<svg viewBox="0 0 ' + f.W + ' ' + f.H + '" role="img" aria-label="Users per day">' + f.grid +
+      '<line class="cross" y1="' + f.T + '" y2="' + (f.H - f.B) + '" stroke="var(--ink-2)" stroke-width="1" stroke-dasharray="3 3" style="opacity:0"/>';
+    series.forEach(function(s){
+      var d = rows.map(function(r, i){ return (i ? 'L' : 'M') + f.x(i).toFixed(1) + ' ' + f.y(r[s.key] || 0).toFixed(1); }).join(' ');
+      svg += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+      var li = rows.length - 1, lv = rows[li][s.key] || 0;
+      svg += '<circle cx="' + f.x(li) + '" cy="' + f.y(lv) + '" r="4" fill="' + s.color + '" stroke="var(--surface)" stroke-width="2"/>';
+    });
+    el.innerHTML = svg + '</svg>';
+    attachHover(el, f, rows, function(r){ return series.map(function(s){ return '<div><span style="display:inline-block;width:10px;height:3px;border-radius:2px;background:' + s.color + ';vertical-align:middle;margin-right:6px"></span>' + s.name + ' <b>' + fmt(r[s.key]) + '</b></div>'; }).join(''); },
+      function(i){ return f.y(Math.max.apply(null, series.map(function(s){ return rows[i][s.key] || 0; }))); });
+  }
+
+  function barChart(el, rows, key, html){
+    if(!rows.length){ el.innerHTML = '<div class="empty">No data yet</div>'; return; }
+    var max = Math.max.apply(null, rows.map(function(r){ return r[key] || 0; }));
+    var f = frame(el, rows, max), slot = (f.W - f.L - f.R) / Math.max(1, rows.length - 1), bw = Math.max(2, Math.min(18, slot - 2));
+    var svg = '<svg viewBox="0 0 ' + (f.W) + ' ' + f.H + '" role="img">' + f.grid;
+    rows.forEach(function(r, i){ var v = r[key] || 0; if(!v) return;
+      var x0 = f.x(i) - bw / 2, y0 = f.y(v), h = f.H - f.B - y0, rr = Math.min(4, bw / 2, h);
+      svg += '<path data-i="' + i + '" data-dim="1" d="M' + x0 + ' ' + (f.H - f.B) + 'V' + (y0 + rr) + 'Q' + x0 + ' ' + y0 + ' ' + (x0 + rr) + ' ' + y0 + 'H' + (x0 + bw - rr) + 'Q' + (x0 + bw) + ' ' + y0 + ' ' + (x0 + bw) + ' ' + (y0 + rr) + 'V' + (f.H - f.B) + 'Z" fill="var(--s1)"/>'; });
+    el.innerHTML = svg + '</svg>';
+    attachHover(el, f, rows, html, function(i){ return f.y(rows[i][key] || 0); });
+  }
+
+  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if(last && !$('#app').hidden) render(last); }, 200); });
+  if(key) run(); else showLogin();
+})();
+</script>
+</body>
+</html>
