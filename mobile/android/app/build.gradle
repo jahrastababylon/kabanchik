@@ -10,6 +10,8 @@ android {
         // Numer wersji nadaje GitHub Actions (numer uruchomienia); lokalnie 1
         versionCode = Integer.parseInt(System.getenv("TROPAMI_VERSION_CODE") ?: "1")
         versionName = System.getenv("TROPAMI_VERSION_NAME") ?: "0.1.0"
+        // AdMob: identyfikator aplikacji (nie jednostki reklamowej). Domyślnie testowy Google; prawdziwy z ADMOB_APP_ID (zmienna repo w GitHub).
+        resValue "string", "admob_app_id", (System.getenv("ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

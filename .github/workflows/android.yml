@@ -24,6 +24,7 @@ jobs:
     env:
       TROPAMI_VERSION_CODE: ${{ github.run_number }}
       TROPAMI_VERSION_NAME: 0.1.${{ github.run_number }}
+      ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID }}
     steps:
       - uses: actions/checkout@v5
 
