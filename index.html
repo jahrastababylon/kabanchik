@@ -408,7 +408,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 (function(){
   // Link do strony wsparcia (Stripe Payment Link). Pusty = sekcja ukryta.
   var SUPPORT_URL = 'https://buy.stripe.com/7sYaEY1cYeI77BT1bL8EM01';
-  if(SUPPORT_URL){ document.getElementById('support').hidden = false; document.querySelectorAll('[data-support-link]').forEach(function(a){ a.href = SUPPORT_URL; }); }
+  // z aplikacji z Google Play (?from=app) nie pokazujemy płatności zewnętrznych — wymóg zasad Play
+  if(SUPPORT_URL && new URLSearchParams(location.search).get('from') !== 'app'){ document.getElementById('support').hidden = false; document.querySelectorAll('[data-support-link]').forEach(function(a){ a.href = SUPPORT_URL; }); }
   var root = document.documentElement;
   var LANGS = ['en','pl','de','it'];
   function get(){ try{ return localStorage.getItem('tr_lang'); }catch(e){ return null; } }

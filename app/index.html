@@ -407,6 +407,15 @@ body.adding .tabbar, body.adding .float, body.adding .top .row2, body.adding .to
 .thx-rain span{position:absolute;top:-40px;font-size:26px;animation:thxfall linear forwards}
 @keyframes thxfall{to{transform:translateY(110vh) rotate(var(--r,200deg))}}
 @media (prefers-reduced-motion:reduce){ .thx-rain{display:none} .thx-ico{animation:none} }
+.iapcard{flex-wrap:wrap}
+.iapcard > span:nth-child(2){flex:1 1 60%}
+.iaprow{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin-top:10px}
+.iapbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 12.5px var(--f);cursor:pointer}
+.iapbtn i{font-style:normal;font-size:24px;line-height:1.1}
+.iapbtn b{font:800 15px var(--f-display);color:var(--ink)}
+.iapbtn:active{transform:scale(.97)}
+.sitelink{color:var(--ink-2);font-weight:700;font-size:13.5px;text-decoration:none;padding:6px 10px;border-radius:10px}
+.sitelink:active{background:var(--surface-2)}
 .rw-up small{font-size:13px;opacity:.9}
 .perks{display:flex;flex-direction:column;gap:6px}
 .perk{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--surface-2);font-size:13.5px}
@@ -578,7 +587,7 @@ const CONFIG = {
   // W aplikacji z App Store przycisk jest zawsze ukryty (zasady Apple), w APK i w przeglądarce działa.
   SUPPORT_URL: 'https://buy.stripe.com/7sYaEY1cYeI77BT1bL8EM01',
 };
-const APP_VERSION = '1.9.4';
+const APP_VERSION = '1.10.0';
 let DEMO = !CONFIG.SUPABASE_ANON_KEY || CONFIG.SUPABASE_ANON_KEY.startsWith('__');
 
 /* =====================================================================
@@ -840,7 +849,7 @@ Object.assign(STR.pl, {
   share_tags:'#Tropami #DzikieWMieście', sh_sighting:'Spotkanie w mieście: {x} 🐾 Dodaj swoje obserwacje na mapie Tropami (+10 XP na start):',
   inst_t:'Zainstaluj aplikację', inst_p:'Ikona na ekranie, pełny ekran i powiadomienia — bez sklepu.', inst_btn:'Zainstaluj', inst_bar:'Dodaj Tropami do ekranu głównego',
   inst_ios_t:'Dodaj Tropami do ekranu', inst_ios_1:'Stuknij „Udostępnij” na dole Safari', inst_ios_2:'Wybierz „Do ekranu początkowego”', inst_ios_3:'Otwieraj Tropami z nowej ikony — działa jak aplikacja',
-  support_nudge:'Podoba Ci się Tropami? Wesprzyj projekt',
+  support_nudge:'Podoba Ci się Tropami? Wesprzyj projekt', iap_small:'Mała pomoc', iap_medium:'Duża pomoc', iap_large:'Mecenas', iap_pending:'Płatność w toku — podziękujemy, gdy się zakończy.', iap_error:'Płatność się nie udała. Spróbuj ponownie.', website:'Strona',
   support_thanks:'Dziękujemy za wsparcie! Dzięki Tobie mapa rośnie.', thx_h:'Dziękujemy za wsparcie!', thx_p:'Twoje wsparcie utrzymuje serwery i mapę dla wszystkich, którzy obserwują dzikie zwierzęta w mieście. Dzięki temu Tropami pozostaje darmowe.', thx_tag:'Wspierasz Tropami', thx_ok:'Wróć do mapy', thx_share:'Poleć Tropami znajomym', support_t:'Wesprzyj Tropami', support_p:'Robimy mapę po godzinach. Każde wsparcie pomaga utrzymać serwery i dodawać nowe funkcje.', support_btn:'Wesprzyj',
   b_rare_none:'', groups_h:'Grupy zwierząt',
 });
@@ -867,7 +876,7 @@ Object.assign(STR.en, {
   share_tags:'#Tropami #UrbanWildlife', sh_sighting:'City wildlife encounter: {x} 🐾 Add yours to the Tropami map (+10 XP to start):',
   inst_t:'Install the app', inst_p:'Home-screen icon, full screen and notifications — no app store.', inst_btn:'Install', inst_bar:'Add Tropami to your home screen',
   inst_ios_t:'Add Tropami to your Home Screen', inst_ios_1:'Tap “Share” at the bottom of Safari', inst_ios_2:'Choose “Add to Home Screen”', inst_ios_3:'Open Tropami from the new icon — it works like an app',
-  support_nudge:'Enjoying Tropami? Support the project',
+  support_nudge:'Enjoying Tropami? Support the project', iap_small:'Small boost', iap_medium:'Big boost', iap_large:'Patron', iap_pending:'Payment pending — we will thank you once it goes through.', iap_error:'The payment did not go through. Please try again.', website:'Website',
   support_thanks:'Thank you for your support! You help the map grow.', thx_h:'Thank you for your support!', thx_p:'Your support keeps the servers and the map running for everyone who watches wildlife in their city — and keeps Tropami free.', thx_tag:'Tropami supporter', thx_ok:'Back to the map', thx_share:'Tell a friend about Tropami', support_t:'Support Tropami', support_p:'We build the map after hours. Every contribution helps keep the servers running and add new features.', support_btn:'Support',
   b_rare_none:'', groups_h:'Animal groups',
 });
@@ -1221,6 +1230,12 @@ STR.de = {
  "inst_ios_2": "Wähle „Zum Home-Bildschirm“",
  "inst_ios_3": "Öffne Tropami über das neue Symbol — es funktioniert wie eine App",
  "support_nudge": "Gefällt dir Tropami? Unterstütze das Projekt",
+ "iap_small": "Kleiner Schub",
+ "iap_medium": "Großer Schub",
+ "iap_large": "Mäzen",
+ "iap_pending": "Zahlung ausstehend – wir bedanken uns, sobald sie durch ist.",
+ "iap_error": "Die Zahlung hat nicht geklappt. Bitte versuch es noch einmal.",
+ "website": "Website",
  "support_thanks": "Danke für deine Unterstützung! Mit dir wächst die Karte.",
  "thx_h": "Danke für deine Unterstützung!",
  "thx_p": "Deine Unterstützung hält die Server und die Karte am Laufen – für alle, die Wildtiere in ihrer Stadt beobachten. So bleibt Tropami kostenlos.",
@@ -1582,6 +1597,12 @@ STR.it = {
  "inst_ios_2": "Scegli «Aggiungi alla schermata Home»",
  "inst_ios_3": "Apri Tropami dalla nuova icona — funziona come un’app",
  "support_nudge": "Ti piace Tropami? Sostieni il progetto",
+ "iap_small": "Piccola spinta",
+ "iap_medium": "Grande spinta",
+ "iap_large": "Mecenate",
+ "iap_pending": "Pagamento in sospeso: ti ringrazieremo appena andrà a buon fine.",
+ "iap_error": "Il pagamento non è andato a buon fine. Riprova.",
+ "website": "Sito web",
  "support_thanks": "Grazie per il tuo sostegno! Grazie a te la mappa cresce.",
  "thx_h": "Grazie per il tuo sostegno!",
  "thx_p": "Il tuo sostegno tiene accesi i server e la mappa per tutti quelli che osservano gli animali selvatici in città. È così che Tropami resta gratuita.",
@@ -3068,7 +3089,8 @@ function reward(before, kind, extra = {}){
   $('#mOk').focus();
   $('#mOk').onclick = () => { $('#modal').hidden = true; if(kind === 'add') afterReward(); };
   if($('#mShare')) $('#mShare').onclick = () => { $('#modal').hidden = true; shareSighting(extra.id, 'reward'); };
-  if($('[data-support-nudge]')) $('[data-support-nudge]').onclick = () => AN.track('support_click', { via:'reward' });
+  if($('[data-support-nudge]')) $('[data-support-nudge]').onclick = e => { AN.track('support_click', { via:'reward' });
+    if(e.currentTarget.hasAttribute('data-goto-support')){ e.preventDefault(); $('#modal').hidden = true; setTab('atlas'); setTimeout(() => $('#supportCard')?.scrollIntoView({ behavior:'smooth', block:'center' }), 250); } };
   if(kind === 'add') setTimeout(() => INST.nudge(), 1500);
   requestAnimationFrame(() => requestAnimationFrame(() => { const a = $('#rwArc'); if(a) a.style.strokeDashoffset = (C * (1 - la.pct)).toFixed(1); }));
   const t0 = performance.now(), el = $('#gainNum');
@@ -3166,10 +3188,55 @@ function renderQuests(){
   $$('#questsBody [data-invite]').forEach(b => b.onclick = () => invite('quests'));
   if($('#qPush')) $('#qPush').onclick = async () => { if(await PUSH.enable('quests')){ toast(t('notif_on')); renderQuests(); } };
 }
-const supportOn = () => !!CONFIG.SUPPORT_URL && !(inNativeApp() && window.Capacitor?.getPlatform?.() === 'ios');
+/* Wsparcie zespołu.
+   • strona / PWA / APK ze strony → link Stripe (CONFIG.SUPPORT_URL)
+   • aplikacja z Google Play → zakupy w aplikacji (Google Play Billing, wtyczka natywna Billing) — zasady Play nie pozwalają na zewnętrzne płatności
+   • aplikacja iOS → nic (do czasu StoreKit) */
+const IAP = {
+  IDS: ['support_small', 'support_medium', 'support_large'],
+  EMO: { support_small:'🌱', support_medium:'🦊', support_large:'🦉' },
+  checked: false, info: null, list: [], busy: false,
+  P(){ return window.Capacitor?.Plugins?.Billing; },
+  android(){ return inNativeApp() && window.Capacitor?.getPlatform?.() === 'android'; },
+  play(){ return !!this.info?.fromPlay; },
+  async init(){
+    if(!this.android()){ this.checked = true; return; }
+    try{ if(this.P()) this.info = await this.P().info(); }catch(e){ this.info = null; }
+    if(this.play()){
+      try{ this.P().addListener('supportCompleted', ev => { AN.track('iap_purchased', { id:(ev.products || [])[0], late:true }); thanksModal(); }); }catch(e){}
+      try{ const r = await this.P().products({ ids:this.IDS });
+        this.list = (r.products || []).filter(p => p.price).sort((a, b) => (a.micros || 0) - (b.micros || 0));
+        if(!this.list.length) AN.track('iap_error', { stage:'products', code:r.code });
+      }catch(e){ AN.track('iap_error', { stage:'products', msg:String(e.message || e).slice(0, 80) }); }
+    }
+    this.checked = true; renderPanelIfOpen('atlas');
+  },
+  async buy(id){
+    if(this.busy) return; this.busy = true; AN.track('iap_start', { id });
+    try{
+      const r = await this.P().buy({ id });
+      AN.track('iap_' + (r.status || 'error'), { id, code:r.code });
+      if(r.status === 'purchased'){ LS.set('dk_supporter', localDay()); thanksModal(); }
+      else if(r.status === 'pending') toast(t('iap_pending'));
+      else if(r.status === 'error') toast(t('iap_error'));
+    }catch(e){ AN.track('iap_error', { stage:'buy', id, msg:String(e.message || e).slice(0, 80) }); toast(t('iap_error')); }
+    finally{ this.busy = false; }
+  },
+};
+const supportOn = () => {
+  if(inNativeApp()){
+    const pf = window.Capacitor?.getPlatform?.();
+    if(pf === 'ios') return false;
+    if(pf === 'android'){ if(!IAP.checked) return false; if(IAP.play()) return IAP.list.length > 0; }
+  }
+  return !!CONFIG.SUPPORT_URL;
+};
 function supportHtml(){
   if(!supportOn()) return '';
-  return `<a class="supportcard" href="${esc(CONFIG.SUPPORT_URL)}" target="_blank" rel="noopener" data-support>
+  if(IAP.play()) return `<div class="supportcard iapcard" id="supportCard">
+    <span class="e">💚</span><span><b>${esc(t('support_t'))}</b><small>${esc(t('support_p'))}</small></span>
+    <div class="iaprow">${IAP.list.map(p => `<button class="iapbtn" data-iap="${esc(p.id)}"><i>${IAP.EMO[p.id] || '💚'}</i><span>${esc(t('iap_' + p.id.replace('support_', '')) || p.title)}</span><b>${esc(p.price)}</b></button>`).join('')}</div></div>`;
+  return `<a class="supportcard" id="supportCard" href="${esc(CONFIG.SUPPORT_URL)}" target="_blank" rel="noopener" data-support>
     <span class="e">💚</span><span><b>${esc(t('support_t'))}</b><small>${esc(t('support_p'))}</small></span><span class="go">${esc(t('support_btn'))}</span></a>`;
 }
 function renderAtlas(){
@@ -3222,12 +3289,15 @@ function renderAtlas(){
         ${STYLES.map(s => { const av = styleAvailable(s); return `<button class="chip${styleId === s.id ? ' on' : ''}" data-style="${s.id}"${av ? '' : ' disabled'}>${esc(s.name)}${av ? '' : ` <small>· ${esc(t('needs_key'))}</small>`}</button>`; }).join('')}</div>
         <p class="muted" style="margin:0;font-size:12.5px">${esc(t('style_note'))}</p></div>
     </div>
-    <p class="muted" id="verTap" style="text-align:center;font-size:12px;margin:14px 0 4px;user-select:none">Tropami ${APP_VERSION}${LS.get('dk_team', false) ? ' · team' : ''}</p>`;
+    <p style="text-align:center;margin:16px 0 0"><a id="siteLink" class="sitelink" href="https://tropami.com/?from=app" target="_blank" rel="noopener">🌐 ${esc(t('website'))} · tropami.com</a></p>
+    <p class="muted" id="verTap" style="text-align:center;font-size:12px;margin:8px 0 4px;user-select:none">Tropami ${APP_VERSION}${LS.get('dk_team', false) ? ' · team' : ''}</p>`;
   // 7 stuknięć w numer wersji = oznacz urządzenie jako zespół/tester (klucz z SQL v13); działa też w aplikacji z APK
   { let taps = 0, tt; $('#verTap').onclick = async () => { clearTimeout(tt); tt = setTimeout(() => taps = 0, 1500);
       if(++taps < 7) return; taps = 0; const k = prompt('Team key'); if(!k) return;
       const okT = await API.teamMark?.(k.trim(), platformName()); LS.set('dk_team', !!okT); toast(okT ? '🛠️ Team device — excluded from stats' : '🛠️ Team key not accepted'); renderAtlas(); }; }
   $$('#atlasBody [data-support]').forEach(a => a.onclick = () => AN.track('support_click', { via:'atlas' }));
+  $$('#atlasBody [data-iap]').forEach(b => b.onclick = () => IAP.buy(b.dataset.iap));
+  if($('#siteLink')) $('#siteLink').onclick = e => { e.preventDefault(); AN.track('site_click', { via:'atlas' }); openExternal('https://tropami.com/?from=app'); };
   $$('#atlasBody [data-install]').forEach(b => b.onclick = () => INST.go('atlas'));
   $('#profBtn').onclick = () => openProfile('atlas');
   $('#lvName').onclick = () => openProfile('atlas_name');
@@ -3661,6 +3731,7 @@ function supportNudge(lvUp, n){
   const last = LS.get('dk_support_nudge', 0);
   if(Date.now() - last < 30 * 864e5 || !(lvUp || [5, 20, 50].includes(n))) return '';
   LS.set('dk_support_nudge', Date.now()); AN.track('support_nudge', { lv_up:lvUp, n });
+  if(IAP.play()) return `<a class="supportlink" href="#" data-support-nudge data-goto-support>💚 ${esc(t('support_nudge'))}</a>`;
   return `<a class="supportlink" href="${esc(CONFIG.SUPPORT_URL)}" target="_blank" rel="noopener" data-support-nudge>💚 ${esc(t('support_nudge'))}</a>`;
 }
 addEventListener('error', e => { if(AN.errs++ < 5) AN.track('js_error', { msg:String(e.message || '').slice(0, 160), src:String(e.filename || '').split('/').pop().slice(0, 40), line:e.lineno || 0 }); });
@@ -4286,6 +4357,7 @@ async function boot(){
     setTimeout(thanksModal, 700);
   }
   dailyCheckin();
+  IAP.init();
   setTimeout(() => INST.nudge(), 9000);
   // logowanie: dostępni dostawcy, powrót z Google/Apple (strona) i z przeglądarki (aplikacja Android)
   oauthErrorFromUrl();
