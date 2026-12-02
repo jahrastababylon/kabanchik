@@ -574,11 +574,11 @@ const CONFIG = {
   // E-mail z kodem: ustaw true dopiero po skonfigurowaniu SMTP w Supabase (supabase/SETUP_v8.md).
   AUTH_EMAIL: false,
   AUTH_REDIRECT_APP: 'com.tropami.app://auth',
-  // Wsparcie (napiwki/darowizny): link do BuyCoffee.to / Patronite / Buy Me a Coffee. Pusty = przycisk ukryty.
+  // Wsparcie (darowizny): link Stripe Payment Link. Pusty = przycisk ukryty.
   // W aplikacji z App Store przycisk jest zawsze ukryty (zasady Apple), w APK i w przeglądarce działa.
   SUPPORT_URL: 'https://buy.stripe.com/7sYaEY1cYeI77BT1bL8EM01',
 };
-const APP_VERSION = '1.9.3';
+const APP_VERSION = '1.9.4';
 let DEMO = !CONFIG.SUPABASE_ANON_KEY || CONFIG.SUPABASE_ANON_KEY.startsWith('__');
 
 /* =====================================================================
@@ -840,8 +840,8 @@ Object.assign(STR.pl, {
   share_tags:'#Tropami #DzikieWMieście', sh_sighting:'Spotkanie w mieście: {x} 🐾 Dodaj swoje obserwacje na mapie Tropami (+10 XP na start):',
   inst_t:'Zainstaluj aplikację', inst_p:'Ikona na ekranie, pełny ekran i powiadomienia — bez sklepu.', inst_btn:'Zainstaluj', inst_bar:'Dodaj Tropami do ekranu głównego',
   inst_ios_t:'Dodaj Tropami do ekranu', inst_ios_1:'Stuknij „Udostępnij” na dole Safari', inst_ios_2:'Wybierz „Do ekranu początkowego”', inst_ios_3:'Otwieraj Tropami z nowej ikony — działa jak aplikacja',
-  support_nudge:'Podoba Ci się Tropami? Postaw nam kawę',
-  support_thanks:'Dziękujemy za kawę! ☕ Dzięki Tobie mapa rośnie.', thx_h:'Dziękujemy za wsparcie!', thx_p:'Twoja kawa utrzymuje serwery i mapę dla wszystkich, którzy obserwują dzikie zwierzęta w mieście. Dzięki temu Tropami pozostaje darmowe.', thx_tag:'Wspierasz Tropami', thx_ok:'Wróć do mapy', thx_share:'Poleć Tropami znajomym', support_t:'Wesprzyj Tropami', support_p:'Robimy mapę po godzinach. Kawa pomaga utrzymać serwery i dodawać nowe funkcje.', support_btn:'Postaw kawę',
+  support_nudge:'Podoba Ci się Tropami? Wesprzyj projekt',
+  support_thanks:'Dziękujemy za wsparcie! Dzięki Tobie mapa rośnie.', thx_h:'Dziękujemy za wsparcie!', thx_p:'Twoje wsparcie utrzymuje serwery i mapę dla wszystkich, którzy obserwują dzikie zwierzęta w mieście. Dzięki temu Tropami pozostaje darmowe.', thx_tag:'Wspierasz Tropami', thx_ok:'Wróć do mapy', thx_share:'Poleć Tropami znajomym', support_t:'Wesprzyj Tropami', support_p:'Robimy mapę po godzinach. Każde wsparcie pomaga utrzymać serwery i dodawać nowe funkcje.', support_btn:'Wesprzyj',
   b_rare_none:'', groups_h:'Grupy zwierząt',
 });
 Object.assign(STR.en, {
@@ -867,8 +867,8 @@ Object.assign(STR.en, {
   share_tags:'#Tropami #UrbanWildlife', sh_sighting:'City wildlife encounter: {x} 🐾 Add yours to the Tropami map (+10 XP to start):',
   inst_t:'Install the app', inst_p:'Home-screen icon, full screen and notifications — no app store.', inst_btn:'Install', inst_bar:'Add Tropami to your home screen',
   inst_ios_t:'Add Tropami to your Home Screen', inst_ios_1:'Tap “Share” at the bottom of Safari', inst_ios_2:'Choose “Add to Home Screen”', inst_ios_3:'Open Tropami from the new icon — it works like an app',
-  support_nudge:'Enjoying Tropami? Buy us a coffee',
-  support_thanks:'Thank you for the coffee! ☕ You help the map grow.', thx_h:'Thank you for your support!', thx_p:'Your coffee keeps the servers and the map running for everyone who watches wildlife in their city — and keeps Tropami free.', thx_tag:'Tropami supporter', thx_ok:'Back to the map', thx_share:'Tell a friend about Tropami', support_t:'Support Tropami', support_p:'We build the map after hours. A coffee helps keep the servers running and add new features.', support_btn:'Buy a coffee',
+  support_nudge:'Enjoying Tropami? Support the project',
+  support_thanks:'Thank you for your support! You help the map grow.', thx_h:'Thank you for your support!', thx_p:'Your support keeps the servers and the map running for everyone who watches wildlife in their city — and keeps Tropami free.', thx_tag:'Tropami supporter', thx_ok:'Back to the map', thx_share:'Tell a friend about Tropami', support_t:'Support Tropami', support_p:'We build the map after hours. Every contribution helps keep the servers running and add new features.', support_btn:'Support',
   b_rare_none:'', groups_h:'Animal groups',
 });
 STR.de = {
@@ -1220,16 +1220,16 @@ STR.de = {
  "inst_ios_1": "Tippe unten in Safari auf „Teilen“",
  "inst_ios_2": "Wähle „Zum Home-Bildschirm“",
  "inst_ios_3": "Öffne Tropami über das neue Symbol — es funktioniert wie eine App",
- "support_nudge": "Gefällt dir Tropami? Spendier uns einen Kaffee",
- "support_thanks": "Danke für den Kaffee! ☕ Mit dir wächst die Karte.",
+ "support_nudge": "Gefällt dir Tropami? Unterstütze das Projekt",
+ "support_thanks": "Danke für deine Unterstützung! Mit dir wächst die Karte.",
  "thx_h": "Danke für deine Unterstützung!",
- "thx_p": "Dein Kaffee hält die Server und die Karte am Laufen – für alle, die Wildtiere in ihrer Stadt beobachten. So bleibt Tropami kostenlos.",
+ "thx_p": "Deine Unterstützung hält die Server und die Karte am Laufen – für alle, die Wildtiere in ihrer Stadt beobachten. So bleibt Tropami kostenlos.",
  "thx_tag": "Unterstützer:in von Tropami",
  "thx_ok": "Zurück zur Karte",
  "thx_share": "Tropami weiterempfehlen",
  "support_t": "Tropami unterstützen",
- "support_p": "Wir bauen die Karte nach Feierabend. Ein Kaffee hilft, die Server zu bezahlen und neue Funktionen zu bauen.",
- "support_btn": "Kaffee spendieren",
+ "support_p": "Wir bauen die Karte nach Feierabend. Jeder Beitrag hilft, die Server zu bezahlen und neue Funktionen zu bauen.",
+ "support_btn": "Unterstützen",
  "groups_h": "Tiergruppen"
 };
 STR.it = {
@@ -1581,16 +1581,16 @@ STR.it = {
  "inst_ios_1": "Tocca «Condividi» in fondo a Safari",
  "inst_ios_2": "Scegli «Aggiungi alla schermata Home»",
  "inst_ios_3": "Apri Tropami dalla nuova icona — funziona come un’app",
- "support_nudge": "Ti piace Tropami? Offrici un caffè",
- "support_thanks": "Grazie per il caffè! ☕ Grazie a te la mappa cresce.",
+ "support_nudge": "Ti piace Tropami? Sostieni il progetto",
+ "support_thanks": "Grazie per il tuo sostegno! Grazie a te la mappa cresce.",
  "thx_h": "Grazie per il tuo sostegno!",
- "thx_p": "Il tuo caffè tiene accesi i server e la mappa per tutti quelli che osservano gli animali selvatici in città. È così che Tropami resta gratuita.",
+ "thx_p": "Il tuo sostegno tiene accesi i server e la mappa per tutti quelli che osservano gli animali selvatici in città. È così che Tropami resta gratuita.",
  "thx_tag": "Sostenitore di Tropami",
  "thx_ok": "Torna alla mappa",
  "thx_share": "Consiglia Tropami a un amico",
  "support_t": "Sostieni Tropami",
- "support_p": "Costruiamo la mappa nel tempo libero. Un caffè aiuta a pagare i server e ad aggiungere nuove funzioni.",
- "support_btn": "Offri un caffè",
+ "support_p": "Costruiamo la mappa nel tempo libero. Ogni contributo aiuta a pagare i server e ad aggiungere nuove funzioni.",
+ "support_btn": "Sostieni",
  "groups_h": "Gruppi di animali"
 };
 /* ---------- i18n: niemiecki i włoski (dane poza STR) ---------- */
@@ -3079,10 +3079,10 @@ function reward(before, kind, extra = {}){
 function thanksModal(){
   LS.set('dk_supporter', localDay());
   $('#mcard').innerHTML = `<div class="thx">
-    <div class="thx-ico" aria-hidden="true">☕</div>
+    <div class="thx-ico" aria-hidden="true">💚</div>
     <h2>${esc(t('thx_h'))}</h2>
     <p>${esc(t('thx_p'))}</p>
-    <span class="tag">💚 ${esc(t('thx_tag'))}</span>
+    <span class="tag">🐾 ${esc(t('thx_tag'))}</span>
     <button class="btn moss block" id="mOk">${esc(t('thx_ok'))}</button>
     ${API.account().demo ? '' : `<button class="btn ghost block" id="mShare">${small(ICON.users, 18)} ${esc(t('thx_share'))}</button>`}</div>`;
   $('#modal').hidden = false; $('#mOk').focus();
@@ -3091,7 +3091,7 @@ function thanksModal(){
   if($('#mShare')) $('#mShare').onclick = () => { close(); AN.track('support_share', {}); invite('thanks'); };
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const rain = document.createElement('div'); rain.className = 'thx-rain';
-    const E = ['☕','🦊','🐾','🌿','🦔','🐿️','💚','🍂'];
+    const E = ['💚','🦊','🐾','🌿','🦔','🐿️','🦉','🍂'];
     rain.innerHTML = Array.from({ length:26 }, (_, i) => `<span style="left:${(i * 37) % 100}%;animation-duration:${2.4 + (i % 5) * .45}s;animation-delay:${(i % 7) * .18}s;--r:${(i % 2 ? '' : '-') + (120 + i * 13)}deg">${E[i % E.length]}</span>`).join('');
     document.body.appendChild(rain); setTimeout(() => rain.remove(), 6500);
   }
@@ -3170,7 +3170,7 @@ const supportOn = () => !!CONFIG.SUPPORT_URL && !(inNativeApp() && window.Capaci
 function supportHtml(){
   if(!supportOn()) return '';
   return `<a class="supportcard" href="${esc(CONFIG.SUPPORT_URL)}" target="_blank" rel="noopener" data-support>
-    <span class="e">☕</span><span><b>${esc(t('support_t'))}</b><small>${esc(t('support_p'))}</small></span><span class="go">${esc(t('support_btn'))}</span></a>`;
+    <span class="e">💚</span><span><b>${esc(t('support_t'))}</b><small>${esc(t('support_p'))}</small></span><span class="go">${esc(t('support_btn'))}</span></a>`;
 }
 function renderAtlas(){
   const st = myStats(), lv = levelOf(st.xp), ul = new Set(unlocked(st));
@@ -3661,7 +3661,7 @@ function supportNudge(lvUp, n){
   const last = LS.get('dk_support_nudge', 0);
   if(Date.now() - last < 30 * 864e5 || !(lvUp || [5, 20, 50].includes(n))) return '';
   LS.set('dk_support_nudge', Date.now()); AN.track('support_nudge', { lv_up:lvUp, n });
-  return `<a class="supportlink" href="${esc(CONFIG.SUPPORT_URL)}" target="_blank" rel="noopener" data-support-nudge>☕ ${esc(t('support_nudge'))}</a>`;
+  return `<a class="supportlink" href="${esc(CONFIG.SUPPORT_URL)}" target="_blank" rel="noopener" data-support-nudge>💚 ${esc(t('support_nudge'))}</a>`;
 }
 addEventListener('error', e => { if(AN.errs++ < 5) AN.track('js_error', { msg:String(e.message || '').slice(0, 160), src:String(e.filename || '').split('/').pop().slice(0, 40), line:e.lineno || 0 }); });
 addEventListener('unhandledrejection', e => { if(AN.errs++ < 5) AN.track('js_error', { msg:String(e.reason?.message || e.reason || '').slice(0, 160), src:'promise' }); });

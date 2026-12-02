@@ -367,10 +367,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 <section id="support" style="padding-top:0" hidden>
   <div class="wrap">
     <div class="coffee">
-      <div class="cup" aria-hidden="true">☕</div>
+      <div class="cup" aria-hidden="true">💚</div>
       <div>
-        <h2><span lang="pl">Postaw Tropami kawę</span><span lang="en">Buy Tropami a coffee</span><span lang="de">Spendier Tropami einen Kaffee</span><span lang="it">Offri un caffè a Tropami</span></h2>
-        <p><span lang="pl">Tworzymy Tropami po godzinach. Jedna kawa albo mała kwota co miesiąc pokrywa serwery i mapy.</span><span lang="en">We build Tropami after hours. One coffee or a small monthly amount covers servers and maps.</span><span lang="de">Wir bauen Tropami nach Feierabend. Ein Kaffee oder ein kleiner Monatsbetrag deckt Server und Karten.</span><span lang="it">Costruiamo Tropami dopo il lavoro. Un caffè o una piccola cifra mensile copre server e mappe.</span></p>
+        <h2><span lang="pl">Wesprzyj Tropami</span><span lang="en">Support Tropami</span><span lang="de">Unterstütze Tropami</span><span lang="it">Sostieni Tropami</span></h2>
+        <p><span lang="pl">Tworzymy Tropami po godzinach. Każde wsparcie, nawet małe, pokrywa serwery i mapy.</span><span lang="en">We build Tropami after hours. Every contribution, however small, covers servers and maps.</span><span lang="de">Wir bauen Tropami nach Feierabend. Jeder Beitrag, auch ein kleiner, deckt Server und Karten.</span><span lang="it">Costruiamo Tropami dopo il lavoro. Ogni contributo, anche piccolo, copre server e mappe.</span></p>
       </div>
       <a class="btn fox" data-support-link target="_blank" rel="noopener"><span lang="pl">Wesprzyj</span><span lang="en">Support</span><span lang="de">Unterstützen</span><span lang="it">Sostieni</span></a>
     </div>
@@ -406,7 +406,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 
 <script>
 (function(){
-  // Link do strony wsparcia (np. buycoffee.to/tropami albo ko-fi.com/tropami). Pusty = sekcja ukryta.
+  // Link do strony wsparcia (Stripe Payment Link). Pusty = sekcja ukryta.
   var SUPPORT_URL = 'https://buy.stripe.com/7sYaEY1cYeI77BT1bL8EM01';
   if(SUPPORT_URL){ document.getElementById('support').hidden = false; document.querySelectorAll('[data-support-link]').forEach(function(a){ a.href = SUPPORT_URL; }); }
   var root = document.documentElement;
