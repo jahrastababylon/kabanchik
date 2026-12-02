@@ -397,6 +397,16 @@ body.adding .tabbar, body.adding .float, body.adding .top .row2, body.adding .to
 .rw-lv b{color:var(--ink)}
 .rw-up{width:100%;padding:14px;border-radius:16px;background:var(--moss);color:var(--moss-ink);display:flex;flex-direction:column;gap:4px}
 .rw-up b{font:800 26px var(--f-display)}
+.thx{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.thx-ico{width:108px;height:108px;border-radius:50%;display:grid;place-items:center;font-size:56px;background:var(--fox);box-shadow:0 0 0 10px color-mix(in srgb,var(--fox) 22%,transparent);animation:thxbeat 1.6s ease-in-out .5s 2}
+@keyframes thxbeat{0%,100%{transform:scale(1)}30%{transform:scale(1.08)}}
+.thx h2{font:800 28px/1.15 var(--f-display);margin:6px 0 0;letter-spacing:-.01em}
+.thx p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.5}
+.thx .tag{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;background:var(--surface-2);font-weight:700;font-size:13.5px}
+.thx-rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:899}
+.thx-rain span{position:absolute;top:-40px;font-size:26px;animation:thxfall linear forwards}
+@keyframes thxfall{to{transform:translateY(110vh) rotate(var(--r,200deg))}}
+@media (prefers-reduced-motion:reduce){ .thx-rain{display:none} .thx-ico{animation:none} }
 .rw-up small{font-size:13px;opacity:.9}
 .perks{display:flex;flex-direction:column;gap:6px}
 .perk{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--surface-2);font-size:13.5px}
@@ -568,7 +578,7 @@ const CONFIG = {
   // W aplikacji z App Store przycisk jest zawsze ukryty (zasady Apple), w APK i w przeglądarce działa.
   SUPPORT_URL: '',
 };
-const APP_VERSION = '1.9.1';
+const APP_VERSION = '1.9.2';
 let DEMO = !CONFIG.SUPABASE_ANON_KEY || CONFIG.SUPABASE_ANON_KEY.startsWith('__');
 
 /* =====================================================================
@@ -831,7 +841,7 @@ Object.assign(STR.pl, {
   inst_t:'Zainstaluj aplikację', inst_p:'Ikona na ekranie, pełny ekran i powiadomienia — bez sklepu.', inst_btn:'Zainstaluj', inst_bar:'Dodaj Tropami do ekranu głównego',
   inst_ios_t:'Dodaj Tropami do ekranu', inst_ios_1:'Stuknij „Udostępnij” na dole Safari', inst_ios_2:'Wybierz „Do ekranu początkowego”', inst_ios_3:'Otwieraj Tropami z nowej ikony — działa jak aplikacja',
   support_nudge:'Podoba Ci się Tropami? Postaw nam kawę',
-  support_thanks:'Dziękujemy za kawę! ☕ Dzięki Tobie mapa rośnie.', support_t:'Wesprzyj Tropami', support_p:'Robimy mapę po godzinach. Kawa pomaga utrzymać serwery i dodawać nowe funkcje.', support_btn:'Postaw kawę',
+  support_thanks:'Dziękujemy za kawę! ☕ Dzięki Tobie mapa rośnie.', thx_h:'Dziękujemy za wsparcie!', thx_p:'Twoja kawa utrzymuje serwery i mapę dla wszystkich, którzy obserwują dzikie zwierzęta w mieście. Dzięki temu Tropami pozostaje darmowe.', thx_tag:'Wspierasz Tropami', thx_ok:'Wróć do mapy', thx_share:'Poleć Tropami znajomym', support_t:'Wesprzyj Tropami', support_p:'Robimy mapę po godzinach. Kawa pomaga utrzymać serwery i dodawać nowe funkcje.', support_btn:'Postaw kawę',
   b_rare_none:'', groups_h:'Grupy zwierząt',
 });
 Object.assign(STR.en, {
@@ -858,7 +868,7 @@ Object.assign(STR.en, {
   inst_t:'Install the app', inst_p:'Home-screen icon, full screen and notifications — no app store.', inst_btn:'Install', inst_bar:'Add Tropami to your home screen',
   inst_ios_t:'Add Tropami to your Home Screen', inst_ios_1:'Tap “Share” at the bottom of Safari', inst_ios_2:'Choose “Add to Home Screen”', inst_ios_3:'Open Tropami from the new icon — it works like an app',
   support_nudge:'Enjoying Tropami? Buy us a coffee',
-  support_thanks:'Thank you for the coffee! ☕ You help the map grow.', support_t:'Support Tropami', support_p:'We build the map after hours. A coffee helps keep the servers running and add new features.', support_btn:'Buy a coffee',
+  support_thanks:'Thank you for the coffee! ☕ You help the map grow.', thx_h:'Thank you for your support!', thx_p:'Your coffee keeps the servers and the map running for everyone who watches wildlife in their city — and keeps Tropami free.', thx_tag:'Tropami supporter', thx_ok:'Back to the map', thx_share:'Tell a friend about Tropami', support_t:'Support Tropami', support_p:'We build the map after hours. A coffee helps keep the servers running and add new features.', support_btn:'Buy a coffee',
   b_rare_none:'', groups_h:'Animal groups',
 });
 STR.de = {
@@ -1212,6 +1222,11 @@ STR.de = {
  "inst_ios_3": "Öffne Tropami über das neue Symbol — es funktioniert wie eine App",
  "support_nudge": "Gefällt dir Tropami? Spendier uns einen Kaffee",
  "support_thanks": "Danke für den Kaffee! ☕ Mit dir wächst die Karte.",
+ "thx_h": "Danke für deine Unterstützung!",
+ "thx_p": "Dein Kaffee hält die Server und die Karte am Laufen – für alle, die Wildtiere in ihrer Stadt beobachten. So bleibt Tropami kostenlos.",
+ "thx_tag": "Unterstützer:in von Tropami",
+ "thx_ok": "Zurück zur Karte",
+ "thx_share": "Tropami weiterempfehlen",
  "support_t": "Tropami unterstützen",
  "support_p": "Wir bauen die Karte nach Feierabend. Ein Kaffee hilft, die Server zu bezahlen und neue Funktionen zu bauen.",
  "support_btn": "Kaffee spendieren",
@@ -1568,6 +1583,11 @@ STR.it = {
  "inst_ios_3": "Apri Tropami dalla nuova icona — funziona come un’app",
  "support_nudge": "Ti piace Tropami? Offrici un caffè",
  "support_thanks": "Grazie per il caffè! ☕ Grazie a te la mappa cresce.",
+ "thx_h": "Grazie per il tuo sostegno!",
+ "thx_p": "Il tuo caffè tiene accesi i server e la mappa per tutti quelli che osservano gli animali selvatici in città. È così che Tropami resta gratuita.",
+ "thx_tag": "Sostenitore di Tropami",
+ "thx_ok": "Torna alla mappa",
+ "thx_share": "Consiglia Tropami a un amico",
  "support_t": "Sostieni Tropami",
  "support_p": "Costruiamo la mappa nel tempo libero. Un caffè aiuta a pagare i server e ad aggiungere nuove funzioni.",
  "support_btn": "Offri un caffè",
@@ -3056,6 +3076,27 @@ function reward(before, kind, extra = {}){
   requestAnimationFrame(step);
 }
 
+function thanksModal(){
+  LS.set('dk_supporter', localDay());
+  $('#mcard').innerHTML = `<div class="thx">
+    <div class="thx-ico" aria-hidden="true">☕</div>
+    <h2>${esc(t('thx_h'))}</h2>
+    <p>${esc(t('thx_p'))}</p>
+    <span class="tag">💚 ${esc(t('thx_tag'))}</span>
+    <button class="btn moss block" id="mOk">${esc(t('thx_ok'))}</button>
+    ${API.account().demo ? '' : `<button class="btn ghost block" id="mShare">${small(ICON.users, 18)} ${esc(t('thx_share'))}</button>`}</div>`;
+  $('#modal').hidden = false; $('#mOk').focus();
+  const close = () => { $('#modal').hidden = true; $('.thx-rain')?.remove(); };
+  $('#mOk').onclick = close;
+  if($('#mShare')) $('#mShare').onclick = () => { close(); AN.track('support_share', {}); invite('thanks'); };
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const rain = document.createElement('div'); rain.className = 'thx-rain';
+    const E = ['☕','🦊','🐾','🌿','🦔','🐿️','💚','🍂'];
+    rain.innerHTML = Array.from({ length:26 }, (_, i) => `<span style="left:${(i * 37) % 100}%;animation-duration:${2.4 + (i % 5) * .45}s;animation-delay:${(i % 7) * .18}s;--r:${(i % 2 ? '' : '-') + (120 + i * 13)}deg">${E[i % E.length]}</span>`).join('');
+    document.body.appendChild(rain); setTimeout(() => rain.remove(), 6500);
+  }
+}
+
 /* ---------- panele ---------- */
 function quizToday(){
   const day = localDay(), bank = QUIZ[LANG] || QUIZ.en, n = bank.length;
@@ -4242,7 +4283,7 @@ async function boot(){
   if(qp.get('thanks')){
     AN.track('support_paid', {});
     try{ history.replaceState(null, '', location.pathname); }catch(e){}
-    setTimeout(() => toast(t('support_thanks'), 'xp'), 900);
+    setTimeout(thanksModal, 700);
   }
   dailyCheckin();
   setTimeout(() => INST.nudge(), 9000);
