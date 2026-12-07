@@ -95,8 +95,6 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/dist"
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/dist/wildsy.apk"
           cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/dist/wildsy.aab"
-          # stara nazwa pliku — dla starych linków i kodów QR (tropami.com/…/latest/download/tropami.apk)
-          cp "$GITHUB_WORKSPACE/dist/wildsy.apk" "$GITHUB_WORKSPACE/dist/tropami.apk"
           ls -la "$GITHUB_WORKSPACE/dist"
 
       - name: Publish release
@@ -111,5 +109,5 @@ jobs:
             TITLE="Wildsy Android $V (test)"
             NOTES="Wersja testowa z kluczem tymczasowym — aktualizacja wymaga odinstalowania poprzedniej wersji. Test build with a temporary key — updating requires uninstalling the previous version."
           fi
-          gh release create "android-v$V" dist/wildsy.apk dist/wildsy.aab dist/tropami.apk \
+          gh release create "android-v$V" dist/wildsy.apk dist/wildsy.aab \
             --title "$TITLE" --notes "$NOTES" --latest
