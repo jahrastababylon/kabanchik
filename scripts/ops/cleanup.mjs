@@ -1,4 +1,4 @@
-// Tropami — usuwanie zdjęć testowych kont ze Storage (kubełek „photos”).
+// Wildsy — usuwanie zdjęć testowych kont ze Storage (kubełek „photos”).
 // Usuwa TYLKO pliki w folderach, których nazwa (= id autora) zaczyna się od author_prefixes z ops/cleanup.request.json.
 // Same obserwacje usuwa SQL (supabase_v11_rewards_moderation.sql, sekcja 0) — klucz service_role nie ma praw do tabel.
 import { readFileSync, appendFileSync } from 'node:fs';

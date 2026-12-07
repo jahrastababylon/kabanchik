@@ -1,5 +1,5 @@
 -- =====================================================================
--- Tropami — usunięcie danych testowych (uruchom po v10, przed promocją)
+-- Wildsy — usunięcie danych testowych (uruchom po v10, przed promocją)
 -- Usuwa WSZYSTKIE obserwacje zgłoszone w aplikacji (zostają tylko importowane z otwartych danych)
 -- wraz z potwierdzeniami, a także testowe statystyki i dzienniki push.
 -- Pseudonimy, konta i subskrypcje push zostają.

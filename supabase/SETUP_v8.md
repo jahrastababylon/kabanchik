@@ -21,15 +21,16 @@ Supabase → **Authentication → URL Configuration**
 - **Redirect URLs** → Add URL, по одному:
   - `https://tropami.com/app/**`
   - `https://jahrastababylon.github.io/kabanchik/app/**` (старый адрес — можно оставить)
-  - `com.tropami.app://auth`  ← возврат в Android-приложение
+  - `com.wildsy.app://auth`  ← возврат в Android-приложение
+  - `com.tropami.app://auth`  ← старые APK (до переименования), можно убрать позже
 
 ### 2.2 Google (10–15 минут, бесплатно)
-1. https://console.cloud.google.com → вверху выбор проекта → **New project** → «Tropami» → Create.
+1. https://console.cloud.google.com → вверху выбор проекта → **New project** → «Wildsy» → Create.
 2. Меню → **APIs & Services → OAuth consent screen** (может называться **Google Auth Platform**) → Get started:
-   App name `Tropami`, support email — свой, Audience — **External**, contact email — свой → Create.
+   App name `Wildsy`, support email — свой, Audience — **External**, contact email — свой → Create.
    В **Branding → Authorized domains** добавить `supabase.co`.
    В **Audience** нажать **Publish app** (иначе войти смогут только тестовые аккаунты). Для входа нужны только e-mail и имя — проверка Google не требуется.
-3. **Clients → Create client** → Application type **Web application**, имя `Tropami web`:
+3. **Clients → Create client** → Application type **Web application**, имя `Wildsy web`:
    - Authorized JavaScript origins: `https://tropami.com`
    - Authorized redirect URIs: `https://jxvjurltvjgcqxvhbfhx.supabase.co/auth/v1/callback`
    → Create → откроется окно с **Client ID** и **Client secret**.
@@ -44,12 +45,12 @@ Supabase → **Authentication → URL Configuration**
 1. **SMTP** (без него Supabase не даёт менять шаблоны писем): Brevo (бесплатно ~300 писем в день) →
    Senders/Domains (свой домен `tropami.com` с DNS-записями) → SMTP & API → Generate SMTP key.
    Supabase → **Authentication → Emails → SMTP Settings → Enable custom SMTP**:
-   Sender email = подтверждённый в Brevo адрес, Sender name `Tropami`, Host `smtp-relay.brevo.com`, Port `587`,
+   Sender email = подтверждённый в Brevo адрес, Sender name `Wildsy`, Host `smtp-relay.brevo.com`, Port `587`,
    Username = **Login** со страницы SMTP в Brevo, Password = SMTP-ключ.
 2. **Шаблоны** (Authentication → Emails → Templates) — в **Magic Link** и **Confirm signup**:
-   Subject: `Your Tropami code`
+   Subject: `Your Wildsy code`
    ```html
-   <h2 style="color:#2D5843">Tropami</h2>
+   <h2 style="color:#2D5843">Wildsy</h2>
    <p>Your sign-in code:</p>
    <p style="font-size:32px;font-weight:800;letter-spacing:6px;color:#14221A">{{ .Token }}</p>
    <p style="color:#55665B">The code is valid for one hour. If this wasn't you, just ignore this email.</p>
@@ -74,8 +75,8 @@ Supabase → **Authentication → URL Configuration**
 - **wyślij** — отправить по правилам (то же, что делает расписание каждый час).
 
 **Android-приложение (Firebase), по желанию:**
-1. https://console.firebase.google.com → Add project «Tropami» (Analytics можно выключить).
-2. Add app → Android → package name `com.tropami.app` → скачать `google-services.json`.
+1. https://console.firebase.google.com → Add project «Wildsy» (Analytics можно выключить).
+2. Add app → Android → package name `com.wildsy.app` → скачать `google-services.json`.
    Содержимое файла целиком → секрет `GOOGLE_SERVICES_JSON`.
 3. Project settings → Service accounts → Generate new private key → JSON.
    Содержимое целиком → секрет `FCM_SERVICE_ACCOUNT`.
@@ -153,6 +154,6 @@ SQL Editor → `supabase/supabase_v12_lang.sql` → Run. Без него при�
 
 1. SQL Editor → вставить `supabase_v13_analytics.sql` → Run. В результате внизу будет строка `admin_key` — это ключ к панели. Сохрани его в менеджере паролей, никуда не публикуй.
 2. Панель: https://tropami.com/admin.html → вставить ключ. Ключ хранится только в этом браузере. Без ключа функция возвращает ошибку, наружу ничего не видно; в панели только суммы, без данных людей.
-3. Свои телефоны и телефоны тестеров исключить из статистики: в приложении (и в APK, и в браузере) открыть Атлас, внизу 7 раз быстро нажать на номер версии «Tropami 1.9.x» и ввести ключ. Или открыть на устройстве `https://tropami.com/app/?team=КЛЮЧ` (ключ сразу удаляется из адреса). Рядом с версией появится «· team».
+3. Свои телефоны и телефоны тестеров исключить из статистики: в приложении (и в APK, и в браузере) открыть Атлас, внизу 7 раз быстро нажать на номер версии «Wildsy 1.9.x» и ввести ключ. Или открыть на устройстве `https://tropami.com/app/?team=КЛЮЧ` (ключ сразу удаляется из адреса). Рядом с версией появится «· team».
 4. Сайт tropami.com считает просмотры, скачивания APK и переходы в приложение — без cookies и без идентификатора. Ссылки в рекламе давай с `?src=` (например `tropami.com/?src=ig_story1`) — источник дойдёт и до приложения.
 5. Сменить ключ: `update app_settings set value = to_jsonb('новый-длинный-ключ'::text) where key = 'admin_key';`

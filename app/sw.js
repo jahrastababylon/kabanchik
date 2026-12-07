@@ -1,7 +1,7 @@
 // Service worker: aplikacja otwiera się szybko i działa przy słabym zasięgu,
 // a także odbiera powiadomienia push (przeglądarka, aplikacja z ekranu głównego, iPhone).
 // Kafelki mapy i dane z bazy zawsze idą z sieci.
-const CACHE = 'dk-shell-v24';
+const CACHE = 'dk-shell-v25';
 const SHELL = ['./', './index.html', './manifest-pl.webmanifest', './manifest-en.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
@@ -21,8 +21,8 @@ self.addEventListener('fetch', e => {
 // ---------- powiadomienia push ----------
 self.addEventListener('push', e => {
   let m = {};
-  try { m = e.data ? e.data.json() : {}; } catch (err) { m = { title: 'Tropami', body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(m.title || 'Tropami', {
+  try { m = e.data ? e.data.json() : {}; } catch (err) { m = { title: 'Wildsy', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(m.title || 'Wildsy', {
     body: m.body || '',
     icon: './icon-192.png',
     badge: './badge-96.png',

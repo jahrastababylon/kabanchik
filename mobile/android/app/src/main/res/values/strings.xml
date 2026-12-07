@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Tropami</string>
-    <string name="title_activity_main">Tropami</string>
-    <string name="package_name">com.tropami.app</string>
-    <string name="custom_url_scheme">com.tropami.app</string>
+    <string name="app_name">Wildsy</string>
+    <string name="title_activity_main">Wildsy</string>
+    <string name="package_name">com.wildsy.app</string>
+    <string name="custom_url_scheme">com.wildsy.app</string>
 </resources>

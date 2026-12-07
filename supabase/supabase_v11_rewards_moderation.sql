@@ -1,5 +1,5 @@
 -- =====================================================================
--- Tropami v11 — nowe nagrody, zaproszenia, ślady, podstawy moderacji zdjęć
+-- Wildsy v11 — nowe nagrody, zaproszenia, ślady, podstawy moderacji zdjęć
 -- Uruchom PO v10 (supabase_v10_open_data_xp.sql). Można uruchamiać wielokrotnie.
 --
 -- Punkty (XP), tak samo w aplikacji i w rankingu:

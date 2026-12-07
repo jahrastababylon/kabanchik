@@ -2,7 +2,7 @@
   "name": "tropami-mobile",
   "private": true,
   "version": "0.1.0",
-  "description": "Tropami — native wrappers (Android/iOS) for the Tropami web app",
+  "description": "Wildsy — native wrappers (Android/iOS) for the Wildsy web app",
   "scripts": {
     "sync": "cap sync"
   },

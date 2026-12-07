@@ -7,23 +7,23 @@
 <meta name="description" content="A map of wild animals in your city. Report sightings, collect XP and badges.">
 <meta property="og:url" content="https://tropami.com/app/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Tropami">
+<meta property="og:site_name" content="Wildsy">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pl_PL">
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:title" content="Tropami — a map of wild animals in your city">
+<meta property="og:title" content="Wildsy — a map of wild animals in your city">
 <meta property="og:description" content="Foxes, hedgehogs, squirrels, wild boars and birds — mark who you meet and see who lives next door. Join: +10 XP to start.">
 <meta property="og:image" content="https://tropami.com/assets/og-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tropami — a map of wild animals in your city">
+<meta property="og:image:alt" content="Wildsy — a map of wild animals in your city">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tropami — a map of wild animals in your city">
+<meta name="twitter:title" content="Wildsy — a map of wild animals in your city">
 <meta name="twitter:description" content="Mark who you meet in your city and see who lives next door.">
 <meta name="twitter:image" content="https://tropami.com/assets/og-en.jpg">
 <script>
-/* Manifest w języku użytkownika (opis aplikacji); nazwa zawsze „Tropami” */
+/* Manifest w języku użytkownika (opis aplikacji); nazwa zawsze „Wildsy” */
 (function(){
   var pl = false;
   try{ var s = JSON.parse(localStorage.getItem('dk_lang') || '"en"'); pl = s === 'pl' || (s === 'auto' && (navigator.languages || [navigator.language]).some(function(l){ return /^pl\b/i.test(l); })); }catch(e){}
@@ -33,10 +33,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tropami">
+<meta name="apple-mobile-web-app-title" content="Wildsy">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Tropami</title>
+<title>Wildsy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:wght@400..900&display=swap">
@@ -572,7 +572,7 @@ body.adding .tabbar, body.adding .float, body.adding .top .row2, body.adding .to
    KONFIGURACJA / CONFIGURATION
    ===================================================================== */
 const CONFIG = {
-  APP_NAME: 'Tropami',
+  APP_NAME: 'Wildsy',
   SUPABASE_URL: 'https://jxvjurltvjgcqxvhbfhx.supabase.co',
   SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp4dmp1cmx0dmpnY3F4dmhiZmh4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxMTM4OTUsImV4cCI6MjA5ODY4OTg5NX0.HycGM6xiG0HVwRl774d6KPwvZHXGD9RGt8Xy5qgPXxg',  // klucz publiczny z założenia; dane chroni RLS w bazie
   // Darmowy klucz CARTO, bez konta: https://carto.com/basemaps/apikey/ — odblokowuje style CARTO.
@@ -587,7 +587,7 @@ const CONFIG = {
   // Logowanie (opcjonalne). Google i Apple włączają się same, gdy są włączone w Supabase → Authentication → Providers.
   // E-mail z kodem: ustaw true dopiero po skonfigurowaniu SMTP w Supabase (supabase/SETUP_v8.md).
   AUTH_EMAIL: false,
-  AUTH_REDIRECT_APP: 'com.tropami.app://auth',
+  AUTH_REDIRECT_APP: 'com.wildsy.app://auth',   // przy starcie aplikacji nadpisywane identyfikatorem zainstalowanej aplikacji (stare APK: com.tropami.app)
   // Wsparcie (darowizny): link Stripe Payment Link. Pusty = przycisk ukryty.
   // W aplikacji z App Store przycisk jest zawsze ukryty (zasady Apple), w APK i w przeglądarce działa.
   SUPPORT_URL: 'https://buy.stripe.com/7sYaEY1cYeI77BT1bL8EM01',
@@ -595,7 +595,7 @@ const CONFIG = {
   // (urządzenia zespołu widzą wtedy reklamy testowe Google, żeby dało się sprawdzić działanie).
   ADMOB_REWARDED: '',
 };
-const APP_VERSION = '1.11.0';
+const APP_VERSION = '1.12.0';
 let DEMO = !CONFIG.SUPABASE_ANON_KEY || CONFIG.SUPABASE_ANON_KEY.startsWith('__');
 
 /* =====================================================================
@@ -791,10 +791,10 @@ Object.assign(STR.pl, {
   notif_h:'Powiadomienia', notif_l:'Przypomnienia', notif_p:'Seria dni, potwierdzenia Twoich obserwacji, nowe zwierzęta w okolicy. Najwyżej raz dziennie, 10:00–20:00.',
   notif_on:'Powiadomienia włączone', notif_off:'Powiadomienia wyłączone', notif_blocked:'Powiadomienia są zablokowane w ustawieniach przeglądarki lub telefonu. Odblokuj je tam i wróć.',
   notif_unsupported:'Ta przeglądarka nie obsługuje powiadomień.',
-  notif_ios:'Na iPhonie powiadomienia działają, gdy Tropami jest na ekranie początkowym: Safari → Udostępnij → „Do ekranu początkowego”, potem otwórz z ikony.',
-  notif_app_old:'Ta wersja aplikacji nie obsługuje jeszcze powiadomień. Pobierz nową wersję ze strony Tropami.', notif_fail:'Nie udało się włączyć powiadomień',
+  notif_ios:'Na iPhonie powiadomienia działają, gdy Wildsy jest na ekranie początkowym: Safari → Udostępnij → „Do ekranu początkowego”, potem otwórz z ikony.',
+  notif_app_old:'Ta wersja aplikacji nie obsługuje jeszcze powiadomień. Pobierz nową wersję ze strony Wildsy.', notif_fail:'Nie udało się włączyć powiadomień',
   n_streak:'Seria dni', n_confirm:'Potwierdzenia', n_nearby:'Nowe w okolicy', n_weekly:'Nowe wyzwania',
-  push_ask_t:'Przypominać Ci o Tropami?', push_ask_p:'Damy znać, gdy ktoś potwierdzi Twoją obserwację albo gdy seria będzie zagrożona. Najwyżej raz dziennie.',
+  push_ask_t:'Przypominać Ci o Wildsy?', push_ask_p:'Damy znać, gdy ktoś potwierdzi Twoją obserwację albo gdy seria będzie zagrożona. Najwyżej raz dziennie.',
   push_yes:'Tak, przypominaj', push_no:'Nie teraz', push_card:'Włącz przypomnienia o serii', ok:'OK',
   privacy_h:'Prywatność', stats_l:'Statystyki użycia', stats_p:'Pomagają nam zobaczyć, co działa w aplikacji. Nie sprzedajemy danych.',
 });
@@ -826,10 +826,10 @@ Object.assign(STR.en, {
   notif_h:'Notifications', notif_l:'Reminders', notif_p:'Day streak, confirmations of your sightings, new animals nearby. At most once a day, 10:00–20:00.',
   notif_on:'Notifications on', notif_off:'Notifications off', notif_blocked:'Notifications are blocked in your browser or phone settings. Unblock them there and come back.',
   notif_unsupported:'This browser does not support notifications.',
-  notif_ios:'On iPhone, notifications work when Tropami is on your Home Screen: Safari → Share → “Add to Home Screen”, then open it from the icon.',
-  notif_app_old:'This app version does not support notifications yet. Download the new version from the Tropami website.', notif_fail:'Could not turn on notifications',
+  notif_ios:'On iPhone, notifications work when Wildsy is on your Home Screen: Safari → Share → “Add to Home Screen”, then open it from the icon.',
+  notif_app_old:'This app version does not support notifications yet. Download the new version from the Wildsy website.', notif_fail:'Could not turn on notifications',
   n_streak:'Day streak', n_confirm:'Confirmations', n_nearby:'New nearby', n_weekly:'New quests',
-  push_ask_t:'Want reminders from Tropami?', push_ask_p:'We will let you know when someone confirms your sighting or your streak is about to end. At most once a day.',
+  push_ask_t:'Want reminders from Wildsy?', push_ask_p:'We will let you know when someone confirms your sighting or your streak is about to end. At most once a day.',
   push_yes:'Yes, remind me', push_no:'Not now', push_card:'Turn on streak reminders', ok:'OK',
   privacy_h:'Privacy', stats_l:'Usage statistics', stats_p:'They help us see what works in the app. We do not sell data.',
 });
@@ -844,7 +844,7 @@ Object.assign(STR.pl, {
   p_share:'Udostępnienie (raz dziennie)', p_invite:'Znajomy z Twojego zaproszenia zgłosi pierwszą obserwację', p_welcome:'Start z zaproszenia',
   quiz_h:'Zagadka dnia', quiz_ok:'Brawo!', quiz_bad:'Prawie!', quiz_done:'Nowa zagadka jutro', quiz_xp:'+{xp} XP',
   inv_h:'Zaproś znajomych', inv_p:'+{xp} XP za każdą osobę, która przyjdzie z Twojego linku i zgłosi pierwszą obserwację. Ona dostaje +10 XP na start.',
-  inv_btn:'Wyślij zaproszenie', inv_stat:'Zaproszeni: {n} · z obserwacją: {ok}', inv_text:'Zbieram dzikie zwierzęta w mieście na mapie Tropami. Dołącz — dostaniesz +10 XP na start:',
+  inv_btn:'Wyślij zaproszenie', inv_stat:'Zaproszeni: {n} · z obserwacją: {ok}', inv_text:'Zbieram dzikie zwierzęta w mieście na mapie Wildsy. Dołącz — dostaniesz +10 XP na start:',
   inv_copied:'Link skopiowany', ref_welcome:'Witaj! Przyszedłeś z zaproszenia — +10 XP na start',
   share_btn:'Pochwal się', share_btn_xp:'Pochwal się · +5 XP', share_done:'+5 XP za udostępnienie', share_story_cta:'Widzisz dzikie zwierzęta w mieście?', share_story_cta2:'Dodaj je na mapę',
   share_seen_by:'zgłasza', share_code:'kod', share_save:'Zapisz obrazek', share_copy:'Skopiuj link', share_hold:'Przytrzymaj obrazek, żeby go zapisać albo wysłać.',
@@ -854,11 +854,11 @@ Object.assign(STR.pl, {
   share_prep:'Przygotowuję obrazek…', share_h:'Udostępnij', share_more:'Więcej', share_save_s:'Zapisz', share_copy_s:'Link', share_saved:'Obrazek zapisany',
   share_note:'Za udostępnienie: +5 XP raz dziennie.', share_pick:'Wybierz {net} z listy aplikacji',
   share_ig_desk:'Instagram nie pozwala publikować z komputera — zapisaliśmy obrazek. Wyślij go na telefon i dodaj w Instagramie.',
-  share_tags:'#Tropami #DzikieWMieście', sh_sighting:'Spotkanie w mieście: {x} 🐾 Dodaj swoje obserwacje na mapie Tropami (+10 XP na start):',
-  inst_t:'Zainstaluj aplikację', inst_p:'Ikona na ekranie, pełny ekran i powiadomienia — bez sklepu.', inst_btn:'Zainstaluj', inst_bar:'Dodaj Tropami do ekranu głównego',
-  inst_ios_t:'Dodaj Tropami do ekranu', inst_ios_1:'Stuknij „Udostępnij” na dole Safari', inst_ios_2:'Wybierz „Do ekranu początkowego”', inst_ios_3:'Otwieraj Tropami z nowej ikony — działa jak aplikacja',
-  support_nudge:'Podoba Ci się Tropami? Wesprzyj projekt', iap_small:'Mała pomoc', iap_medium:'Duża pomoc', iap_large:'Mecenas', iap_pending:'Płatność w toku — podziękujemy, gdy się zakończy.', iap_error:'Płatność się nie udała. Spróbuj ponownie.', website:'Strona', ad_btn:'Obejrzyj krótką reklamę — wesprzyj za darmo', ad_left:'Dziś zostało:', ad_limit_short:'Na dziś wystarczy — dziękujemy!', ad_limit:'Na dziś wystarczy — dziękujemy! Wróć jutro.', ad_loading:'Ładuję reklamę…', ad_unavailable:'Brak reklamy w tej chwili. Spróbuj później.', ad_thanks:'Dziękujemy! 💚 Właśnie wsparłeś Tropami.', ad_privacy:'Ustawienia prywatności reklam',
-  support_thanks:'Dziękujemy za wsparcie! Dzięki Tobie mapa rośnie.', thx_h:'Dziękujemy za wsparcie!', thx_p:'Twoje wsparcie utrzymuje serwery i mapę dla wszystkich, którzy obserwują dzikie zwierzęta w mieście. Dzięki temu Tropami pozostaje darmowe.', thx_tag:'Wspierasz Tropami', thx_ok:'Wróć do mapy', thx_share:'Poleć Tropami znajomym', support_t:'Wesprzyj Tropami', support_p:'Robimy mapę po godzinach. Każde wsparcie pomaga utrzymać serwery i dodawać nowe funkcje.', support_btn:'Wesprzyj',
+  share_tags:'#Wildsy #DzikieWMieście', sh_sighting:'Spotkanie w mieście: {x} 🐾 Dodaj swoje obserwacje na mapie Wildsy (+10 XP na start):',
+  inst_t:'Zainstaluj aplikację', inst_p:'Ikona na ekranie, pełny ekran i powiadomienia — bez sklepu.', inst_btn:'Zainstaluj', inst_bar:'Dodaj Wildsy do ekranu głównego',
+  inst_ios_t:'Dodaj Wildsy do ekranu', inst_ios_1:'Stuknij „Udostępnij” na dole Safari', inst_ios_2:'Wybierz „Do ekranu początkowego”', inst_ios_3:'Otwieraj Wildsy z nowej ikony — działa jak aplikacja',
+  support_nudge:'Podoba Ci się Wildsy? Wesprzyj projekt', iap_small:'Mała pomoc', iap_medium:'Duża pomoc', iap_large:'Mecenas', iap_pending:'Płatność w toku — podziękujemy, gdy się zakończy.', iap_error:'Płatność się nie udała. Spróbuj ponownie.', website:'Strona', ad_btn:'Obejrzyj krótką reklamę — wesprzyj za darmo', ad_left:'Dziś zostało:', ad_limit_short:'Na dziś wystarczy — dziękujemy!', ad_limit:'Na dziś wystarczy — dziękujemy! Wróć jutro.', ad_loading:'Ładuję reklamę…', ad_unavailable:'Brak reklamy w tej chwili. Spróbuj później.', ad_thanks:'Dziękujemy! 💚 Właśnie wsparłeś Wildsy.', ad_privacy:'Ustawienia prywatności reklam',
+  support_thanks:'Dziękujemy za wsparcie! Dzięki Tobie mapa rośnie.', thx_h:'Dziękujemy za wsparcie!', thx_p:'Twoje wsparcie utrzymuje serwery i mapę dla wszystkich, którzy obserwują dzikie zwierzęta w mieście. Dzięki temu Wildsy pozostaje darmowe.', thx_tag:'Wspierasz Wildsy', thx_ok:'Wróć do mapy', thx_share:'Poleć Wildsy znajomym', support_t:'Wesprzyj Wildsy', support_p:'Robimy mapę po godzinach. Każde wsparcie pomaga utrzymać serwery i dodawać nowe funkcje.', support_btn:'Wesprzyj',
   b_rare_none:'', groups_h:'Grupy zwierząt',
 });
 Object.assign(STR.en, {
@@ -871,7 +871,7 @@ Object.assign(STR.en, {
   p_share:'Sharing (once a day)', p_invite:'A friend you invited reports their first sighting', p_welcome:'Joining with an invite',
   quiz_h:'Daily quiz', quiz_ok:'Well done!', quiz_bad:'Almost!', quiz_done:'New question tomorrow', quiz_xp:'+{xp} XP',
   inv_h:'Invite friends', inv_p:'+{xp} XP for every person who joins with your link and reports their first sighting. They get +10 XP to start.',
-  inv_btn:'Send an invite', inv_stat:'Invited: {n} · with a sighting: {ok}', inv_text:'I am mapping wild animals in the city with Tropami. Join me — you get +10 XP to start:',
+  inv_btn:'Send an invite', inv_stat:'Invited: {n} · with a sighting: {ok}', inv_text:'I am mapping wild animals in the city with Wildsy. Join me — you get +10 XP to start:',
   inv_copied:'Link copied', ref_welcome:'Welcome! You joined with an invite — +10 XP to start',
   share_btn:'Show it off', share_btn_xp:'Show it off · +5 XP', share_done:'+5 XP for sharing', share_story_cta:'Spot wild animals in the city?', share_story_cta2:'Put them on the map',
   share_seen_by:'spotted by', share_code:'code', share_save:'Save image', share_copy:'Copy link', share_hold:'Press and hold the image to save or send it.',
@@ -881,11 +881,11 @@ Object.assign(STR.en, {
   share_prep:'Preparing the image…', share_h:'Share', share_more:'More', share_save_s:'Save', share_copy_s:'Link', share_saved:'Image saved',
   share_note:'Sharing earns +5 XP once a day.', share_pick:'Choose {net} from the app list',
   share_ig_desk:'Instagram does not allow posting from a computer — we saved the image. Send it to your phone and add it in Instagram.',
-  share_tags:'#Tropami #UrbanWildlife', sh_sighting:'City wildlife encounter: {x} 🐾 Add yours to the Tropami map (+10 XP to start):',
-  inst_t:'Install the app', inst_p:'Home-screen icon, full screen and notifications — no app store.', inst_btn:'Install', inst_bar:'Add Tropami to your home screen',
-  inst_ios_t:'Add Tropami to your Home Screen', inst_ios_1:'Tap “Share” at the bottom of Safari', inst_ios_2:'Choose “Add to Home Screen”', inst_ios_3:'Open Tropami from the new icon — it works like an app',
-  support_nudge:'Enjoying Tropami? Support the project', iap_small:'Small boost', iap_medium:'Big boost', iap_large:'Patron', iap_pending:'Payment pending — we will thank you once it goes through.', iap_error:'The payment did not go through. Please try again.', website:'Website', ad_btn:'Watch a short ad — support us for free', ad_left:'Left today:', ad_limit_short:'That is all for today — thank you!', ad_limit:'That is all for today — thank you! Come back tomorrow.', ad_loading:'Loading the ad…', ad_unavailable:'No ad available right now. Please try later.', ad_thanks:'Thank you! 💚 You just supported Tropami.', ad_privacy:'Ad privacy settings',
-  support_thanks:'Thank you for your support! You help the map grow.', thx_h:'Thank you for your support!', thx_p:'Your support keeps the servers and the map running for everyone who watches wildlife in their city — and keeps Tropami free.', thx_tag:'Tropami supporter', thx_ok:'Back to the map', thx_share:'Tell a friend about Tropami', support_t:'Support Tropami', support_p:'We build the map after hours. Every contribution helps keep the servers running and add new features.', support_btn:'Support',
+  share_tags:'#Wildsy #UrbanWildlife', sh_sighting:'City wildlife encounter: {x} 🐾 Add yours to the Wildsy map (+10 XP to start):',
+  inst_t:'Install the app', inst_p:'Home-screen icon, full screen and notifications — no app store.', inst_btn:'Install', inst_bar:'Add Wildsy to your home screen',
+  inst_ios_t:'Add Wildsy to your Home Screen', inst_ios_1:'Tap “Share” at the bottom of Safari', inst_ios_2:'Choose “Add to Home Screen”', inst_ios_3:'Open Wildsy from the new icon — it works like an app',
+  support_nudge:'Enjoying Wildsy? Support the project', iap_small:'Small boost', iap_medium:'Big boost', iap_large:'Patron', iap_pending:'Payment pending — we will thank you once it goes through.', iap_error:'The payment did not go through. Please try again.', website:'Website', ad_btn:'Watch a short ad — support us for free', ad_left:'Left today:', ad_limit_short:'That is all for today — thank you!', ad_limit:'That is all for today — thank you! Come back tomorrow.', ad_loading:'Loading the ad…', ad_unavailable:'No ad available right now. Please try later.', ad_thanks:'Thank you! 💚 You just supported Wildsy.', ad_privacy:'Ad privacy settings',
+  support_thanks:'Thank you for your support! You help the map grow.', thx_h:'Thank you for your support!', thx_p:'Your support keeps the servers and the map running for everyone who watches wildlife in their city — and keeps Wildsy free.', thx_tag:'Wildsy supporter', thx_ok:'Back to the map', thx_share:'Tell a friend about Wildsy', support_t:'Support Wildsy', support_p:'We build the map after hours. Every contribution helps keep the servers running and add new features.', support_btn:'Support',
   b_rare_none:'', groups_h:'Animal groups',
 });
 STR.de = {
@@ -1154,14 +1154,14 @@ STR.de = {
  "notif_off": "Benachrichtigungen aus",
  "notif_blocked": "Benachrichtigungen sind in den Browser- oder Handyeinstellungen blockiert. Gib sie dort frei und komm zurück.",
  "notif_unsupported": "Dieser Browser unterstützt keine Benachrichtigungen.",
- "notif_ios": "Auf dem iPhone funktionieren Benachrichtigungen, wenn Tropami auf dem Home-Bildschirm ist: Safari → Teilen → „Zum Home-Bildschirm“, dann über das Symbol öffnen.",
- "notif_app_old": "Diese App-Version unterstützt noch keine Benachrichtigungen. Lade die neue Version von der Tropami-Website herunter.",
+ "notif_ios": "Auf dem iPhone funktionieren Benachrichtigungen, wenn Wildsy auf dem Home-Bildschirm ist: Safari → Teilen → „Zum Home-Bildschirm“, dann über das Symbol öffnen.",
+ "notif_app_old": "Diese App-Version unterstützt noch keine Benachrichtigungen. Lade die neue Version von der Wildsy-Website herunter.",
  "notif_fail": "Benachrichtigungen konnten nicht eingeschaltet werden",
  "n_streak": "Tagesserie",
  "n_confirm": "Bestätigungen",
  "n_nearby": "Neu in der Nähe",
  "n_weekly": "Neue Aufgaben",
- "push_ask_t": "Möchtest du Erinnerungen von Tropami?",
+ "push_ask_t": "Möchtest du Erinnerungen von Wildsy?",
  "push_ask_p": "Wir sagen dir Bescheid, wenn jemand deine Sichtung bestätigt oder deine Serie bald endet. Höchstens einmal am Tag.",
  "push_yes": "Ja, erinnere mich",
  "push_no": "Jetzt nicht",
@@ -1197,7 +1197,7 @@ STR.de = {
  "inv_p": "+{xp} XP für jede Person, die über deinen Link kommt und ihre erste Sichtung meldet. Sie bekommt +10 XP zum Start.",
  "inv_btn": "Einladung senden",
  "inv_stat": "Eingeladen: {n} · mit Sichtung: {ok}",
- "inv_text": "Ich kartiere wilde Tiere in der Stadt mit Tropami. Mach mit — du bekommst +10 XP zum Start:",
+ "inv_text": "Ich kartiere wilde Tiere in der Stadt mit Wildsy. Mach mit — du bekommst +10 XP zum Start:",
  "inv_copied": "Link kopiert",
  "ref_welcome": "Willkommen! Du bist über eine Einladung gekommen — +10 XP zum Start",
  "share_btn": "Zeig es her",
@@ -1227,17 +1227,17 @@ STR.de = {
  "share_note": "Teilen bringt einmal am Tag +5 XP.",
  "share_pick": "Wähle {net} aus der App-Liste",
  "share_ig_desk": "Instagram erlaubt kein Posten vom Computer — wir haben das Bild gespeichert. Schick es an dein Handy und füge es in Instagram hinzu.",
- "share_tags": "#Tropami #WildtiereInDerStadt",
- "sh_sighting": "Wildtier-Begegnung in der Stadt: {x} 🐾 Trag deine auf der Tropami-Karte ein (+10 XP zum Start):",
+ "share_tags": "#Wildsy #WildtiereInDerStadt",
+ "sh_sighting": "Wildtier-Begegnung in der Stadt: {x} 🐾 Trag deine auf der Wildsy-Karte ein (+10 XP zum Start):",
  "inst_t": "App installieren",
  "inst_p": "Symbol auf dem Startbildschirm, Vollbild und Benachrichtigungen — ohne App-Store.",
  "inst_btn": "Installieren",
- "inst_bar": "Tropami zum Startbildschirm hinzufügen",
- "inst_ios_t": "Tropami zum Home-Bildschirm hinzufügen",
+ "inst_bar": "Wildsy zum Startbildschirm hinzufügen",
+ "inst_ios_t": "Wildsy zum Home-Bildschirm hinzufügen",
  "inst_ios_1": "Tippe unten in Safari auf „Teilen“",
  "inst_ios_2": "Wähle „Zum Home-Bildschirm“",
- "inst_ios_3": "Öffne Tropami über das neue Symbol — es funktioniert wie eine App",
- "support_nudge": "Gefällt dir Tropami? Unterstütze das Projekt",
+ "inst_ios_3": "Öffne Wildsy über das neue Symbol — es funktioniert wie eine App",
+ "support_nudge": "Gefällt dir Wildsy? Unterstütze das Projekt",
  "iap_small": "Kleiner Schub",
  "iap_medium": "Großer Schub",
  "iap_large": "Mäzen",
@@ -1250,15 +1250,15 @@ STR.de = {
  "ad_limit": "Für heute reicht es – danke! Komm morgen wieder.",
  "ad_loading": "Werbung wird geladen…",
  "ad_unavailable": "Gerade keine Werbung verfügbar. Versuch es später.",
- "ad_thanks": "Danke! 💚 Du hast Tropami gerade unterstützt.",
+ "ad_thanks": "Danke! 💚 Du hast Wildsy gerade unterstützt.",
  "ad_privacy": "Datenschutzeinstellungen für Werbung",
  "support_thanks": "Danke für deine Unterstützung! Mit dir wächst die Karte.",
  "thx_h": "Danke für deine Unterstützung!",
- "thx_p": "Deine Unterstützung hält die Server und die Karte am Laufen – für alle, die Wildtiere in ihrer Stadt beobachten. So bleibt Tropami kostenlos.",
- "thx_tag": "Unterstützer:in von Tropami",
+ "thx_p": "Deine Unterstützung hält die Server und die Karte am Laufen – für alle, die Wildtiere in ihrer Stadt beobachten. So bleibt Wildsy kostenlos.",
+ "thx_tag": "Unterstützer:in von Wildsy",
  "thx_ok": "Zurück zur Karte",
- "thx_share": "Tropami weiterempfehlen",
- "support_t": "Tropami unterstützen",
+ "thx_share": "Wildsy weiterempfehlen",
+ "support_t": "Wildsy unterstützen",
  "support_p": "Wir bauen die Karte nach Feierabend. Jeder Beitrag hilft, die Server zu bezahlen und neue Funktionen zu bauen.",
  "support_btn": "Unterstützen",
  "groups_h": "Tiergruppen"
@@ -1529,14 +1529,14 @@ STR.it = {
  "notif_off": "Notifiche disattivate",
  "notif_blocked": "Le notifiche sono bloccate nelle impostazioni del browser o del telefono. Sbloccale lì e torna qui.",
  "notif_unsupported": "Questo browser non supporta le notifiche.",
- "notif_ios": "Su iPhone le notifiche funzionano quando Tropami è nella schermata Home: Safari → Condividi → “Aggiungi alla schermata Home”, poi aprila dall’icona.",
- "notif_app_old": "Questa versione dell’app non supporta ancora le notifiche. Scarica la nuova versione dal sito di Tropami.",
+ "notif_ios": "Su iPhone le notifiche funzionano quando Wildsy è nella schermata Home: Safari → Condividi → “Aggiungi alla schermata Home”, poi aprila dall’icona.",
+ "notif_app_old": "Questa versione dell’app non supporta ancora le notifiche. Scarica la nuova versione dal sito di Wildsy.",
  "notif_fail": "Impossibile attivare le notifiche",
  "n_streak": "Serie di giorni",
  "n_confirm": "Conferme",
  "n_nearby": "Novità nei dintorni",
  "n_weekly": "Nuove sfide",
- "push_ask_t": "Vuoi i promemoria di Tropami?",
+ "push_ask_t": "Vuoi i promemoria di Wildsy?",
  "push_ask_p": "Ti avviseremo quando qualcuno conferma il tuo avvistamento o la tua serie sta per finire. Al massimo una volta al giorno.",
  "push_yes": "Sì, ricordamelo",
  "push_no": "Non ora",
@@ -1572,7 +1572,7 @@ STR.it = {
  "inv_p": "+{xp} XP per ogni persona che arriva con il tuo link e segnala il suo primo avvistamento. Lei riceve +10 XP per iniziare.",
  "inv_btn": "Invia un invito",
  "inv_stat": "Invitati: {n} · con un avvistamento: {ok}",
- "inv_text": "Sto mappando gli animali selvatici in città con Tropami. Unisciti — ricevi +10 XP per iniziare:",
+ "inv_text": "Sto mappando gli animali selvatici in città con Wildsy. Unisciti — ricevi +10 XP per iniziare:",
  "inv_copied": "Link copiato",
  "ref_welcome": "Benvenuto! Sei arrivato con un invito — +10 XP per iniziare",
  "share_btn": "Mostralo",
@@ -1602,17 +1602,17 @@ STR.it = {
  "share_note": "Condividere vale +5 XP una volta al giorno.",
  "share_pick": "Scegli {net} dall’elenco delle app",
  "share_ig_desk": "Instagram non permette di pubblicare dal computer — abbiamo salvato l’immagine. Inviala al telefono e aggiungila su Instagram.",
- "share_tags": "#Tropami #FaunaUrbana",
- "sh_sighting": "Incontro selvatico in città: {x} 🐾 Aggiungi i tuoi sulla mappa di Tropami (+10 XP per iniziare):",
+ "share_tags": "#Wildsy #FaunaUrbana",
+ "sh_sighting": "Incontro selvatico in città: {x} 🐾 Aggiungi i tuoi sulla mappa di Wildsy (+10 XP per iniziare):",
  "inst_t": "Installa l’app",
  "inst_p": "Icona nella schermata Home, schermo intero e notifiche — senza app store.",
  "inst_btn": "Installa",
- "inst_bar": "Aggiungi Tropami alla schermata Home",
- "inst_ios_t": "Aggiungi Tropami alla schermata Home",
+ "inst_bar": "Aggiungi Wildsy alla schermata Home",
+ "inst_ios_t": "Aggiungi Wildsy alla schermata Home",
  "inst_ios_1": "Tocca «Condividi» in fondo a Safari",
  "inst_ios_2": "Scegli «Aggiungi alla schermata Home»",
- "inst_ios_3": "Apri Tropami dalla nuova icona — funziona come un’app",
- "support_nudge": "Ti piace Tropami? Sostieni il progetto",
+ "inst_ios_3": "Apri Wildsy dalla nuova icona — funziona come un’app",
+ "support_nudge": "Ti piace Wildsy? Sostieni il progetto",
  "iap_small": "Piccola spinta",
  "iap_medium": "Grande spinta",
  "iap_large": "Mecenate",
@@ -1625,15 +1625,15 @@ STR.it = {
  "ad_limit": "Per oggi basta — grazie! Torna domani.",
  "ad_loading": "Carico la pubblicità…",
  "ad_unavailable": "Nessuna pubblicità al momento. Riprova più tardi.",
- "ad_thanks": "Grazie! 💚 Hai appena sostenuto Tropami.",
+ "ad_thanks": "Grazie! 💚 Hai appena sostenuto Wildsy.",
  "ad_privacy": "Impostazioni privacy della pubblicità",
  "support_thanks": "Grazie per il tuo sostegno! Grazie a te la mappa cresce.",
  "thx_h": "Grazie per il tuo sostegno!",
- "thx_p": "Il tuo sostegno tiene accesi i server e la mappa per tutti quelli che osservano gli animali selvatici in città. È così che Tropami resta gratuita.",
- "thx_tag": "Sostenitore di Tropami",
+ "thx_p": "Il tuo sostegno tiene accesi i server e la mappa per tutti quelli che osservano gli animali selvatici in città. È così che Wildsy resta gratuita.",
+ "thx_tag": "Sostenitore di Wildsy",
  "thx_ok": "Torna alla mappa",
- "thx_share": "Consiglia Tropami a un amico",
- "support_t": "Sostieni Tropami",
+ "thx_share": "Consiglia Wildsy a un amico",
+ "support_t": "Sostieni Wildsy",
  "support_p": "Costruiamo la mappa nel tempo libero. Ogni contributo aiuta a pagare i server e ad aggiungere nuove funzioni.",
  "support_btn": "Sostieni",
  "groups_h": "Gruppi di animali"
@@ -1647,7 +1647,7 @@ const QUIZ_DE = [
   ['Welcher Vogel erkennt sich im Spiegel?', ['Die Elster','Die Taube','Der Spatz'], 0, 'Die Elster hat als erstes Nicht-Säugetier den Spiegeltest bestanden — einer der klügsten Vögel überhaupt.'],
   ['Welcher Vogel kann bis zu 10 Monate in der Luft bleiben, ohne zu landen?', ['Der Mauersegler','Die Rauchschwalbe','Die Möwe'], 0, 'Mauersegler fressen, trinken und schlafen im Flug. Sie landen fast nur am Nest.'],
   ['Woran erkennst du, dass in der Nähe ein Biber lebt?', ['Bäume, wie ein Bleistift angenagt','Erdhaufen auf dem Rasen','Ausgetretene Pfade im Schnee'], 0, 'Ein Biber nagt Bäume so an, dass der Stumpf wie ein gespitzter Bleistift aussieht.'],
-  ['Morgens sieht ein Rasen aus wie umgepflügt. Wer war das?', ['Wildschweine auf der Suche nach Engerlingen','Ein Maulwurf','Ein Igel'], 0, 'Das ist ein Wühlplatz — Wildschweine drehen die Grasnarbe um, um Larven und Wurzeln zu finden. Melde ihn in Tropami als Spuren!'],
+  ['Morgens sieht ein Rasen aus wie umgepflügt. Wer war das?', ['Wildschweine auf der Suche nach Engerlingen','Ein Maulwurf','Ein Igel'], 0, 'Das ist ein Wühlplatz — Wildschweine drehen die Grasnarbe um, um Larven und Wurzeln zu finden. Melde ihn in Wildsy als Spuren!'],
   ['Wer ruft nachts „huu-hu-huuu“?', ['Der Waldkauz','Der Kolkrabe','Der Specht'], 0, 'Der Waldkauz ist die häufigste Eule in Städten — er lebt in Parks und auf alten Friedhöfen.'],
   ['Du findest ein einzelnes Rehkitz im Gras. Was tust du?', ['Weggehen und es nicht anfassen','Es zum Tierarzt bringen','Es streicheln, damit es sich beruhigt'], 0, 'Die Mutter versteckt das Kitz und kommt zum Säugen zurück. Menschengeruch kann dazu führen, dass sie es verlässt.'],
   ['Ein junger Vogel mit Federn hüpft am Boden und kann nicht fliegen. Was tust du?', ['Ihn lassen — die Eltern sind nah','Ihn mit nach Hause nehmen','Ihn mit Gewalt zurück ins Nest setzen'], 0, 'Das ist ein Ästling, der fliegen lernt, und die Eltern füttern ihn noch. Hilf, indem du Katzen und Hunde fernhältst.'],
@@ -1689,7 +1689,7 @@ const QUIZ_IT = [
   ['Quale uccello si riconosce allo specchio?', ['La gazza','Il piccione','Il passero'], 0, 'La gazza è stato il primo non mammifero a superare il test dello specchio — uno degli uccelli più intelligenti.'],
   ['Quale uccello può restare in volo fino a 10 mesi senza posarsi?', ['Il rondone','La rondine','Il gabbiano'], 0, 'I rondoni mangiano, bevono e dormono in volo. Si posano quasi solo al nido.'],
   ['Come capisci che nei dintorni vive un castoro?', ['Alberi rosicchiati come una matita','Mucchietti di terra sul prato','Sentieri battuti nella neve'], 0, 'Il castoro rosicchia gli alberi così che il ceppo sembra una matita temperata.'],
-  ['Al mattino un prato sembra arato. Chi è stato?', ['Cinghiali in cerca di larve','Una talpa','Un riccio'], 0, 'È un’arata — i cinghiali rivoltano la cotica erbosa per trovare larve e radici. Segnalala su Tropami come tracce!'],
+  ['Al mattino un prato sembra arato. Chi è stato?', ['Cinghiali in cerca di larve','Una talpa','Un riccio'], 0, 'È un’arata — i cinghiali rivoltano la cotica erbosa per trovare larve e radici. Segnalala su Wildsy come tracce!'],
   ['Chi chiama di notte con un lungo «uhuuu» tremolante?', ['L’allocco','Il corvo imperiale','Il picchio'], 0, 'L’allocco è il gufo più comune in città — vive nei parchi e nei vecchi cimiteri.'],
   ['Trovi un piccolo di capriolo da solo nell’erba. Che cosa fai?', ['Mi allontano e non lo tocco','Lo porto dal veterinario','Lo accarezzo per calmarlo'], 0, 'La madre nasconde il piccolo e torna ad allattarlo. L’odore umano può farglielo abbandonare.'],
   ['Un giovane uccello già piumato saltella a terra e non sa volare. Che cosa fai?', ['Lo lascio — i genitori sono vicini','Lo porto a casa','Lo rimetto a forza nel nido'], 0, 'È un giovane che sta imparando a volare e i genitori lo nutrono ancora. Aiuta tenendo lontani cani e gatti.'],
@@ -1744,8 +1744,8 @@ const I18N_X = {
     perks:[['Spurensucher-Karte','Ein Bild mit deinen Werten zum Teilen'],['Goldene Nadel','Deine Sichtungen bekommen auf der Karte einen goldenen Rahmen'],['Zertifikat mit Namen','Für Schule, Lebenslauf oder Ehrenamt'],['Platz im Bericht','Dein Spitzname im Dank des Berichts für die Stadt']],
     plural:{ day:['Tag','Tage'], sighting:['Sichtung','Sichtungen'], species:['Art','Arten'] },
     locale:'de-DE',
-    cert:{ title:'Wildtier-Beobachtungszertifikat', to:'verliehen an', level:'Level: ', with:' mit Tropami', subtitle:'Karte der Wildtiere in der Stadt',
-           line:(n, nw, s, sw, d, dw) => `für ${n} ${nw} von Wildtieren und ${s} ${sw} in ${d} ${dw} mit Tropami` },
+    cert:{ title:'Wildtier-Beobachtungszertifikat', to:'verliehen an', level:'Level: ', with:' mit Wildsy', subtitle:'Karte der Wildtiere in der Stadt',
+           line:(n, nw, s, sw, d, dw) => `für ${n} ${nw} von Wildtieren und ${s} ${sw} in ${d} ${dw} mit Wildsy` },
     ui:{ perday:'Tag', every7:'alle 7 Tage', inN:'noch', tracker:'Spurensucher #' },
     badges:{
       first:['Erste Spur','Deine erste Sichtung'], ten:['Feldnotizbuch','10 Sichtungen'], fifty:['Naturtagebuch','50 Sichtungen'],
@@ -1782,8 +1782,8 @@ const I18N_X = {
     perks:[['Carta dell’esploratore','Un’immagine con i tuoi risultati da condividere'],['Segnaposto dorato','I tuoi avvistamenti hanno una cornice dorata sulla mappa'],['Attestato con il tuo nome','Per la scuola, il curriculum o il volontariato'],['Posto nel rapporto','Il tuo soprannome nei ringraziamenti del rapporto per la città']],
     plural:{ day:['giorno','giorni'], sighting:['avvistamento','avvistamenti'], species:['specie','specie'] },
     locale:'it-IT',
-    cert:{ title:'Attestato di osservatore della fauna', to:'conferito a', level:'Livello: ', with:' con Tropami', subtitle:'mappa degli animali selvatici in città',
-           line:(n, nw, s, sw, d, dw) => `per ${n} ${nw} di animali selvatici e ${s} ${sw} in ${d} ${dw} con Tropami` },
+    cert:{ title:'Attestato di osservatore della fauna', to:'conferito a', level:'Livello: ', with:' con Wildsy', subtitle:'mappa degli animali selvatici in città',
+           line:(n, nw, s, sw, d, dw) => `per ${n} ${nw} di animali selvatici e ${s} ${sw} in ${d} ${dw} con Wildsy` },
     ui:{ perday:'giorno', every7:'ogni 7 giorni', inN:'ancora', tracker:'Esploratore #' },
     badges:{
       first:['Prima traccia','Il tuo primo avvistamento'], ten:['Taccuino da campo','10 avvistamenti'], fifty:['Diario del naturalista','50 avvistamenti'],
@@ -1985,7 +1985,7 @@ const QUIZ = {
     ['Który ptak rozpoznaje się w lustrze?', ['Sroka','Gołąb','Wróbel'], 0, 'Sroka jako pierwszy niessak zdała „test lustra” — to jeden z najbystrzejszych ptaków.'],
     ['Który ptak potrafi spędzić w powietrzu nawet 10 miesięcy bez lądowania?', ['Jerzyk','Jaskółka dymówka','Mewa'], 0, 'Jerzyki jedzą, piją i śpią w locie. Lądują głównie przy gnieździe.'],
     ['Po czym poznasz, że w pobliżu żyje bóbr?', ['Drzewa ścięte „w ołówek”','Kopczyki ziemi na trawniku','Wydeptane ścieżki w śniegu'], 0, 'Bóbr ścina drzewa zębami tak, że pień wygląda jak zatemperowany ołówek.'],
-    ['Trawnik rano wygląda, jakby ktoś go przeorał. Kto to zrobił?', ['Dziki szukające pędraków','Kret','Jeż'], 0, 'To ryjowisko — dziki odwracają darń w poszukiwaniu larw i korzeni. Zgłoś je w Tropami jako ślady!'],
+    ['Trawnik rano wygląda, jakby ktoś go przeorał. Kto to zrobił?', ['Dziki szukające pędraków','Kret','Jeż'], 0, 'To ryjowisko — dziki odwracają darń w poszukiwaniu larw i korzeni. Zgłoś je w Wildsy jako ślady!'],
     ['Kto nocą woła „hu-huuu”?', ['Puszczyk','Kruk','Dzięcioł'], 0, 'Puszczyk to najczęstsza sowa w miastach — mieszka w parkach i na starych cmentarzach.'],
     ['Znalazłeś w trawie samotne koźlę sarny. Co robisz?', ['Odchodzę i nie dotykam','Zabieram je do weterynarza','Głaszczę, żeby się uspokoiło'], 0, 'Matka zostawia koźlę w ukryciu i wraca je karmić. Zapach człowieka może sprawić, że go nie przyjmie.'],
     ['Młody ptak z piórami skacze po ziemi i nie umie latać. Co robisz?', ['Zostawiam go — rodzice są blisko','Zabieram do domu','Wkładam z powrotem do gniazda na siłę'], 0, 'To podlot. Uczy się latać, a rodzice wciąż go karmią. Pomóc możesz, trzymając z daleka koty i psy.'],
@@ -2027,7 +2027,7 @@ const QUIZ = {
     ['Which bird recognises itself in a mirror?', ['The magpie','The pigeon','The sparrow'], 0, 'The magpie was the first non-mammal to pass the mirror test — one of the cleverest birds around.'],
     ['Which bird can stay in the air for up to 10 months without landing?', ['The common swift','The barn swallow','The gull'], 0, 'Swifts eat, drink and sleep on the wing. They land mostly at the nest.'],
     ['How can you tell a beaver lives nearby?', ['Trees gnawed like a pencil tip','Mounds of soil on the lawn','Trampled paths in the snow'], 0, 'A beaver gnaws trees so the stump looks like a sharpened pencil.'],
-    ['In the morning a lawn looks as if it was ploughed. Who did it?', ['Wild boars looking for grubs','A mole','A hedgehog'], 0, 'This is rooting — boars turn over the turf to find larvae and roots. Report it in Tropami as traces!'],
+    ['In the morning a lawn looks as if it was ploughed. Who did it?', ['Wild boars looking for grubs','A mole','A hedgehog'], 0, 'This is rooting — boars turn over the turf to find larvae and roots. Report it in Wildsy as traces!'],
     ['Who calls “twit-twoo” at night?', ['The tawny owl','The raven','The woodpecker'], 0, 'The tawny owl is the most common owl in cities — it lives in parks and old cemeteries.'],
     ['You find a lone roe deer fawn in the grass. What do you do?', ['Walk away and do not touch it','Take it to a vet','Stroke it to calm it'], 0, 'The mother hides the fawn and comes back to feed it. Human scent can make her abandon it.'],
     ['A feathered young bird hops on the ground and cannot fly. What do you do?', ['Leave it — its parents are close','Take it home','Force it back into the nest'], 0, 'It is a fledgling learning to fly, and its parents still feed it. You can help by keeping cats and dogs away.'],
@@ -2336,7 +2336,7 @@ function supaApi(){
       const d = ok(await sb.auth.signInWithOAuth({ provider, options:{ redirectTo, skipBrowserRedirect:native } }));
       if(native) await window.Capacitor.Plugins.Browser.open({ url:d.url, presentationStyle:'popover' });
     },
-    // aplikacja Android: powrót z przeglądarki przez com.tropami.app://auth#access_token=…
+    // aplikacja Android: powrót z przeglądarki przez com.wildsy.app://auth#access_token=… (stare APK: com.tropami.app://auth)
     async handleAuthUrl(url){
       const q = new URLSearchParams((url.split('#')[1] || url.split('?')[1] || ''));
       if(q.get('error')) throw new Error(q.get('error_description') || q.get('error'));
@@ -3363,7 +3363,7 @@ function renderAtlas(){
         <p class="muted" style="margin:0;font-size:12.5px">${esc(t('style_note'))}</p></div>
     </div>
     <p style="text-align:center;margin:16px 0 0"><a id="siteLink" class="sitelink" href="https://tropami.com/?from=app" target="_blank" rel="noopener">🌐 ${esc(t('website'))} · tropami.com</a>${ADS.on() && LS.get('dk_ads_privacy', false) ? `<br><a id="adPrivacy" class="sitelink" href="#">${esc(t('ad_privacy'))}</a>` : ''}</p>
-    <p class="muted" id="verTap" style="text-align:center;font-size:12px;margin:8px 0 4px;user-select:none">Tropami ${APP_VERSION}${LS.get('dk_team', false) ? ' · team' : ''}</p>`;
+    <p class="muted" id="verTap" style="text-align:center;font-size:12px;margin:8px 0 4px;user-select:none">Wildsy ${APP_VERSION}${LS.get('dk_team', false) ? ' · team' : ''}</p>`;
   // 7 stuknięć w numer wersji = oznacz urządzenie jako zespół/tester (klucz z SQL v13); działa też w aplikacji z APK
   { let taps = 0, tt; $('#verTap').onclick = async () => { clearTimeout(tt); tt = setTimeout(() => taps = 0, 1500);
       if(++taps < 7) return; taps = 0; const k = prompt('Team key'); if(!k) return;
@@ -3429,7 +3429,7 @@ async function shareImage(kind){
     const g = c.getContext('2d'), F = (w, s) => `${Math.min(+w, 700)} ${s}px 'Fredoka', 'Nunito', system-ui, sans-serif`;
     const url = location.origin + location.pathname.replace(/index\.html$/, '');
     const spIcons = S.species.filter(s => st.species.has(s.id)).map(spIcon).join(' ');
-    const stats = [[st.my.length, pw(st.my.length, 'sighting')], [st.species.size, pw(st.species.size, 'species')], [st.days, pw(st.days, 'day') + (LANG === 'pl' ? ' z Tropami' : I18N_X[LANG]?.cert.with || ' with Tropami')], [unlocked(st).length, t('badges_h').toLowerCase()]];
+    const stats = [[st.my.length, pw(st.my.length, 'sighting')], [st.species.size, pw(st.species.size, 'species')], [st.days, pw(st.days, 'day') + (LANG === 'pl' ? ' z Wildsy' : I18N_X[LANG]?.cert.with || ' with Wildsy')], [unlocked(st).length, t('badges_h').toLowerCase()]];
     if(card){
       g.fillStyle = '#2D5843'; g.fillRect(0, 0, W, H);
       g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 3;
@@ -3457,8 +3457,8 @@ async function shareImage(kind){
       g.fillStyle = '#14221A'; g.font = F(500, 42);
       const XC = I18N_X[LANG]?.cert;
       const line = XC ? XC.line(st.my.length, pw(st.my.length, 'sighting'), st.species.size, pw(st.species.size, 'species'), st.days, pw(st.days, 'day')) : LANG === 'pl'
-        ? `za ${st.my.length} ${pw(st.my.length, 'sighting')} dzikich zwierząt i ${st.species.size} ${pw(st.species.size, 'species')} w ciągu ${st.days} ${pw(st.days, 'day')} z Tropami`
-        : `for ${st.my.length} ${pw(st.my.length, 'sighting')} of wild animals and ${st.species.size} species over ${st.days} ${pw(st.days, 'day')} with Tropami`;
+        ? `za ${st.my.length} ${pw(st.my.length, 'sighting')} dzikich zwierząt i ${st.species.size} ${pw(st.species.size, 'species')} w ciągu ${st.days} ${pw(st.days, 'day')} z Wildsy`
+        : `for ${st.my.length} ${pw(st.my.length, 'sighting')} of wild animals and ${st.species.size} species over ${st.days} ${pw(st.days, 'day')} with Wildsy`;
       g.fillText(line, W / 2, 720);
       g.fillText((LANG === 'pl' ? 'Poziom: ' : I18N_X[LANG]?.cert.level || 'Level: ') + lv.name + ` · ${st.xp} XP`, W / 2, 790);
       g.font = '80px sans-serif'; g.fillText(spIcons, W / 2, 940);
@@ -3606,7 +3606,7 @@ async function storyBlob(s, fmt = 'story'){
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
   g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 3;
   for(let i = 0; i < 10; i++){ g.beginPath(); g.ellipse(900, 210, 80 + i * 75, 60 + i * 58, -.35, 0, Math.PI * 2); g.stroke(); }
-  g.fillStyle = '#fff'; g.font = F(600, 52); g.fillText('Tropami', 80, L.hy);
+  g.fillStyle = '#fff'; g.font = F(600, 52); g.fillText('Wildsy', 80, L.hy);
   g.globalAlpha = .7; g.font = F(500, 32); g.fillText(LANG === 'pl' ? 'mapa dzikich zwierząt w mieście' : I18N_X[LANG]?.cert.subtitle || 'a map of wild animals in the city', 80, L.sy); g.globalAlpha = 1;
   // zdjęcie albo duża ikona
   const X = L.X, Y = L.Y, S2 = L.S;
@@ -3826,12 +3826,12 @@ function userProps(){
 /* =====================================================================
    POWIADOMIENIA PUSH
    • przeglądarka / aplikacja z ekranu głównego / iPhone (16.4+, z ekranu początkowego): Web Push
-   • aplikacja Android (APK): Firebase — działa w wersji zbudowanej z kluczem Firebase (znacznik „TropamiPush”)
+   • aplikacja Android (APK): Firebase — działa w wersji zbudowanej z kluczem Firebase (znacznik „WildsyPush”)
    Wysyła je GitHub Actions co godzinę; reguły w bazie (dk_push_due).
    ===================================================================== */
 const PUSH = {
   P(){ return window.Capacitor?.Plugins?.PushNotifications; },
-  native(){ return inNativeApp() && !!this.P() && /TropamiPush/.test(navigator.userAgent); },
+  native(){ return inNativeApp() && !!this.P() && /WildsyPush/.test(navigator.userAgent); },
   web(){ return !inNativeApp() && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && !!CONFIG.VAPID_PUBLIC_KEY; },
   prefs(){ return { streak:true, confirm:true, nearby:true, weekly:true, ...LS.get('dk_push_prefs', {}) }; },
   status(){
@@ -4440,8 +4440,9 @@ async function boot(){
   if(pendingMerge && !merging && API.account().anon) LS.set('dk_merge', null);   // przerwane logowanie
   API.providers().then(p => { PROVIDERS = p; if(!$('#onb').hidden) renderOnb(); if(S.tab === 'atlas') renderAtlas(); });
   afterLogin().catch(e => console.warn('after login', e));
+  window.Capacitor?.Plugins?.App?.getInfo?.().then(i => { if(i?.id) CONFIG.AUTH_REDIRECT_APP = i.id + '://auth'; }).catch(() => {});
   window.Capacitor?.Plugins?.App?.addListener?.('appUrlOpen', async ({ url }) => {
-    if(!url?.startsWith(CONFIG.AUTH_REDIRECT_APP)) return;
+    if(!/^com\.(wildsy|tropami)\.app:\/\/auth/.test(url || '')) return;
     try{ if(await API.handleAuthUrl(url)) await afterLogin(); }
     catch(e){ AN.track('account_error', { step:'oauth_return', code:String(e.message || e).slice(0, 80) }); toast(t('oauth_fail') + ': ' + (e.message || e)); }
   });

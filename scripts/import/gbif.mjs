@@ -1,4 +1,4 @@
-// Tropami — import prawdziwych obserwacji z otwartych danych (GBIF: głównie iNaturalist „research grade”)
+// Wildsy — import prawdziwych obserwacji z otwartych danych (GBIF: głównie iNaturalist „research grade”)
 // Tylko licencje CC0 i CC BY 4.0. Zachowujemy prawdziwą datę, miejsce, autora i link do źródła.
 // W aplikacji takie pinezki są oznaczone jako „z otwartych danych” i nie liczą się do rankingu ani raportów.
 //
@@ -45,7 +45,7 @@ const licenseLabel = u => /zero|cc0/i.test(u || '') ? 'CC0' : /by\/4\.0|CC_BY_4_
 
 async function get(url){
   for(let i = 0; i < 3; i++){
-    const r = await fetch(url, { headers:{ 'User-Agent':'Tropami/1.0 (https://tropami.com)' } });
+    const r = await fetch(url, { headers:{ 'User-Agent':'Wildsy/1.0 (https://tropami.com)' } });
     if(r.ok) return r.json();
     await new Promise(z => setTimeout(z, 1500 * (i + 1)));
   }

@@ -1,5 +1,5 @@
 -- =====================================================================
--- Tropami v12 — powiadomienia po niemiecku i włosku
+-- Wildsy v12 — powiadomienia po niemiecku i włosku
 -- Uruchom po v11. Można uruchamiać wielokrotnie.
 -- =====================================================================
 create or replace function dk_push_subscribe(

@@ -1,4 +1,4 @@
-// Tropami — wysyłka przypomnień push. Uruchamia GitHub Actions co godzinę (.github/workflows/push.yml).
+// Wildsy — wysyłka przypomnień push. Uruchamia GitHub Actions co godzinę (.github/workflows/push.yml).
 // 1) pyta bazę (dk_push_due), komu i co wysłać — reguły są w supabase/supabase_v8_accounts.sql
 // 2) wysyła: Web Push (przeglądarki, aplikacja z ekranu głównego, iPhone) albo Firebase (aplikacja Android)
 // 3) zapisuje wynik (dk_push_mark): wyłącza martwe subskrypcje, liczy limity
@@ -56,10 +56,10 @@ export const TEXT = {
       : { title: '🐾 Gli animali selvatici ti aspettano', body: 'Fai una passeggiata e segna il tuo primo incontro della settimana.' },
   },
   test: {
-    pl: () => ({ title: '🦊 Powiadomienia Tropami działają', body: 'To próbne powiadomienie. Do zobaczenia na szlaku!' }),
-    en: () => ({ title: '🦊 Tropami notifications work', body: 'This is a test notification. See you on the trail!' }),
-    de: () => ({ title: '🦊 Tropami-Benachrichtigungen funktionieren', body: 'Das ist eine Testbenachrichtigung. Bis bald auf der Spur!' }),
-    it: () => ({ title: '🦊 Le notifiche di Tropami funzionano', body: 'Questa è una notifica di prova. Ci vediamo sulle tracce!' }),
+    pl: () => ({ title: '🦊 Powiadomienia Wildsy działają', body: 'To próbne powiadomienie. Do zobaczenia na szlaku!' }),
+    en: () => ({ title: '🦊 Wildsy notifications work', body: 'This is a test notification. See you on the trail!' }),
+    de: () => ({ title: '🦊 Wildsy-Benachrichtigungen funktionieren', body: 'Das ist eine Testbenachrichtigung. Bis bald auf der Spur!' }),
+    it: () => ({ title: '🦊 Le notifiche di Wildsy funzionano', body: 'Questa è una notifica di prova. Ci vediamo sulle tracce!' }),
   },
   weekly: {
     pl: () => ({ title: '🏁 Nowe wyzwania tygodnia', body: 'Trzy zadania i odznaka Zadaniowiec — sprawdź, co na Ciebie czeka.' }),

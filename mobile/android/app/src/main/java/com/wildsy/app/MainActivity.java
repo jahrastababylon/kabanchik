@@ -1,4 +1,4 @@
-package com.tropami.app;
+package com.wildsy.app;
 
 import android.os.Bundle;
 

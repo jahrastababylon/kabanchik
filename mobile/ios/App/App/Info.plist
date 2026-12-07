@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>Tropami</string>
+        <string>Wildsy</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -67,7 +67,7 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Tropami pokazuje mapę wokół Ciebie i miejsce obserwacji. / Tropami shows the map around you and where you saw the animal.</string>
+	<string>Wildsy pokazuje mapę wokół Ciebie i miejsce obserwacji. / Wildsy shows the map around you and where you saw the animal.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Zrób zdjęcie zwierzęcia do obserwacji. / Take a photo of the animal for your sighting.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
@@ -76,10 +76,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.tropami.app</string>
+			<string>com.wildsy.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.tropami.app</string>
+				<string>com.wildsy.app</string>
 			</array>
 		</dict>
 	</array>

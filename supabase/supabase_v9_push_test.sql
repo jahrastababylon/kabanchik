@@ -1,5 +1,5 @@
 -- =====================================================================
--- Tropami — SQL v9: testowe powiadomienie push (po v8)
+-- Wildsy — SQL v9: testowe powiadomienie push (po v8)
 -- Uruchom raz: Supabase → SQL Editor → New query → Run. Nic nie usuwa.
 -- GitHub → Actions → Push reminders → Run workflow → tryb „test”
 -- wysyła próbne powiadomienie na wszystkie aktywne subskrypcje (z pominięciem reguł i limitów).

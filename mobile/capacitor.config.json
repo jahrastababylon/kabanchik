@@ -1,6 +1,6 @@
 {
-  "appId": "com.tropami.app",
-  "appName": "Tropami",
+  "appId": "com.wildsy.app",
+  "appName": "Wildsy",
   "webDir": "www",
   "server": {
     "url": "https://tropami.com/app/",
@@ -18,7 +18,7 @@
     "backgroundColor": "#2D5843",
     "contentInset": "never"
   },
-  "appendUserAgent": "TropamiApp",
+  "appendUserAgent": "WildsyApp",
   "plugins": {
     "PushNotifications": {
       "presentationOptions": [

@@ -1,6 +1,6 @@
 # Buduje aplikację Android (APK do instalacji ze strony + AAB do Google Play)
 # i publikuje je jako wydanie GitHub. Link do najnowszego APK:
-# https://github.com/jahrastababylon/kabanchik/releases/latest/download/tropami.apk
+# https://github.com/jahrastababylon/kabanchik/releases/latest/download/wildsy.apk
 name: Android build
 
 on:
@@ -50,7 +50,7 @@ jobs:
             GS="$GS" node scripts/ci/fix-json.mjs GS "$F.secret" && mv "$F.secret" "$F" || echo "::notice::Sekret GOOGLE_SERVICES_JSON pominięty — używam pliku z repozytorium."
           fi
           if [ -f "$F" ]; then
-            node -e "const f='mobile/capacitor.config.json',c=require('./'+f);c.appendUserAgent='TropamiApp TropamiPush';require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
+            node -e "const f='mobile/capacitor.config.json',c=require('./'+f);c.appendUserAgent='WildsyApp WildsyPush';require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
             echo "PUSH=1" >> "$GITHUB_ENV"
           else
             echo "PUSH=0" >> "$GITHUB_ENV"
@@ -93,8 +93,10 @@ jobs:
             exit 1
           fi
           mkdir -p "$GITHUB_WORKSPACE/dist"
-          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/dist/tropami.apk"
-          cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/dist/tropami.aab"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/dist/wildsy.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/dist/wildsy.aab"
+          # stara nazwa pliku — dla starych linków i kodów QR (tropami.com/…/latest/download/tropami.apk)
+          cp "$GITHUB_WORKSPACE/dist/wildsy.apk" "$GITHUB_WORKSPACE/dist/tropami.apk"
           ls -la "$GITHUB_WORKSPACE/dist"
 
       - name: Publish release
@@ -103,11 +105,11 @@ jobs:
         run: |
           V="0.1.${{ github.run_number }}"
           if [ "$SIGNED" = "1" ]; then
-            TITLE="Tropami Android $V"
-            NOTES="Tropami dla Androida / for Android. Pobierz tropami.apk na telefonie i otwórz plik. Download tropami.apk on your phone and open it. Powiadomienia / push: $([ "$PUSH" = 1 ] && echo tak/yes || echo nie/no)."
+            TITLE="Wildsy Android $V"
+            NOTES="Wildsy dla Androida / for Android. Pobierz wildsy.apk na telefonie i otwórz plik. Download wildsy.apk on your phone and open it. Powiadomienia / push: $([ "$PUSH" = 1 ] && echo tak/yes || echo nie/no)."
           else
-            TITLE="Tropami Android $V (test)"
+            TITLE="Wildsy Android $V (test)"
             NOTES="Wersja testowa z kluczem tymczasowym — aktualizacja wymaga odinstalowania poprzedniej wersji. Test build with a temporary key — updating requires uninstalling the previous version."
           fi
-          gh release create "android-v$V" dist/tropami.apk dist/tropami.aab \
+          gh release create "android-v$V" dist/wildsy.apk dist/wildsy.aab dist/tropami.apk \
             --title "$TITLE" --notes "$NOTES" --latest

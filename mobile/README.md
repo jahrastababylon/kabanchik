@@ -1,10 +1,10 @@
-# Tropami — Android i iOS
+# Wildsy — Android i iOS
 
 Natywne „opakowania” (Capacitor 8) dla aplikacji webowej z katalogu `app/`.
 Aplikacja ładuje stronę `https://tropami.com/app/`, więc każda zmiana w `app/` trafia do użytkowników od razu, bez nowej wersji APK.
 
-- Android: identyfikator `com.tropami.app` (stały — nie zmieniać po publikacji w Google Play)
-- iOS: bundle id `com.tropami.app`
+- Android: identyfikator `com.wildsy.app` (stały — nie zmieniać po publikacji w Google Play)
+- iOS: bundle id `com.wildsy.app`
 
 ## Android — budowanie
 
@@ -12,11 +12,11 @@ Buduje GitHub Actions (`.github/workflows/android.yml`) przy każdej zmianie w `
 albo ręcznie: GitHub → Actions → „Android build” → Run workflow.
 
 Wynik: wydanie GitHub z plikami
-- `tropami.apk` — instalacja ze strony (link „Pobierz dla Androida”),
-- `tropami.aab` — do wgrania w Google Play Console.
+- `wildsy.apk` — instalacja ze strony (link „Pobierz dla Androida”),
+- `wildsy.aab` — do wgrania w Google Play Console.
 
 Stały link do najnowszego APK:
-`https://github.com/jahrastababylon/kabanchik/releases/latest/download/tropami.apk`
+`https://github.com/jahrastababylon/kabanchik/releases/latest/download/wildsy.apk`
 
 ### Klucz podpisu (jednorazowo)
 
@@ -37,7 +37,7 @@ Klucz trzymaj poza repozytorium (menedżer haseł). Utrata klucza = brak aktuali
 1. Konto Google Play Console (opłata jednorazowa 25 USD, weryfikacja tożsamości).
 2. Konto osobiste: wymagany test zamknięty z min. 12 testerami przez 14 dni przed publikacją.
    Konto organizacji (np. fundacji) — inne zasady, wymaga numeru D-U-N-S.
-3. Utwórz aplikację, wgraj `tropami.aab`, włącz „Play App Signing”.
+3. Utwórz aplikację, wgraj `wildsy.aab`, włącz „Play App Signing”.
 4. Polityka prywatności: `https://tropami.com/privacy.html`.
 
 ## iOS

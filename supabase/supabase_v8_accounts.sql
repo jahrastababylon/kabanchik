@@ -1,5 +1,5 @@
 -- =====================================================================
--- Tropami — SQL v8: konta i profil, analityka, powiadomienia push
+-- Wildsy — SQL v8: konta i profil, analityka, powiadomienia push
 -- Uruchom raz w Supabase → SQL Editor → New query → Run (po v4–v7).
 -- Nic nie usuwa z istniejących danych. Bezpieczne do powtórzenia.
 --

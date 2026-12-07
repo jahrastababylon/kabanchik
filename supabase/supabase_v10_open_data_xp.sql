@@ -1,5 +1,5 @@
 -- =====================================================================
--- Tropami — SQL v10 (po v8 i v9). Uruchom raz: Supabase → SQL Editor → Run. Nic nie usuwa.
+-- Wildsy — SQL v10 (po v8 i v9). Uruchom raz: Supabase → SQL Editor → Run. Nic nie usuwa.
 --  1) Częste gatunki miejskie: Wiewiórka 🐿️ i Jeż 🦔
 --  2) Obserwacje z otwartych danych (GBIF/iNaturalist, licencje CC0/CC BY) — z prawdziwą datą,
 --     miejscem i autorem; oznaczone jako import, poza rankingiem i raportami
@@ -14,7 +14,7 @@ select v.n, v.i, 0 from (values ('Wiewiórka','🐿️'), ('Jeż','🦔')) v(n, 
 where not exists (select 1 from species s where s.name_pl = v.n);
 
 -- 2) Import otwartych danych ---------------------------------------------
-alter table sightings add column if not exists source     text;   -- null = zgłoszenie w Tropami
+alter table sightings add column if not exists source     text;   -- null = zgłoszenie w Wildsy
 alter table sightings add column if not exists source_id  text;
 alter table sightings add column if not exists source_url text;
 alter table sightings add column if not exists observer   text;

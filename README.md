@@ -1,4 +1,4 @@
-# Tropami — как запустить
+# Wildsy — как запустить
 
 Сайт: **https://tropami.com/** · приложение: **https://tropami.com/app/** (старый адрес jahrastababylon.github.io/kabanchik/ автоматически переадресует сюда)
 

@@ -1,5 +1,5 @@
 -- =====================================================================
--- Tropami v13 — analityka: panel /admin.html, odwiedziny strony, urządzenia zespołu
+-- Wildsy v13 — analityka: panel /admin.html, odwiedziny strony, urządzenia zespołu
 -- Uruchom raz w Supabase → SQL Editor. Na końcu wypisze klucz do panelu (admin_key).
 -- Bezpieczne do ponownego uruchomienia.
 -- =====================================================================
