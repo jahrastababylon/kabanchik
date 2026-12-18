@@ -3,6 +3,7 @@
    Uses globals from index.html at call time: map, L, S, API, LANG, LS, $, $$, esc, toast, AN, localDay, meDot, renderPanelIfOpen, DEMO. */
 (function(){
   const C = window.CREATURES, SPEC = Object.fromEntries(C.SPECIES.map(s => [s.id, s]));
+  const art = id => window.C3D?.art(id) || C.svg(id);
   const L_ = () => (typeof LANG !== 'undefined' ? LANG : 'en');
   const HT = {
     pl:{ nearby:'w pobliżu', none:'Teraz nic tu nie ma. Nowe zwierzęta pojawiają się co 15 minut.', loc:'Włącz lokalizację, żeby polować.', tracks:'Tropy', follow:'Idź po tropach', far:'Podejdź bliżej — {m} m', go:'Złap!', track:'Tropić', found:'Jest! Znalazłeś zwierzę.', aim:'Wyceluj w zwierzę', perfect:'Idealne zdjęcie!', good:'Udało się!', miss:'Rozmazane…', fled:'Uciekło…', tries:'Zdjęcia: {n}', caught:'Złapane!', new:'Nowa karta!', common:'Zwykła', silver:'Srebrna', gold:'Złota', ultra:'Ultra', real:'Prawdziwa obserwacja', coll_h:'Twoje karty', coll_p:'Spaceruj, idź po tropach i fotografuj zwierzęta. Prawdziwe obserwacje dają najlepsze karty.', cam:'Kamera niedostępna — pokazujemy las.', turn_l:'Obróć się w lewo', turn_r:'Obróć się w prawo', close:'Zamknij', ok:'Super!', card_real:'Prawdziwe zwierzę — karta {tier}!', caught_n:'Złapane: {n}', tap_shot:'Naciśnij migawkę, gdy kółko jest najmniejsze', compass:'Obracaj telefon, żeby zobaczyć tropy', walk:'Idź w stronę tropów', perm:'Pozwól na kamerę i czujniki ruchu' },
@@ -61,6 +62,7 @@
       H.loadCards();
       setInterval(() => H.refresh(), 30000);
       map.on('zoomend', () => H.draw());
+      document.addEventListener('c3d-ready', () => H.draw());
     },
     // called by the app when the user's location is known; keeps watching while the app is open
     startWatch(){
@@ -119,7 +121,7 @@
             .on('click', () => ENC.open(s, 'track')).addTo(H.layer);
         } else {
           L.marker([s.lat, s.lng], { zIndexOffset:500, icon:L.divIcon({ className:'', iconSize:[54,54], iconAnchor:[27,40],
-            html:`<div class="hpin t-${s.tier}">${C.svg(s.species)}</div>` }) })
+            html:`<div class="hpin t-${s.tier}">${art(s.species)}</div>` }) })
             .on('click', () => ENC.open(s, 'catch')).addTo(H.layer);
         }
       }
@@ -130,7 +132,7 @@
       const list = H.visible();
       $('#mcard').innerHTML = `<div class="hlist"><h3>🐾 ${list.length} ${esc(ht('nearby'))}</h3>
         ${list.length ? list.map(s => { const hid = s.tracked && !H.revealed.has(s.key) && s.d >= 60;
-          return `<button class="hrow" data-k="${esc(s.key)}">${hid ? `<span class="hq sm">?</span>` : `<span class="hmini t-${s.tier}">${C.svg(s.species)}</span>`}
+          return `<button class="hrow" data-k="${esc(s.key)}">${hid ? `<span class="hq sm">?</span>` : `<span class="hmini t-${s.tier}">${art(s.species)}</span>`}
             <span><b>${esc(hid ? ht('tracks') : sname(s.species))}</b><small>${hid ? esc(ht('follow')) : esc(ht(s.tier))} · ${Math.round(s.d)} m</small></span>
             <span class="hgo">${esc(hid ? ht('track') : s.d <= 60 ? ht('go') : Math.round(s.d) + ' m')}</span></button>`; }).join('')
           : `<p class="muted">${esc(ht('none'))}</p>`}
@@ -188,7 +190,7 @@
       return `<div class="sec gcoll" id="gColl"><div class="sec-h"><h3>🃏 ${esc(ht('coll_h'))}</h3><span class="mono">${uniq}/${total}</span></div>
         <p class="muted" style="margin:0 0 10px;font-size:13px">${esc(ht('coll_p'))}</p>
         <div class="gcgrid">${C.SPECIES.map(s => { const b = by[s.id], best = b ? ['ultra','gold','silver','common'].find(t => b[t]) : null;
-          return `<button class="gcmini${best ? ' t-' + best : ' locked'}" data-sp="${s.id}"><span class="art">${C.svg(s.id)}</span><b>${esc(best ? sname(s.id) : '???')}</b>
+          return `<button class="gcmini${best ? ' t-' + best : ' locked'}" data-sp="${s.id}"><span class="art">${art(s.id)}</span><b>${esc(best ? sname(s.id) : '???')}</b>
             <span class="gems">${s.ultra ? `<i class="g ultra${b?.ultra ? ' on' : ''}"></i>` : ['common','silver','gold'].map(t => `<i class="g ${t}${b?.[t] ? ' on' : ''}"></i>`).join('')}</span></button>`; }).join('')}</div></div>`;
     },
     bindCollection(){ $$('#gColl [data-sp]').forEach(b => b.onclick = () => cardDetail(b.dataset.sp)); },
@@ -211,7 +213,13 @@
       if(mode === 'catch' && d > 70 && !(typeof DEMO !== 'undefined' && DEMO)){ toast(ht('far', { m:Math.round(d) })); return; }
       ENC.s = s; ENC.mode = mode; ENC.tries = s.tier === 'ultra' ? 4 : 3; ENC.busy = false;
       const el = $('#hunt'); el.hidden = false; el.className = 'hunt m-' + mode + ' t-' + s.tier;
-      $('#huntCr').innerHTML = `<div class="hunt-aura"></div>${C.svg(s.species)}<div class="hunt-ring" id="huntRing"></div>`;
+      const has3d = mode === 'catch' && window.C3D?.has(s.species);
+      $('#huntCr').innerHTML = `<div class="hunt-aura"></div>${has3d ? `<div class="c3d" id="huntC3d">${art(s.species)}</div>` : C.svg(s.species)}<div class="hunt-ring" id="huntRing"></div>`;
+      ENC.view?.dispose(); ENC.view = null;
+      if(has3d){ const host = $('#huntC3d');
+        ENC.view = C3D.mount(host, s.species, { tier:s.tier, yaw:-0.45, dpr:1.75,
+          onReady:() => host.querySelectorAll(':scope > :not(canvas)').forEach(e => e.remove()),
+          onFail:() => { host.innerHTML = C.svg(s.species); } }); }
       $('#huntTitle').textContent = mode === 'track' ? ht('follow') : `${sname(s.species)} · ${ht(s.tier)}`;
       ENC.msg(mode === 'track' ? ht('compass') : ht('tap_shot'));
       ENC.updTries();
@@ -245,6 +253,7 @@
     close(){
       cancelAnimationFrame(ENC.raf);
       if(ENC.stream){ ENC.stream.getTracks().forEach(t => t.stop()); ENC.stream = null; }
+      ENC.view?.dispose(); ENC.view = null;
       $('#hunt').hidden = true; ENC.s = null; ENC.mode = null;
     },
     msg(t){ const m = $('#huntMsg'); m.textContent = t; m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); },
@@ -304,8 +313,10 @@
         setTimeout(() => { $('#huntCr').classList.remove('caught'); ENC.close(); if(r) revealCard(r); }, 700);
       } else {
         ENC.tries--; ENC.updTries();
+        ENC.view?.hit();
         $('#huntCr').classList.add('shake'); setTimeout(() => $('#huntCr').classList.remove('shake'), 500);
         if(ENC.tries <= 0){ ENC.msg(ht('fled')); H.fled.add(ENC.s.key); AN.track('hunt_fled', { tier:ENC.s.tier });
+          ENC.view?.flee();
           $('#huntCr').classList.add('flee'); setTimeout(() => { $('#huntCr').classList.remove('flee'); ENC.close(); H.spawns = H.spawns.filter(x => x.key !== ENC.s?.key); H.refresh(); }, 1100); }
         else { ENC.msg(ht('miss')); ENC.t0 = performance.now(); }
         setTimeout(() => ENC.busy = false, 450);
@@ -316,14 +327,24 @@
   /* ---------- card reveal & detail ---------- */
   function cardHtml(sp, tier, real){
     return `<div class="gcard t-${tier}"><div class="gc-shine"></div><div class="gc-top"><span>${esc(ht(tier))}</span>${tier === 'ultra' ? '✦' : tier === 'gold' ? '★★★' : tier === 'silver' ? '★★' : '★'}</div>
-      <div class="gc-art">${C.svg(sp)}</div><div class="gc-name">${esc(sname(sp))}</div>${real ? `<div class="gc-real">📷 ${esc(ht('real'))}</div>` : ''}</div>`;
+      <div class="gc-art">${art(sp)}</div><div class="gc-name">${esc(sname(sp))}</div>${real ? `<div class="gc-real">📷 ${esc(ht('real'))}</div>` : ''}</div>`;
   }
   function revealCard(r){
     $('#mcard').innerHTML = `<div class="greveal">${r.isNew ? `<div class="gnew">${esc(ht('new'))}</div>` : `<div class="gnew dim">${esc(ht('caught'))}</div>`}
       <div class="gflip">${cardHtml(r.species, r.tier, r.real)}</div>
       ${r.real ? `<p class="muted" style="text-align:center;margin:0">${esc(ht('card_real', { tier:ht(r.tier) }))}</p>` : ''}
       <button class="btn moss block" id="gOk">${esc(ht('ok'))}</button></div>`;
-    $('#modal').hidden = false; $('#gOk').onclick = () => { $('#modal').hidden = true; renderPanelIfOpen?.('atlas'); };
+    $('#modal').hidden = false; $('#gOk').onclick = () => { $('#modal').hidden = true; cardView?.dispose(); renderPanelIfOpen?.('atlas'); };
+    card3d(r.species, r.tier);
+  }
+  // live 3D model inside the card (drag to turn it); the thumbnail stays until the model is ready
+  let cardView = null;
+  function card3d(sp, tier){
+    cardView?.dispose(); cardView = null;
+    const host = $('#mcard .gc-art'); if(!host || !window.C3D?.has(sp)) return;
+    host.classList.add('c3d');
+    cardView = C3D.mount(host, sp, { tier, interactive:true, yaw:-0.6, dpr:2,
+      onReady:() => host.querySelectorAll(':scope > :not(canvas)').forEach(e => e.remove()) });
   }
   function cardDetail(sp){
     const cs = (H.cards || []).filter(c => c.species === sp);
@@ -334,7 +355,8 @@
       <div class="gcounts">${(SPEC[sp]?.ultra ? ['ultra'] : ['common','silver','gold']).map(t => `<span class="t-${t}"><i class="g ${t} on"></i>${esc(ht(t))} ×${n(t)}</span>`).join('')}</div>
       <p class="muted" style="text-align:center;margin:0;font-size:13px">${esc(ht('caught_n', { n:cs.length }))}</p>
       <button class="btn ghost block" id="gOk">${esc(ht('close'))}</button></div>`;
-    $('#modal').hidden = false; $('#gOk').onclick = () => { $('#modal').hidden = true; };
+    $('#modal').hidden = false; $('#gOk').onclick = () => { $('#modal').hidden = true; cardView?.dispose(); };
+    card3d(sp, best);
   }
 
   function injectUi(){

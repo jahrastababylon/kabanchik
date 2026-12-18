@@ -1,0 +1,131 @@
+{
+ "_doc": "Prompts for Meshy text-to-3D. style is prepended to every prompt. actions = Meshy animation-library ids (quadruped clips work on any quadruped rig), in role order idle, alt, walk, run. rig: quadruped | none (birds are not riggable; they get procedural motion in the app).",
+ "style": "Stylized 3D game creature, faithful to the real animal's anatomy and natural colours, gently cartoonish: slightly bigger head, big friendly glossy eyes, soft rounded shapes, clean hand-painted texture. Single full-body animal, no base, no background.",
+ "quad": "Standing on all four legs, neutral pose, legs straight, head up, tail visible.",
+ "species": {
+  "fox": {
+   "rig": "quadruped",
+   "height": 0.45,
+   "actions": {
+    "idle": 1146,
+    "alt": 1151,
+    "walk": 1150,
+    "run": 1148
+   },
+   "prompt": "A red fox (Vulpes vulpes): bright orange-red coat, white chest and muzzle, black socks on the legs, black-backed pointed ears, big bushy tail with a white tip."
+  },
+  "boar": {
+   "rig": "quadruped",
+   "height": 0.8,
+   "actions": {
+    "idle": 1104,
+    "alt": 1096,
+    "walk": 1107,
+    "run": 1106
+   },
+   "prompt": "A European wild boar (Sus scrofa): stocky barrel body, dark grey-brown bristly coat with a mane of bristles along the spine, long snout with a pink-grey disc nose, small curved ivory tusks, short legs, thin tufted tail."
+  },
+  "hedgehog": {
+   "rig": "quadruped",
+   "height": 0.18,
+   "actions": {
+    "idle": 1055,
+    "alt": 1096,
+    "walk": 1061,
+    "run": 1058
+   },
+   "prompt": "A European hedgehog (Erinaceus europaeus): round body covered in brown and cream-tipped spines, soft light-brown furry face and belly, pointed snout with a shiny black nose, tiny dark eyes, little legs and pink paws."
+  },
+  "hare": {
+   "rig": "quadruped",
+   "height": 0.4,
+   "actions": {
+    "idle": 1109,
+    "alt": 1151,
+    "walk": 1061,
+    "run": 1058
+   },
+   "prompt": "A European brown hare (Lepus europaeus): long black-tipped ears, golden-brown speckled coat, white belly, long powerful hind legs, amber eyes, short fluffy tail black on top and white below."
+  },
+  "squirrel": {
+   "rig": "quadruped",
+   "height": 0.2,
+   "actions": {
+    "idle": 1056,
+    "alt": 1059,
+    "walk": 1061,
+    "run": 1058
+   },
+   "prompt": "A Eurasian red squirrel (Sciurus vulgaris): russet-red fur, cream-white belly, tufted pointed ears, big dark eyes, very large fluffy curved tail held up behind the back."
+  },
+  "deer": {
+   "rig": "quadruped",
+   "height": 0.8,
+   "actions": {
+    "idle": 1091,
+    "alt": 1092,
+    "walk": 1094,
+    "run": 1093
+   },
+   "prompt": "A European roe deer buck (Capreolus capreolus): slender build, reddish-brown summer coat, white rump patch, black nose with a white chin band, large ears, short three-tined antlers, long thin legs."
+  },
+  "badger": {
+   "rig": "quadruped",
+   "height": 0.35,
+   "actions": {
+    "idle": 1104,
+    "alt": 1151,
+    "walk": 1107,
+    "run": 1106
+   },
+   "prompt": "A European badger (Meles meles): low wide body with grey coat, black legs, white head with two bold black stripes running over the eyes and small white-tipped ears, long snout, strong front claws."
+  },
+  "beaver": {
+   "rig": "quadruped",
+   "height": 0.35,
+   "actions": {
+    "idle": 1055,
+    "alt": 1096,
+    "walk": 1061,
+    "run": 1058
+   },
+   "prompt": "A Eurasian beaver (Castor fiber): chunky body with glossy dark-brown fur, small round ears, big orange front teeth, little dark hands, webbed hind feet and a wide flat scaly paddle-shaped tail."
+  },
+  "owl": {
+   "rig": "none",
+   "height": 0.4,
+   "actions": {},
+   "pose": "Perched upright with wings folded, facing forward.",
+   "prompt": "A tawny owl (Strix aluco): round head without ear tufts, mottled chestnut-brown and buff feathers, pale facial disc outlined in dark brown, large black eyes, small yellowish beak, short feathered legs with talons."
+  },
+  "heron": {
+   "rig": "none",
+   "height": 0.9,
+   "actions": {},
+   "pose": "Standing upright on long legs with wings folded, side-on three-quarter view, neck in an S-curve.",
+   "prompt": "A grey heron (Ardea cinerea): tall elegant wading bird, pale grey back and wings, white neck with a row of black streaks, black crest plume behind the eye, long yellow dagger beak, long yellowish legs."
+  },
+  "unicorn": {
+   "rig": "quadruped",
+   "height": 1.4,
+   "actions": {
+    "idle": 1155,
+    "alt": 1156,
+    "walk": 1174,
+    "run": 1152
+   },
+   "prompt": "A magical unicorn: graceful white horse with a pearly sheen, long spiral golden horn on the forehead, flowing pastel rainbow mane and tail, golden hooves, gentle violet eyes, tiny star markings on the flank."
+  },
+  "spirit_moose": {
+   "rig": "quadruped",
+   "height": 1.7,
+   "actions": {
+    "idle": 1091,
+    "alt": 1092,
+    "walk": 1094,
+    "run": 1093
+   },
+   "prompt": "A majestic bull moose (Alces alces) as a forest spirit guardian: huge broad palmate antlers, long head with an overhanging muzzle and a dewlap under the chin, high shoulder hump, long legs, pale silver-blue fur with faint glowing teal rune-like patterns."
+  }
+ }
+}

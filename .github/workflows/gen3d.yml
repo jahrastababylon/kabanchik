@@ -1,0 +1,76 @@
+# 3D creatures for the hunt: Meshy text-to-3D → auto-rig → animations → optimised GLB + thumbnails in app/models/.
+# Needs the repository secret MESHY_API_KEY (Meshy Pro plan; key from meshy.ai/developers/keys).
+# Run: Actions → Generate 3D creatures → Run workflow (species: "fox" or "fox,boar" or "all"),
+# or commit ops/gen3d.request.json like {"species":"fox","force":false}.
+# Finished species are remembered in scripts/models/state/, so re-runs only pay for what is missing (force = redo).
+name: Generate 3D creatures
+
+on:
+  workflow_dispatch:
+    inputs:
+      species:
+        description: 'all, or a list: fox,boar,unicorn'
+        default: 'fox'
+      force:
+        description: 'Make these species again from scratch (costs credits again)'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['ops/gen3d.request.json']
+
+permissions:
+  contents: write
+
+concurrency: gen3d
+
+jobs:
+  gen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: What to make
+        id: req
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "species=$(jq -r '.species // "fox"' ops/gen3d.request.json)" >> "$GITHUB_OUTPUT"
+            echo "force=$(jq -r 'if .force then "1" else "0" end' ops/gen3d.request.json)" >> "$GITHUB_OUTPUT"
+          else
+            echo "species=${{ inputs.species }}" >> "$GITHUB_OUTPUT"
+            echo "force=${{ inputs.force && '1' || '0' }}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Generate with Meshy
+        env:
+          MESHY_API_KEY: ${{ secrets.MESHY_API_KEY }}
+          SPECIES: ${{ steps.req.outputs.species }}
+          FORCE: ${{ steps.req.outputs.force }}
+        run: node scripts/models/gen.mjs
+      - name: Optimise for the app
+        env:
+          SPECIES: ${{ steps.req.outputs.species }}
+        run: node scripts/models/build.mjs
+      - name: Thumbnails and contact sheet
+        run: |
+          npm i --no-save --no-package-lock playwright@1.49.1
+          CHROME="$(command -v google-chrome || command -v chromium)" SHEET=scripts/models/sheet.png node scripts/models/thumbs.mjs
+      - name: Keep raw files (14 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: meshy-raw
+          path: scripts/models/.raw/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Commit models
+        if: always()
+        run: |
+          git config user.name "wildsy-bot"
+          git config user.email "wildsy-bot@users.noreply.github.com"
+          git add app/models scripts/models/state scripts/models/sheet.png 2>/dev/null || true
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "3D creatures: ${{ steps.req.outputs.species }}"
+          git pull --rebase && git push

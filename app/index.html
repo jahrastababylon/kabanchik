@@ -453,6 +453,13 @@ body.adding .tabbar, body.adding .float, body.adding .top .row2, body.adding .to
 .hunt-x{width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:18px;cursor:pointer;flex:none}
 .hunt-cr{position:absolute;left:50%;top:52%;width:min(62vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);will-change:transform}
 .hunt.m-track .hunt-cr,.hunt.m-track .hunt-shot{display:none}
+.c3d{position:relative;width:100%;height:100%}
+.c3d-cv{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.c3d-img{width:100%;height:100%;object-fit:contain;display:block;-webkit-user-drag:none;user-select:none}
+.hunt-cr .c3d{position:absolute;inset:-24% -24% -6%;width:auto;height:auto}
+.hunt-cr .c3d>.c3d-img,.hunt-cr .c3d>svg{position:absolute;left:19%;top:16%;width:62%;height:62%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.gc-art.c3d{cursor:grab;touch-action:pan-y}.gc-art.c3d:active{cursor:grabbing}
+.hpin .c3d-img{width:50px;height:50px}.hmini .c3d-img{width:46px;height:46px}.gcmini .art .c3d-img{width:100%;height:100%}
 .hunt-cr svg.cr{position:relative;width:100%;height:100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
 .hunt-aura{position:absolute;inset:8%;border-radius:50%;opacity:.0}
 .hunt.t-silver .hunt-aura{opacity:1;background:radial-gradient(circle,rgba(230,238,245,.9),rgba(201,211,220,0) 70%)}
@@ -709,7 +716,8 @@ body.mt-theme_winter #map .leaflet-tile-pane{filter:saturate(.3) sepia(.15) hue-
 <script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="creatures.js?v=1"></script>
-<script src="hunt.js?v=1"></script>
+<script src="creature3d.js?v=1"></script>
+<script src="hunt.js?v=2"></script>
 <script>
 /* =====================================================================
    KONFIGURACJA / CONFIGURATION
@@ -738,7 +746,7 @@ const CONFIG = {
   // (urządzenia zespołu widzą wtedy reklamy testowe Google, żeby dało się sprawdzić działanie).
   ADMOB_REWARDED: '',
 };
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.1.0';
 let DEMO = !CONFIG.SUPABASE_ANON_KEY || CONFIG.SUPABASE_ANON_KEY.startsWith('__');
 
 /* =====================================================================
