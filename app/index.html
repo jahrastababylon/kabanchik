@@ -416,6 +416,109 @@ body.adding .tabbar, body.adding .float, body.adding .top .row2, body.adding .to
 .iapbtn:active{transform:scale(.97)}
 .sitelink{color:var(--ink-2);font-weight:700;font-size:13.5px;text-decoration:none;padding:6px 10px;border-radius:10px}
 .sitelink:active{background:var(--surface-2)}
+/* ---------- Polowanie: zwierzęta w grze, tropy, AR, karty ---------- */
+.hpin{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#fff 0 55%,rgba(255,255,255,.75));display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 6px 14px rgba(0,0,0,.28);animation:hbob 2.4s ease-in-out infinite}
+.hpin svg{width:48px;height:48px}
+.hpin.t-silver{box-shadow:0 0 0 3px #C9D3DC,0 0 16px 4px rgba(201,211,220,.95),0 6px 14px rgba(0,0,0,.25)}
+.hpin.t-gold{box-shadow:0 0 0 3px #F2C230,0 0 18px 6px rgba(242,194,48,.75),0 6px 14px rgba(0,0,0,.25)}
+.hpin.t-ultra{box-shadow:0 0 0 3px #fff,0 0 0 6px #B48CFF,0 0 24px 10px rgba(143,168,255,.85);animation:hbob 2.4s ease-in-out infinite,hultra 3s linear infinite}
+@keyframes hbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes hultra{0%{filter:hue-rotate(0)}100%{filter:hue-rotate(360deg)}}
+.hfoot{width:22px;height:22px;color:#4A2F1C;fill:#4A2F1C;filter:drop-shadow(0 1px 1px rgba(255,255,255,.8))}
+.hfoot svg{width:100%;height:100%}
+.hq{width:34px;height:34px;border-radius:50%;background:rgba(20,34,26,.82);color:#fff;font:800 18px var(--f-display);display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.7);animation:hbob 2s ease-in-out infinite}
+.hq.sm{width:44px;height:44px;flex:none}
+.hunt-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(168px + env(safe-area-inset-bottom,0px));z-index:500;height:48px;min-width:48px;padding:0 14px;border-radius:24px;border:0;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);display:flex;align-items:center;gap:6px;font:800 16px var(--f-display);cursor:pointer}
+.hunt-fab.has{background:var(--fox);color:#fff}
+.hunt-fab span{font-size:20px}
+.hlist{display:flex;flex-direction:column;gap:8px}
+.hlist h3{margin:0 0 4px;font:800 20px var(--f-display)}
+.hrow{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;font:600 14px var(--f);cursor:pointer}
+.hrow > span:nth-child(2){flex:1;min-width:0}
+.hrow b{display:block;font-size:15px}.hrow small{color:var(--ink-2)}
+.hmini{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 2px var(--line)}
+.hmini svg{width:44px;height:44px}
+.hmini.t-silver{box-shadow:0 0 0 2.5px #C9D3DC}.hmini.t-gold{box-shadow:0 0 0 2.5px #F2C230}.hmini.t-ultra{box-shadow:0 0 0 2.5px #B48CFF}
+.hgo{font:800 13px var(--f-display);color:var(--fox);white-space:nowrap}
+.hunt{position:fixed;inset:0;z-index:1200;background:#1E3326;overflow:hidden;touch-action:none;user-select:none}
+.hunt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hunt-bg{position:absolute;inset:0;background:linear-gradient(#A8D8F0 0 38%,#CFE8C2 38% 44%,#7FB36A 44% 70%,#5E9450 70%)}
+.hunt-bg::before{content:"";position:absolute;left:0;right:0;top:20%;height:26%;background:radial-gradient(ellipse 18% 70% at 10% 100%,#3F7A45 60%,transparent 61%),radial-gradient(ellipse 14% 80% at 28% 100%,#2F6A3A 60%,transparent 61%),radial-gradient(ellipse 20% 60% at 55% 100%,#3F7A45 60%,transparent 61%),radial-gradient(ellipse 16% 85% at 80% 100%,#2F6A3A 60%,transparent 61%),radial-gradient(ellipse 14% 70% at 96% 100%,#3F7A45 60%,transparent 61%)}
+.hunt.cam .hunt-bg{display:none}
+.hunt canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hunt.m-catch canvas{display:none}
+.hunt-top{position:absolute;top:0;left:0;right:0;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;display:flex;gap:12px;align-items:center;color:#fff;background:linear-gradient(rgba(0,0,0,.45),transparent)}
+.hunt-top b{display:block;font:800 19px var(--f-display);text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.hunt-top small{font-weight:700;opacity:.9}
+.hunt-x{width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:18px;cursor:pointer;flex:none}
+.hunt-cr{position:absolute;left:50%;top:52%;width:min(62vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);will-change:transform}
+.hunt.m-track .hunt-cr,.hunt.m-track .hunt-shot{display:none}
+.hunt-cr svg.cr{position:relative;width:100%;height:100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.hunt-aura{position:absolute;inset:8%;border-radius:50%;opacity:.0}
+.hunt.t-silver .hunt-aura{opacity:1;background:radial-gradient(circle,rgba(230,238,245,.9),rgba(201,211,220,0) 70%)}
+.hunt.t-gold .hunt-aura{opacity:1;background:radial-gradient(circle,rgba(255,226,120,.95),rgba(242,194,48,0) 70%);animation:hpulse 1.6s ease-in-out infinite}
+.hunt.t-ultra .hunt-aura{opacity:1;background:conic-gradient(from 0deg,#FF8FB8,#FFD36E,#7FE0C3,#8FA8FF,#FF8FB8);filter:blur(22px);animation:hspin 4s linear infinite}
+@keyframes hpulse{50%{transform:scale(1.12)}}
+@keyframes hspin{to{transform:rotate(360deg)}}
+.hunt-ring{position:absolute;left:50%;top:55%;width:70%;aspect-ratio:1;border-radius:50%;border:4px solid rgba(255,255,255,.95);box-shadow:0 0 0 2px rgba(0,0,0,.25),inset 0 0 0 2px rgba(0,0,0,.15);transform:translate(-50%,-50%);pointer-events:none}
+.hunt.t-gold .hunt-ring{border-color:#FFE27A}.hunt.t-ultra .hunt-ring{border-color:#D9C8FF}
+.hunt-cr.shake{animation:hshake .45s}
+@keyframes hshake{20%{margin-left:-14px}40%{margin-left:14px}60%{margin-left:-8px}80%{margin-left:8px}}
+.hunt-cr.caught{transition:opacity .6s,scale .6s;opacity:0;scale:.2}
+.hunt-cr.flee{transition:transform 1s ease-in,opacity 1s;opacity:0;margin-left:120vw}
+.hunt-arrow{position:absolute;top:50%;width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;color:#fff;font-size:28px;animation:hpulse 1s infinite}
+.hunt-arrow.l{left:14px}.hunt-arrow.l::before{content:"◀"}.hunt-arrow.r{right:14px}.hunt-arrow.r::before{content:"▶"}
+.hunt-msg{position:absolute;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:86vw;padding:10px 16px;border-radius:14px;background:rgba(0,0,0,.55);color:#fff;font:700 15px var(--f);text-align:center}
+.hunt-msg.pop{animation:pop .35s}
+.hunt-shot{position:absolute;left:50%;bottom:calc(36px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:84px;height:84px;border-radius:50%;border:6px solid #fff;background:radial-gradient(circle,#fff 0 52%,rgba(255,255,255,.25) 54%);box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}
+.hunt-shot:active{transform:translateX(-50%) scale(.92)}
+.hunt-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.hunt-flash.go{animation:hflash .35s}
+@keyframes hflash{0%{opacity:.85}100%{opacity:0}}
+/* karty */
+.gcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.gcmini{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 8px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 12.5px var(--f);cursor:pointer;min-width:0}
+.gcmini .art{width:64px;height:64px}.gcmini .art svg{width:100%;height:100%}
+.gcmini.locked .art{filter:brightness(0) opacity(.18)}
+.gcmini.locked b{color:var(--ink-2)}
+.gcmini b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gcmini.t-silver{border-color:#B9C6D2;background:linear-gradient(160deg,var(--surface),rgba(201,211,220,.35))}
+.gcmini.t-gold{border-color:#E8B923;background:linear-gradient(160deg,var(--surface),rgba(242,194,48,.25))}
+.gcmini.t-ultra{border-color:#B48CFF;background:linear-gradient(160deg,rgba(255,143,184,.18),rgba(127,224,195,.18),rgba(143,168,255,.22))}
+.gems{display:flex;gap:4px}
+.g{display:inline-block;width:10px;height:10px;border-radius:3px;transform:rotate(45deg);background:var(--line);opacity:.6}
+.g.on{opacity:1}.g.common.on{background:#9AA6A0}.g.silver.on{background:linear-gradient(135deg,#F4F7FA,#AEBBC7)}.g.gold.on{background:linear-gradient(135deg,#FFE98A,#E0A21F)}.g.ultra.on{background:conic-gradient(#FF8FB8,#FFD36E,#7FE0C3,#8FA8FF,#FF8FB8)}
+.greveal{display:flex;flex-direction:column;align-items:center;gap:14px}
+.gnew{font:800 24px var(--f-display);color:var(--fox)}.gnew.dim{color:var(--ink)}
+.gflip{perspective:900px}.gflip .gcard{animation:gflip .9s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes gflip{0%{transform:rotateY(180deg) scale(.6);opacity:0}60%{opacity:1}100%{transform:none}}
+.gcard{position:relative;width:230px;border-radius:20px;padding:12px 12px 16px;background:#fff;color:#14221A;box-shadow:0 14px 36px rgba(0,0,0,.28);overflow:hidden;border:5px solid #D9DED6}
+.gcard.t-silver{border-color:#C9D3DC;background:linear-gradient(160deg,#FFFFFF,#E6ECF1)}
+.gcard.t-gold{border-color:#E8B923;background:linear-gradient(160deg,#FFF9E3,#F7E3A1)}
+.gcard.t-ultra{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(#FF8FB8,#FFD36E,#7FE0C3,#8FA8FF,#FF8FB8) border-box}
+.gc-top{display:flex;justify-content:space-between;font:800 13px var(--f-display);text-transform:uppercase;letter-spacing:.06em;color:#6B7A70}
+.gcard.t-gold .gc-top{color:#A87A10}.gcard.t-ultra .gc-top{color:#7E5BEF}
+.gc-art{height:190px}.gc-art svg{width:100%;height:100%}
+.gc-name{text-align:center;font:800 22px var(--f-display)}
+.gc-real{margin:6px auto 0;width:max-content;padding:3px 10px;border-radius:999px;background:#14221A;color:#fff;font:700 12px var(--f)}
+.gc-shine{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-60%);pointer-events:none}
+.gcard.t-gold .gc-shine,.gcard.t-ultra .gc-shine,.gcard.t-silver .gc-shine{animation:gshine 2.8s ease-in-out infinite}
+@keyframes gshine{0%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+.gcounts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font:700 13px var(--f)}
+.gcounts span{display:flex;align-items:center;gap:6px}
+/* animacja stworzeń */
+svg.cr .cr-breathe{animation:crb 3.2s ease-in-out infinite;transform-box:view-box}
+svg.cr .cr-blink{animation:crk 4.6s infinite}
+svg.cr .cr-wag{animation:crw 1.8s ease-in-out infinite;transform-box:view-box}
+svg.cr .cr-float{animation:crf 3s ease-in-out infinite}
+svg.cr .cr-spark{animation:crs 1.6s ease-in-out infinite}
+@keyframes crb{50%{transform:scale(1.025,.985)}}
+@keyframes crk{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes crw{50%{transform:rotate(-7deg)}}
+@keyframes crf{50%{transform:translateY(-8px)}}
+@keyframes crs{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){ svg.cr *{animation:none!important} .hpin,.hq{animation:none} }
+
 /* Listki i sklepik */
 .leafchip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:var(--moss-soft);color:var(--ink);font-size:13.5px;white-space:nowrap}
 .leafchip b{font:700 14px var(--f-mono)}
@@ -605,6 +708,8 @@ body.mt-theme_winter #map .leaflet-tile-pane{filter:saturate(.3) sepia(.15) hue-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="creatures.js?v=1"></script>
+<script src="hunt.js?v=1"></script>
 <script>
 /* =====================================================================
    KONFIGURACJA / CONFIGURATION
@@ -633,7 +738,7 @@ const CONFIG = {
   // (urządzenia zespołu widzą wtedy reklamy testowe Google, żeby dało się sprawdzić działanie).
   ADMOB_REWARDED: '',
 };
-const APP_VERSION = '1.13.0';
+const APP_VERSION = '2.0.0';
 let DEMO = !CONFIG.SUPABASE_ANON_KEY || CONFIG.SUPABASE_ANON_KEY.startsWith('__');
 
 /* =====================================================================
@@ -2365,6 +2470,11 @@ function supaApi(){
     async checkin(day){ try{ return !!ok(await rpc('dk_checkin', { p_day:day })); }catch(e){ if(!missing(e)) console.warn(e); return false; } },
     // --- v11: premie, zaproszenia, zgłoszenia zdjęć (bez migracji: puste wartości, bez błędów) ---
     async rewards(){ try{ return ok(await rpc('dk_my_rewards')) || { bonus:[] }; }catch(e){ if(!missing(e)) console.warn(e); return { bonus:[] }; } },
+    // --- v15: gra (zwierzęta w grze i karty — osobno od prawdziwych obserwacji) ---
+    async gameSpawns(lat, lng){ try{ return (ok(await rpc('dk_game_spawns', { p_lat:lat, p_lng:lng })) || []).map(s => ({ ...s, lat:+s.lat, lng:+s.lng, expires:new Date(s.expires_at).getTime() })); }catch(e){ if(!missing(e)) console.warn(e); return null; } },
+    async gameCatch(key, p){ try{ return ok(await rpc('dk_game_catch', { p_key:key, p_lat:p?.lat ?? null, p_lng:p?.lng ?? null })); }catch(e){ console.warn(e); return null; } },
+    async gameCardFromSighting(id){ try{ return ok(await rpc('dk_game_card_from_sighting', { p_sighting:id })); }catch(e){ if(!missing(e)) console.warn(e); return null; } },
+    async gameCards(){ try{ return ok(await rpc('dk_game_cards')) || []; }catch(e){ if(!missing(e)) console.warn(e); return null; } },
     // --- v14: listki 🍃 (bez migracji: null → sklepik ukryty) ---
     async leaves(){ try{ return ok(await rpc('dk_leaves')) || null; }catch(e){ if(!missing(e)) console.warn(e); return null; } },
     async leavesClaim(kind, day){ try{ return ok(await rpc('dk_leaves_claim', { p_kind:kind, p_day:day })); }catch(e){ console.warn(e); return null; } },
@@ -2804,6 +2914,8 @@ function initMap(){
   setBase();
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { setBase(); renderMap(); });
   markers = L.layerGroup().addTo(map);
+  window.HUNT?.init();
+  map.on('moveend', () => { if(DEMO) window.HUNT?.refresh(); });
   map.on('click', e => {
     if(S.adding){ map.panTo(e.latlng); return; }
     if(S.tab !== 'map'){ setTab('map'); return; }
@@ -3168,6 +3280,7 @@ async function submitForm(){
   renderChips(); renderMap();
   await reload();
   reward(before, 'add', { species:F.species, photo:hadPhoto, away:KEEP_AWAY.includes(spSel?.name_pl), evidence:F.evidence, id:newId });
+  window.HUNT?.fromSighting(newId, { name_pl:spSel?.name_pl, photo:hadPhoto, evidence:F.evidence });
 }
 
 /* ---------- nagroda ---------- */
@@ -3577,6 +3690,7 @@ function renderAtlas(){
         <div style="min-width:0;cursor:pointer" id="lvName"><div class="eyebrow" style="color:inherit;opacity:.75">${esc(S.nickname || t('your_level'))} ✎</div><h3>${esc(lv.name)}</h3><div class="xp">${st.xp} XP${lv.next ? ` · ${lv.toNext} ${esc(t('r_to'))}: ${esc(lv.next.name)}` : ''}</div></div></div>
       <div class="ladder">${LEVELS.map((l, i) => `<div class="${i <= lv.idx ? 'on' : ''}"><i></i><span>${esc(tl(l))}</span><span>${l.xp}</span></div>`).join('')}</div>
     </div>
+    ${window.HUNT ? HUNT.collectionHtml() : ''}
     <button class="btn ghost block" id="profBtn">${avatarHtml(S.profile?.avatar_url, S.nickname, 'sm' + myFr())} ${esc(t('profile_btn'))}</button>
     ${INST.html()}
     ${shopHtml()}
@@ -3626,6 +3740,7 @@ function renderAtlas(){
   $$('#atlasBody [data-support]').forEach(a => a.onclick = () => AN.track('support_click', { via:'atlas' }));
   $$('#atlasBody [data-iap]').forEach(b => b.onclick = () => IAP.buy(b.dataset.iap));
   bindShop();
+  window.HUNT?.bindCollection();
   if($('#adPrivacy')) $('#adPrivacy').onclick = e => { e.preventDefault(); ADS.privacy(); };
   if($('#siteLink')) $('#siteLink').onclick = e => { e.preventDefault(); AN.track('site_click', { via:'atlas' }); openExternal('https://tropami.com/?from=app'); };
   $$('#atlasBody [data-install]').forEach(b => b.onclick = () => INST.go('atlas'));
@@ -3957,6 +4072,7 @@ function locate(silent, source){
     const ll = [p.coords.latitude, p.coords.longitude]; map.setView(ll, 14);
     if(!meDot) meDot = L.marker(ll, { icon:L.divIcon({ className:'', iconSize:[18,18], html:'<div class="medot"></div>' }), interactive:false, zIndexOffset:-100 }).addTo(map);
     else meDot.setLatLng(ll);
+    window.HUNT?.startWatch(); window.HUNT?.refresh(true);
   }, err => {
     AN.track('location_result', { result:err?.code === 1 ? 'denied' : 'error', source:source || (silent ? 'auto' : 'button') });
     if(silent) return;
